@@ -1,0 +1,4211 @@
+{
+  "version": "0.6",
+  "generator": "openstreetmap-cgimap 2.1.1 (3146242 spike-07.openstreetmap.org)",
+  "copyright": "OpenStreetMap and contributors",
+  "attribution": "http://www.openstreetmap.org/copyright",
+  "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+  "bounds": {
+    "minlat": 33.654,
+    "minlon": 73.0135,
+    "maxlat": 33.6585,
+    "maxlon": 73.0195
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 226754360,
+      "lat": 33.6582014,
+      "lon": 73.0175616,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 6,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 228209315,
+      "lat": 33.6548695,
+      "lon": 73.0111936,
+      "timestamp": "2020-09-04T15:31:16Z",
+      "version": 10,
+      "changeset": 90423076,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 243999754,
+      "lat": 33.6532985,
+      "lon": 73.0123577,
+      "timestamp": "2020-09-04T15:31:16Z",
+      "version": 7,
+      "changeset": 90423076,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 248715691,
+      "lat": 33.658348,
+      "lon": 73.0179998,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 5,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 248715718,
+      "lat": 33.6584075,
+      "lon": 73.0183768,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 5,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 248715719,
+      "lat": 33.6584778,
+      "lon": 73.018861,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 5,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 248715795,
+      "lat": 33.6585783,
+      "lon": 73.0193733,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 5,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 248716013,
+      "lat": 33.6591516,
+      "lon": 73.0220997,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 3,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 255703329,
+      "lat": 33.6548116,
+      "lon": 73.011079,
+      "timestamp": "2019-05-14T00:26:54Z",
+      "version": 4,
+      "changeset": 70212498,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 255703451,
+      "lat": 33.6518415,
+      "lon": 73.0054693,
+      "timestamp": "2021-12-02T15:36:44Z",
+      "version": 3,
+      "changeset": 114488139,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 255703579,
+      "lat": 33.6532224,
+      "lon": 73.0080432,
+      "timestamp": "2019-05-14T17:24:38Z",
+      "version": 2,
+      "changeset": 70246038,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 255703947,
+      "lat": 33.6549781,
+      "lon": 73.0197459,
+      "timestamp": "2015-08-09T10:32:10Z",
+      "version": 2,
+      "changeset": 33216263,
+      "user": "hqmapper",
+      "uid": 3136061
+    },
+    {
+      "type": "node",
+      "id": 2219359958,
+      "lat": 33.657951,
+      "lon": 73.0174224,
+      "timestamp": "2013-03-24T20:07:18Z",
+      "version": 1,
+      "changeset": 15484040,
+      "user": "xgensniper",
+      "uid": 1299045
+    },
+    {
+      "type": "node",
+      "id": 2219359963,
+      "lat": 33.6564507,
+      "lon": 73.0143968,
+      "timestamp": "2013-03-24T20:07:19Z",
+      "version": 1,
+      "changeset": 15484040,
+      "user": "xgensniper",
+      "uid": 1299045
+    },
+    {
+      "type": "node",
+      "id": 2219359967,
+      "lat": 33.6549682,
+      "lon": 73.0154375,
+      "timestamp": "2013-03-24T20:07:19Z",
+      "version": 1,
+      "changeset": 15484040,
+      "user": "xgensniper",
+      "uid": 1299045
+    },
+    {
+      "type": "node",
+      "id": 2219359970,
+      "lat": 33.656506,
+      "lon": 73.0184952,
+      "timestamp": "2013-03-24T20:07:19Z",
+      "version": 1,
+      "changeset": 15484040,
+      "user": "xgensniper",
+      "uid": 1299045
+    },
+    {
+      "type": "node",
+      "id": 3687872900,
+      "lat": 33.6522137,
+      "lon": 73.0174244,
+      "timestamp": "2015-08-09T10:33:05Z",
+      "version": 1,
+      "changeset": 33216282,
+      "user": "hqmapper",
+      "uid": 3136061
+    },
+    {
+      "type": "node",
+      "id": 3687872901,
+      "lat": 33.6565316,
+      "lon": 73.0142746,
+      "timestamp": "2016-11-16T04:48:25Z",
+      "version": 2,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 3687873178,
+      "lat": 33.656533,
+      "lon": 73.0185851,
+      "timestamp": "2015-08-09T10:36:57Z",
+      "version": 1,
+      "changeset": 33216338,
+      "user": "hqmapper",
+      "uid": 3136061
+    },
+    {
+      "type": "node",
+      "id": 3687873179,
+      "lat": 33.6549007,
+      "lon": 73.0154816,
+      "timestamp": "2021-10-30T00:37:39Z",
+      "version": 2,
+      "changeset": 113145627,
+      "user": "Goatosm",
+      "uid": 8578206
+    },
+    {
+      "type": "node",
+      "id": 3687884307,
+      "lat": 33.6538392,
+      "lon": 73.0205808,
+      "timestamp": "2015-08-09T10:45:29Z",
+      "version": 1,
+      "changeset": 33216471,
+      "user": "hqmapper",
+      "uid": 3136061
+    },
+    {
+      "type": "node",
+      "id": 3687892299,
+      "lat": 33.6511614,
+      "lon": 73.0227381,
+      "timestamp": "2022-01-14T01:12:18Z",
+      "version": 2,
+      "changeset": 116129840,
+      "user": "(Inactive) Hoordinates",
+      "uid": 8867106
+    },
+    {
+      "type": "node",
+      "id": 3687894750,
+      "lat": 33.6581223,
+      "lon": 73.0174076,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 5,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 3687894751,
+      "lat": 33.6512338,
+      "lon": 73.0225182,
+      "timestamp": "2021-12-02T14:49:37Z",
+      "version": 2,
+      "changeset": 114486468,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 3898565394,
+      "lat": 33.6503009,
+      "lon": 73.020971,
+      "timestamp": "2025-03-04T10:05:49Z",
+      "version": 4,
+      "changeset": 163194461,
+      "user": "Ezra Edwards",
+      "uid": 13831509
+    },
+    {
+      "type": "node",
+      "id": 4347918582,
+      "lat": 33.6551908,
+      "lon": 73.0138696,
+      "timestamp": "2019-07-26T10:06:43Z",
+      "version": 2,
+      "changeset": 72678530,
+      "user": "assalea",
+      "uid": 6964776
+    },
+    {
+      "type": "node",
+      "id": 4347918584,
+      "lat": 33.656222,
+      "lon": 73.0141775,
+      "timestamp": "2019-07-26T10:06:43Z",
+      "version": 2,
+      "changeset": 72678530,
+      "user": "assalea",
+      "uid": 6964776
+    },
+    {
+      "type": "node",
+      "id": 4347918588,
+      "lat": 33.6558253,
+      "lon": 73.0134015,
+      "timestamp": "2019-07-26T10:06:43Z",
+      "version": 2,
+      "changeset": 72678530,
+      "user": "assalea",
+      "uid": 6964776
+    },
+    {
+      "type": "node",
+      "id": 4347919289,
+      "lat": 33.6555874,
+      "lon": 73.0146456,
+      "timestamp": "2019-07-26T10:06:43Z",
+      "version": 2,
+      "changeset": 72678530,
+      "user": "assalea",
+      "uid": 6964776
+    },
+    {
+      "type": "node",
+      "id": 4503652493,
+      "lat": 33.658525,
+      "lon": 73.018104,
+      "timestamp": "2023-10-18T18:29:49Z",
+      "version": 6,
+      "changeset": 142776181,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 4503652494,
+      "lat": 33.6587892,
+      "lon": 73.0197166,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 2,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 4503652495,
+      "lat": 33.6636303,
+      "lon": 73.0135408,
+      "timestamp": "2016-11-16T04:48:24Z",
+      "version": 1,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 4503652497,
+      "lat": 33.6635216,
+      "lon": 73.013448,
+      "timestamp": "2016-11-16T04:48:24Z",
+      "version": 1,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 4503652500,
+      "lat": 33.6549637,
+      "lon": 73.0111255,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 3,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 4503652501,
+      "lat": 33.6535794,
+      "lon": 73.0084339,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 2,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 4503652502,
+      "lat": 33.6561604,
+      "lon": 73.0132431,
+      "timestamp": "2016-11-16T04:48:24Z",
+      "version": 1,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 4503652503,
+      "lat": 33.6586073,
+      "lon": 73.0186772,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 3,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 4503652504,
+      "lat": 33.6549034,
+      "lon": 73.0110115,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 2,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 4503652505,
+      "lat": 33.6583589,
+      "lon": 73.0174773,
+      "timestamp": "2016-11-16T04:48:24Z",
+      "version": 1,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 4503652508,
+      "lat": 33.6592823,
+      "lon": 73.022059,
+      "timestamp": "2016-11-16T04:48:24Z",
+      "version": 1,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 4503652509,
+      "lat": 33.6582951,
+      "lon": 73.0173176,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 2,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 4503652510,
+      "lat": 33.6592613,
+      "lon": 73.0168023,
+      "timestamp": "2016-11-16T04:48:24Z",
+      "version": 1,
+      "changeset": 43688606,
+      "user": "karianwala",
+      "uid": 4580274
+    },
+    {
+      "type": "node",
+      "id": 4503658695,
+      "lat": 33.6619455,
+      "lon": 73.0087836,
+      "timestamp": "2022-03-26T04:52:53Z",
+      "version": 2,
+      "changeset": 118934079,
+      "user": "EditorAhmedHassan",
+      "uid": 13890881
+    },
+    {
+      "type": "node",
+      "id": 4503658696,
+      "lat": 33.6640817,
+      "lon": 73.0131775,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 3,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 4503658697,
+      "lat": 33.6641436,
+      "lon": 73.013035,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 3,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 4503658698,
+      "lat": 33.6637443,
+      "lon": 73.0122079,
+      "timestamp": "2022-03-26T04:52:53Z",
+      "version": 2,
+      "changeset": 118934079,
+      "user": "EditorAhmedHassan",
+      "uid": 13890881
+    },
+    {
+      "type": "node",
+      "id": 4503658699,
+      "lat": 33.6640996,
+      "lon": 73.0128649,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 3,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 4503658701,
+      "lat": 33.6608453,
+      "lon": 73.0067111,
+      "timestamp": "2022-03-26T04:52:53Z",
+      "version": 7,
+      "changeset": 118934079,
+      "user": "EditorAhmedHassan",
+      "uid": 13890881
+    },
+    {
+      "type": "node",
+      "id": 4503658702,
+      "lat": 33.664006,
+      "lon": 73.0130351,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 3,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 6473466230,
+      "lat": 33.6585102,
+      "lon": 73.018008,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 3,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 6473526658,
+      "lat": 33.6591179,
+      "lon": 73.0219479,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 2,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 6473526659,
+      "lat": 33.6592523,
+      "lon": 73.0219083,
+      "timestamp": "2019-07-31T20:42:30Z",
+      "version": 2,
+      "changeset": 72872513,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 6606608899,
+      "lat": 33.6569864,
+      "lon": 73.0159897,
+      "timestamp": "2019-07-11T21:48:02Z",
+      "version": 1,
+      "changeset": 72154093,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 6606608900,
+      "lat": 33.6573085,
+      "lon": 73.0157471,
+      "timestamp": "2025-11-21T15:10:35Z",
+      "version": 2,
+      "changeset": 174953139,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "tags": {
+        "name": "Gate 2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6606615536,
+      "lat": 33.6499442,
+      "lon": 73.0018253,
+      "timestamp": "2021-12-02T15:36:44Z",
+      "version": 2,
+      "changeset": 114488139,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 6668078654,
+      "lat": 33.6590207,
+      "lon": 73.0215605,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 2,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 6668078659,
+      "lat": 33.659165,
+      "lon": 73.0214662,
+      "timestamp": "2019-07-31T20:42:30Z",
+      "version": 1,
+      "changeset": 72872513,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 6668078660,
+      "lat": 33.6586743,
+      "lon": 73.0190957,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 2,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 6668078661,
+      "lat": 33.6583726,
+      "lon": 73.0181447,
+      "timestamp": "2021-12-02T18:50:05Z",
+      "version": 3,
+      "changeset": 114494481,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 6968401725,
+      "lat": 33.6553222,
+      "lon": 73.0120334,
+      "timestamp": "2019-11-12T08:33:40Z",
+      "version": 1,
+      "changeset": 76947079,
+      "user": "Ljose",
+      "uid": 10285113
+    },
+    {
+      "type": "node",
+      "id": 7048236461,
+      "lat": 33.6586891,
+      "lon": 73.0199702,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 2,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 7048236464,
+      "lat": 33.6586426,
+      "lon": 73.019736,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 3,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 7048424269,
+      "lat": 33.6585392,
+      "lon": 73.0191895,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 2,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 8119060246,
+      "lat": 33.6521528,
+      "lon": 73.0242075,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060247,
+      "lat": 33.6567272,
+      "lon": 73.0207545,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060248,
+      "lat": 33.6584464,
+      "lon": 73.0194649,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060249,
+      "lat": 33.6601553,
+      "lon": 73.0181778,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060250,
+      "lat": 33.6625194,
+      "lon": 73.0164137,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060251,
+      "lat": 33.6647055,
+      "lon": 73.0147031,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060252,
+      "lat": 33.6678169,
+      "lon": 73.0206867,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060253,
+      "lat": 33.6713375,
+      "lon": 73.0273152,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060254,
+      "lat": 33.6731319,
+      "lon": 73.0306446,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060255,
+      "lat": 33.6661897,
+      "lon": 73.0357803,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060256,
+      "lat": 33.661457,
+      "lon": 73.0393309,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060257,
+      "lat": 33.6610073,
+      "lon": 73.0384355,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060258,
+      "lat": 33.6603734,
+      "lon": 73.0378077,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060259,
+      "lat": 33.6595982,
+      "lon": 73.0383841,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060260,
+      "lat": 33.6560902,
+      "lon": 73.0317767,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8119060261,
+      "lat": 33.6532717,
+      "lon": 73.0263272,
+      "timestamp": "2020-11-14T18:06:44Z",
+      "version": 1,
+      "changeset": 94116004,
+      "user": "faraz_munj",
+      "uid": 76037
+    },
+    {
+      "type": "node",
+      "id": 8434171879,
+      "lat": 33.6533501,
+      "lon": 73.016605,
+      "timestamp": "2021-02-18T08:34:51Z",
+      "version": 1,
+      "changeset": 99505683,
+      "user": "janbonkoff",
+      "uid": 11885821
+    },
+    {
+      "type": "node",
+      "id": 9065309108,
+      "lat": 33.6569012,
+      "lon": 73.0162802,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309109,
+      "lat": 33.6569766,
+      "lon": 73.0164345,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309110,
+      "lat": 33.656737,
+      "lon": 73.0166101,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309111,
+      "lat": 33.6566562,
+      "lon": 73.0164555,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309112,
+      "lat": 33.6569853,
+      "lon": 73.0164642,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309113,
+      "lat": 33.657047,
+      "lon": 73.0165955,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309114,
+      "lat": 33.6568122,
+      "lon": 73.0167616,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065309115,
+      "lat": 33.6567444,
+      "lon": 73.0166322,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312620,
+      "lat": 33.6561883,
+      "lon": 73.0147248,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312621,
+      "lat": 33.6563368,
+      "lon": 73.0150137,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312622,
+      "lat": 33.655748,
+      "lon": 73.0154297,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312623,
+      "lat": 33.6556063,
+      "lon": 73.0151354,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312624,
+      "lat": 33.6556072,
+      "lon": 73.0151776,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312625,
+      "lat": 33.6557224,
+      "lon": 73.0154362,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312626,
+      "lat": 33.6554164,
+      "lon": 73.0156636,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312627,
+      "lat": 33.6556011,
+      "lon": 73.016069,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312628,
+      "lat": 33.6554256,
+      "lon": 73.0161754,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9065312629,
+      "lat": 33.6550933,
+      "lon": 73.0155433,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335
+    },
+    {
+      "type": "node",
+      "id": 9306507827,
+      "lat": 33.6513467,
+      "lon": 73.0224659,
+      "timestamp": "2021-12-02T14:49:37Z",
+      "version": 1,
+      "changeset": 114486468,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306507828,
+      "lat": 33.6512931,
+      "lon": 73.022498,
+      "timestamp": "2021-12-02T14:49:37Z",
+      "version": 1,
+      "changeset": 114486468,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306507829,
+      "lat": 33.6511837,
+      "lon": 73.0225034,
+      "timestamp": "2021-12-02T14:49:37Z",
+      "version": 1,
+      "changeset": 114486468,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306507830,
+      "lat": 33.6511335,
+      "lon": 73.0224524,
+      "timestamp": "2021-12-02T14:49:37Z",
+      "version": 1,
+      "changeset": 114486468,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306507831,
+      "lat": 33.6510721,
+      "lon": 73.0223597,
+      "timestamp": "2021-12-02T14:49:37Z",
+      "version": 1,
+      "changeset": 114486468,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306507832,
+      "lat": 33.6509504,
+      "lon": 73.0224565,
+      "timestamp": "2022-01-14T01:12:18Z",
+      "version": 2,
+      "changeset": 116129840,
+      "user": "(Inactive) Hoordinates",
+      "uid": 8867106
+    },
+    {
+      "type": "node",
+      "id": 9306559889,
+      "lat": 33.6587446,
+      "lon": 73.0194497,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 1,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306559890,
+      "lat": 33.6585705,
+      "lon": 73.0184224,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 1,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306559891,
+      "lat": 33.6583115,
+      "lon": 73.0178511,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 1,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306559892,
+      "lat": 33.6582557,
+      "lon": 73.0177009,
+      "timestamp": "2021-12-02T14:58:02Z",
+      "version": 1,
+      "changeset": 114486762,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306633481,
+      "lat": 33.6545763,
+      "lon": 73.0103557,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 1,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306633482,
+      "lat": 33.6542091,
+      "lon": 73.0096489,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 1,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306633483,
+      "lat": 33.6526473,
+      "lon": 73.0066743,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 1,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306633484,
+      "lat": 33.652232,
+      "lon": 73.0058871,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 1,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306633485,
+      "lat": 33.6515756,
+      "lon": 73.0046587,
+      "timestamp": "2021-12-02T15:39:30Z",
+      "version": 1,
+      "changeset": 114488236,
+      "user": "nutchayahongvilai",
+      "uid": 10028134
+    },
+    {
+      "type": "node",
+      "id": 9306637419,
+      "lat": 33.6498834,
+      "lon": 73.0014419,
+      "timestamp": "2025-02-21T20:41:54Z",
+      "version": 3,
+      "changeset": 162795848,
+      "user": "Ayumu \"Osaka\" Kasuga",
+      "uid": 21931680
+    },
+    {
+      "type": "node",
+      "id": 9307076939,
+      "lat": 33.6577039,
+      "lon": 73.0165539,
+      "timestamp": "2021-12-02T18:50:05Z",
+      "version": 1,
+      "changeset": 114494481,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 9307076940,
+      "lat": 33.6578325,
+      "lon": 73.0164691,
+      "timestamp": "2021-12-02T18:50:05Z",
+      "version": 1,
+      "changeset": 114494481,
+      "user": "n1y0m1",
+      "uid": 8090417
+    },
+    {
+      "type": "node",
+      "id": 9416723867,
+      "lat": 33.6512295,
+      "lon": 73.0227166,
+      "timestamp": "2022-01-14T01:12:18Z",
+      "version": 1,
+      "changeset": 116129840,
+      "user": "(Inactive) Hoordinates",
+      "uid": 8867106
+    },
+    {
+      "type": "node",
+      "id": 9416723868,
+      "lat": 33.6511,
+      "lon": 73.0227059,
+      "timestamp": "2022-01-14T01:12:18Z",
+      "version": 1,
+      "changeset": 116129840,
+      "user": "(Inactive) Hoordinates",
+      "uid": 8867106
+    },
+    {
+      "type": "node",
+      "id": 9948232089,
+      "lat": 33.6611678,
+      "lon": 73.0073185,
+      "timestamp": "2022-08-11T22:07:35Z",
+      "version": 1,
+      "changeset": 124794512,
+      "user": "User118",
+      "uid": 16713413
+    },
+    {
+      "type": "node",
+      "id": 10719805800,
+      "lat": 33.6585059,
+      "lon": 73.0190131,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 2,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 10719805801,
+      "lat": 33.6586493,
+      "lon": 73.0189613,
+      "timestamp": "2023-10-10T19:21:40Z",
+      "version": 2,
+      "changeset": 142408495,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 10924463159,
+      "lat": 33.6641226,
+      "lon": 73.0131023,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 1,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 10924463160,
+      "lat": 33.6641271,
+      "lon": 73.0129413,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 1,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 10932108343,
+      "lat": 33.6502025,
+      "lon": 73.0210443,
+      "timestamp": "2025-03-04T10:05:49Z",
+      "version": 3,
+      "changeset": 163194461,
+      "user": "Ezra Edwards",
+      "uid": 13831509
+    },
+    {
+      "type": "node",
+      "id": 11247223861,
+      "lat": 33.6554932,
+      "lon": 73.0162349,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223862,
+      "lat": 33.655704,
+      "lon": 73.0160774,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223863,
+      "lat": 33.6559975,
+      "lon": 73.0166551,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223864,
+      "lat": 33.655782,
+      "lon": 73.016807,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223865,
+      "lat": 33.6569406,
+      "lon": 73.0150498,
+      "timestamp": "2025-11-21T15:10:35Z",
+      "version": 2,
+      "changeset": 174953139,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "tags": {
+        "name": "Gate 1"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11247223866,
+      "lat": 33.6566221,
+      "lon": 73.0152888,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223867,
+      "lat": 33.6553153,
+      "lon": 73.0162698,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223868,
+      "lat": 33.6562473,
+      "lon": 73.0155653,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223869,
+      "lat": 33.6561844,
+      "lon": 73.0154496,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223870,
+      "lat": 33.6561536,
+      "lon": 73.0154696,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223871,
+      "lat": 33.6561189,
+      "lon": 73.0153971,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223872,
+      "lat": 33.6561742,
+      "lon": 73.0153554,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223873,
+      "lat": 33.6562127,
+      "lon": 73.0154249,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223874,
+      "lat": 33.6561447,
+      "lon": 73.015378,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223875,
+      "lat": 33.6560791,
+      "lon": 73.0152459,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223876,
+      "lat": 33.6564538,
+      "lon": 73.0150326,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 2,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11247223877,
+      "lat": 33.6561075,
+      "lon": 73.0153037,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223878,
+      "lat": 33.6557768,
+      "lon": 73.0155407,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223879,
+      "lat": 33.655617,
+      "lon": 73.0156604,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223880,
+      "lat": 33.6556302,
+      "lon": 73.0156939,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223881,
+      "lat": 33.6556082,
+      "lon": 73.0157097,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223882,
+      "lat": 33.6557337,
+      "lon": 73.0159443,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223883,
+      "lat": 33.6556732,
+      "lon": 73.0169503,
+      "timestamp": "2025-11-21T15:10:35Z",
+      "version": 2,
+      "changeset": 174953139,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "tags": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "FAST Bus Stop",
+        "public_transport": "platform"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11247223884,
+      "lat": 33.6560948,
+      "lon": 73.0166419,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223885,
+      "lat": 33.6560634,
+      "lon": 73.0166649,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223886,
+      "lat": 33.6568576,
+      "lon": 73.0182341,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "tags": {
+        "barrier": "gate"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11247223887,
+      "lat": 33.6569005,
+      "lon": 73.0183128,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223888,
+      "lat": 33.6564726,
+      "lon": 73.0175713,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223889,
+      "lat": 33.656816,
+      "lon": 73.0182387,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223890,
+      "lat": 33.6565292,
+      "lon": 73.0184522,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223891,
+      "lat": 33.6561853,
+      "lon": 73.017779,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223892,
+      "lat": 33.6560468,
+      "lon": 73.0167623,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223893,
+      "lat": 33.6562406,
+      "lon": 73.0171574,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223894,
+      "lat": 33.6560663,
+      "lon": 73.0172808,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223895,
+      "lat": 33.6558752,
+      "lon": 73.0168872,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223896,
+      "lat": 33.6562536,
+      "lon": 73.0171762,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223897,
+      "lat": 33.6563589,
+      "lon": 73.0173964,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223898,
+      "lat": 33.6561001,
+      "lon": 73.0175916,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223899,
+      "lat": 33.6559818,
+      "lon": 73.0173745,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223900,
+      "lat": 33.6570533,
+      "lon": 73.0167478,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223901,
+      "lat": 33.6572123,
+      "lon": 73.0167817,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223902,
+      "lat": 33.6574719,
+      "lon": 73.0171615,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223903,
+      "lat": 33.6574577,
+      "lon": 73.0175391,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223904,
+      "lat": 33.6573165,
+      "lon": 73.0177852,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223905,
+      "lat": 33.657184,
+      "lon": 73.0178891,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223906,
+      "lat": 33.6569774,
+      "lon": 73.0178955,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223907,
+      "lat": 33.6567161,
+      "lon": 73.0177894,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223908,
+      "lat": 33.6565624,
+      "lon": 73.0175773,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223909,
+      "lat": 33.6565148,
+      "lon": 73.017223,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223910,
+      "lat": 33.6565872,
+      "lon": 73.0170363,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223911,
+      "lat": 33.6567514,
+      "lon": 73.0168623,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223912,
+      "lat": 33.6568962,
+      "lon": 73.016769,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223913,
+      "lat": 33.6573938,
+      "lon": 73.0169475,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223914,
+      "lat": 33.6574048,
+      "lon": 73.0164444,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223915,
+      "lat": 33.6572652,
+      "lon": 73.0165484,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223916,
+      "lat": 33.657576,
+      "lon": 73.0167966,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223917,
+      "lat": 33.6574427,
+      "lon": 73.0168931,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223918,
+      "lat": 33.6575919,
+      "lon": 73.0168199,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223919,
+      "lat": 33.6577703,
+      "lon": 73.0171657,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223920,
+      "lat": 33.6575902,
+      "lon": 73.017293,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223921,
+      "lat": 33.6574171,
+      "lon": 73.0169451,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223922,
+      "lat": 33.6577915,
+      "lon": 73.0171806,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223923,
+      "lat": 33.6575001,
+      "lon": 73.0173948,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223924,
+      "lat": 33.6576237,
+      "lon": 73.0176388,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223925,
+      "lat": 33.6579116,
+      "lon": 73.0174182,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223926,
+      "lat": 33.6565077,
+      "lon": 73.0154236,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223927,
+      "lat": 33.655776,
+      "lon": 73.0159591,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223928,
+      "lat": 33.6561033,
+      "lon": 73.0165917,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223929,
+      "lat": 33.6568252,
+      "lon": 73.0160539,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223930,
+      "lat": 33.6557752,
+      "lon": 73.0155713,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223931,
+      "lat": 33.6558829,
+      "lon": 73.0157847,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223932,
+      "lat": 33.6557349,
+      "lon": 73.0159,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223933,
+      "lat": 33.655633,
+      "lon": 73.0157164,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223934,
+      "lat": 33.6556555,
+      "lon": 73.0157008,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223935,
+      "lat": 33.6556425,
+      "lon": 73.0156695,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247223936,
+      "lat": 33.6557977,
+      "lon": 73.0155528,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247226437,
+      "lat": 33.6563781,
+      "lon": 73.0151287,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247226438,
+      "lat": 33.6564694,
+      "lon": 73.0152997,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247226439,
+      "lat": 33.6558901,
+      "lon": 73.0157358,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247226440,
+      "lat": 33.6557408,
+      "lon": 73.0154714,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247226441,
+      "lat": 33.6559118,
+      "lon": 73.0158129,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331
+    },
+    {
+      "type": "node",
+      "id": 11247226442,
+      "lat": 33.6567429,
+      "lon": 73.0151981,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "tags": {
+        "barrier": "gate",
+        "bicycle": "no",
+        "foot": "yes",
+        "locked": "yes",
+        "motor_vehicle": "no",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11247226443,
+      "lat": 33.6571111,
+      "lon": 73.0158958,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "tags": {
+        "barrier": "gate"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11247226444,
+      "lat": 33.6557182,
+      "lon": 73.0169174,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "tags": {
+        "barrier": "gate"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11251336876,
+      "lat": 33.6563803,
+      "lon": 73.0148853,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 1,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11251336877,
+      "lat": 33.6564712,
+      "lon": 73.0148198,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 1,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11251336878,
+      "lat": 33.656625,
+      "lon": 73.0151281,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 1,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11251336879,
+      "lat": 33.6565341,
+      "lon": 73.0151935,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 1,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11251336880,
+      "lat": 33.6565644,
+      "lon": 73.0151717,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 1,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11251336881,
+      "lat": 33.6553995,
+      "lon": 73.016207,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 1,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11251958377,
+      "lat": 33.6590536,
+      "lon": 73.0209476,
+      "timestamp": "2023-10-09T22:53:19Z",
+      "version": 1,
+      "changeset": 142368915,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 11272639678,
+      "lat": 33.6564585,
+      "lon": 73.0188503,
+      "timestamp": "2023-10-18T18:29:49Z",
+      "version": 1,
+      "changeset": 142776181,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 11272639679,
+      "lat": 33.6563838,
+      "lon": 73.0186965,
+      "timestamp": "2023-10-18T18:29:49Z",
+      "version": 1,
+      "changeset": 142776181,
+      "user": "PerpetualHiker",
+      "uid": 11399630
+    },
+    {
+      "type": "node",
+      "id": 11348854935,
+      "lat": 33.6537335,
+      "lon": 73.0206607,
+      "timestamp": "2023-11-14T16:15:47Z",
+      "version": 1,
+      "changeset": 144017178,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11348854936,
+      "lat": 33.6538086,
+      "lon": 73.0208096,
+      "timestamp": "2023-11-14T16:15:47Z",
+      "version": 1,
+      "changeset": 144017178,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11384386759,
+      "lat": 33.6521922,
+      "lon": 73.0218265,
+      "timestamp": "2023-11-29T19:24:46Z",
+      "version": 1,
+      "changeset": 144601182,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11384395974,
+      "lat": 33.6506378,
+      "lon": 73.0215802,
+      "timestamp": "2023-11-29T19:24:46Z",
+      "version": 1,
+      "changeset": 144601182,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 11384395977,
+      "lat": 33.6503496,
+      "lon": 73.021063,
+      "timestamp": "2023-11-29T19:24:46Z",
+      "version": 1,
+      "changeset": 144601182,
+      "user": "OSMCowboy",
+      "uid": 18256099
+    },
+    {
+      "type": "node",
+      "id": 12162590496,
+      "lat": 33.6640587,
+      "lon": 73.0133378,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162590497,
+      "lat": 33.6647034,
+      "lon": 73.0144328,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162590498,
+      "lat": 33.6587761,
+      "lon": 73.0189702,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162590499,
+      "lat": 33.6586556,
+      "lon": 73.0187771,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162590500,
+      "lat": 33.6584131,
+      "lon": 73.0175105,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596101,
+      "lat": 33.6585558,
+      "lon": 73.0181631,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596102,
+      "lat": 33.6581874,
+      "lon": 73.0176636,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596103,
+      "lat": 33.6583313,
+      "lon": 73.0181225,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596104,
+      "lat": 33.6584777,
+      "lon": 73.0191954,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596105,
+      "lat": 33.6547333,
+      "lon": 73.0219932,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596106,
+      "lat": 33.6548435,
+      "lon": 73.0205915,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596107,
+      "lat": 33.6547195,
+      "lon": 73.0202328,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12162596108,
+      "lat": 33.6571265,
+      "lon": 73.0184503,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 12607914833,
+      "lat": 33.6496905,
+      "lon": 73.0013679,
+      "timestamp": "2025-02-21T20:41:54Z",
+      "version": 1,
+      "changeset": 162795848,
+      "user": "Ayumu \"Osaka\" Kasuga",
+      "uid": 21931680
+    },
+    {
+      "type": "node",
+      "id": 13322080163,
+      "lat": 33.6564125,
+      "lon": 73.0164095,
+      "timestamp": "2025-11-21T14:57:46Z",
+      "version": 1,
+      "changeset": 174952612,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609
+    },
+    {
+      "type": "node",
+      "id": 13927275668,
+      "lat": 33.6562408,
+      "lon": 73.0148202,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275669,
+      "lat": 33.6563435,
+      "lon": 73.0150455,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275670,
+      "lat": 33.6554727,
+      "lon": 73.0157483,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275671,
+      "lat": 33.6556156,
+      "lon": 73.0161291,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275672,
+      "lat": 33.6554683,
+      "lon": 73.016215,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275673,
+      "lat": 33.65512,
+      "lon": 73.0156463,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275674,
+      "lat": 33.656205,
+      "lon": 73.0148631,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275675,
+      "lat": 33.656205,
+      "lon": 73.0143535,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275676,
+      "lat": 33.6556558,
+      "lon": 73.0147666,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275677,
+      "lat": 33.6553298,
+      "lon": 73.0141067,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275678,
+      "lat": 33.655888,
+      "lon": 73.0137205,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275679,
+      "lat": 33.6547002,
+      "lon": 73.0137205,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275680,
+      "lat": 33.6543609,
+      "lon": 73.0139834,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275681,
+      "lat": 33.6542537,
+      "lon": 73.0137205,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927275682,
+      "lat": 33.6545841,
+      "lon": 73.0134898,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927363159,
+      "lat": 33.6565109,
+      "lon": 73.0176687,
+      "timestamp": "2026-06-10T22:27:19Z",
+      "version": 1,
+      "changeset": 183945749,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927363160,
+      "lat": 33.6562564,
+      "lon": 73.0178672,
+      "timestamp": "2026-06-10T22:27:19Z",
+      "version": 1,
+      "changeset": 183945749,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927363161,
+      "lat": 33.655888,
+      "lon": 73.017202,
+      "timestamp": "2026-06-10T22:27:19Z",
+      "version": 1,
+      "changeset": 183945749,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13927363162,
+      "lat": 33.6561648,
+      "lon": 73.0170169,
+      "timestamp": "2026-06-10T22:27:19Z",
+      "version": 1,
+      "changeset": 183945749,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116
+    },
+    {
+      "type": "node",
+      "id": 13986797483,
+      "lat": 33.6576347,
+      "lon": 73.0157378,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797484,
+      "lat": 33.6582957,
+      "lon": 73.0152282,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797485,
+      "lat": 33.658841,
+      "lon": 73.0156981,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797486,
+      "lat": 33.6590614,
+      "lon": 73.0160092,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797487,
+      "lat": 33.6591825,
+      "lon": 73.0161084,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797488,
+      "lat": 33.6593919,
+      "lon": 73.0159231,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797489,
+      "lat": 33.6592707,
+      "lon": 73.0153143,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797490,
+      "lat": 33.6597003,
+      "lon": 73.0162342,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797491,
+      "lat": 33.6582736,
+      "lon": 73.0171276,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797492,
+      "lat": 33.6574198,
+      "lon": 73.0107744,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797493,
+      "lat": 33.6571224,
+      "lon": 73.010781,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797494,
+      "lat": 33.6581635,
+      "lon": 73.012945,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797495,
+      "lat": 33.6566817,
+      "lon": 73.0140436,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797496,
+      "lat": 33.6576071,
+      "lon": 73.015718,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797497,
+      "lat": 33.6590118,
+      "lon": 73.0146459,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797498,
+      "lat": 33.6597279,
+      "lon": 73.0161349,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "node",
+      "id": 13986797499,
+      "lat": 33.6601465,
+      "lon": 73.0158569,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981
+    },
+    {
+      "type": "way",
+      "id": 23049022,
+      "timestamp": "2025-11-21T15:10:35Z",
+      "version": 17,
+      "changeset": 174953139,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "nodes": [
+        248716013,
+        6473526658,
+        6668078654,
+        7048236461,
+        7048236464,
+        248715795,
+        7048424269,
+        10719805800,
+        248715719,
+        248715718,
+        6668078661,
+        248715691,
+        9306559891,
+        9306559892,
+        226754360,
+        3687894750,
+        9307076939,
+        6606608900,
+        11247223865,
+        3687872901,
+        6968401725,
+        228209315,
+        255703329,
+        255703579,
+        255703451,
+        6606615536,
+        12607914833
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "name": "3 AK Brohi Rd",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 212033242,
+      "timestamp": "2025-11-21T14:57:46Z",
+      "version": 4,
+      "changeset": 174952612,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "nodes": [
+        2219359963,
+        2219359967,
+        2219359970,
+        11247223886,
+        2219359958,
+        2219359963
+      ],
+      "tags": {
+        "addr:city": "\u0627\u0633\u0644\u0627\u0645 \u0622\u0628\u0627\u062f",
+        "addr:housenumber": "FAST University, 3 A.K. Brohi Road, H-11/4 H 11/4 H-11, Islamabad, Pakistan",
+        "addr:street": "FAST University, 3 A.K. Brohi Road, H-11/4 H 11/4 H-11, Islamabad, Pakistan",
+        "amenity": "university",
+        "education": "university",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "FAST - National University of Computer and Emerging Sciences, Islamabad",
+        "website": "https://isb.nu.edu.pk/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 364740976,
+      "timestamp": "2021-10-30T00:37:39Z",
+      "version": 5,
+      "changeset": 113145627,
+      "user": "Goatosm",
+      "uid": 8578206,
+      "nodes": [
+        3687872900,
+        8434171879,
+        3687873179,
+        3687872901
+      ],
+      "tags": {
+        "highway": "service",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 364741333,
+      "timestamp": "2021-10-30T00:37:39Z",
+      "version": 2,
+      "changeset": 113145627,
+      "user": "Goatosm",
+      "uid": 8578206,
+      "nodes": [
+        243999754,
+        3687873179
+      ],
+      "tags": {
+        "highway": "service",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 364741340,
+      "timestamp": "2025-11-21T15:10:35Z",
+      "version": 4,
+      "changeset": 174953139,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "nodes": [
+        3687873178,
+        11247223883,
+        11247223867,
+        3687873179
+      ],
+      "tags": {
+        "highway": "service",
+        "name": "Sciential Avenue",
+        "oneway": "no",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 364743105,
+      "timestamp": "2023-05-24T15:15:23Z",
+      "version": 13,
+      "changeset": 136505548,
+      "user": "PerpetualHiker",
+      "uid": 11399630,
+      "nodes": [
+        4503658701,
+        9948232089,
+        4503658695,
+        4503658698,
+        4503658699,
+        10924463160,
+        4503658697,
+        10924463159,
+        4503658696,
+        4503652495,
+        4503652510,
+        4503652505
+      ],
+      "tags": {
+        "access": "destination",
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Service Road East-H-11",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 436946348,
+      "timestamp": "2026-03-25T02:23:01Z",
+      "version": 5,
+      "changeset": 180383570,
+      "user": "Malik Mafia",
+      "uid": 23974512,
+      "nodes": [
+        4347918588,
+        4347918584,
+        4347919289,
+        4347918582,
+        4347918588
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Al-Huda International walfare foundation",
+        "office": "educational_institution"
+      }
+    },
+    {
+      "type": "way",
+      "id": 453650168,
+      "timestamp": "2025-11-21T15:10:35Z",
+      "version": 10,
+      "changeset": 174953139,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "nodes": [
+        9306637419,
+        9306633485,
+        9306633484,
+        9306633483,
+        4503652501,
+        9306633482,
+        9306633481,
+        4503652504,
+        4503652500,
+        4503652502,
+        9307076940,
+        4503652509,
+        4503652505
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "name": "3 AK Brohi Rd",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 453651185,
+      "timestamp": "2025-03-04T10:05:49Z",
+      "version": 14,
+      "changeset": 163194461,
+      "user": "Ezra Edwards",
+      "uid": 13831509,
+      "nodes": [
+        3898565394,
+        11384395977,
+        11384395974,
+        9306507831,
+        9306507830,
+        9306507829,
+        3687894751,
+        9306507828,
+        9306507827,
+        11384386759,
+        11348854935,
+        3687884307,
+        255703947,
+        11272639679,
+        3687873178,
+        11247223887,
+        3687894750
+      ],
+      "tags": {
+        "highway": "secondary",
+        "lanes": "4",
+        "name": "Service Road East-H-11",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 690008724,
+      "timestamp": "2023-10-09T22:53:19Z",
+      "version": 6,
+      "changeset": 142368915,
+      "user": "PerpetualHiker",
+      "uid": 11399630,
+      "nodes": [
+        4503652505,
+        6473466230,
+        4503652493,
+        9306559890,
+        4503652503,
+        10719805801,
+        6668078660,
+        9306559889,
+        4503652494,
+        11251958377,
+        6668078659,
+        6473526659,
+        4503652508
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 703501343,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 3,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099,
+      "nodes": [
+        11247223866,
+        6606608899
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 703501344,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 3,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099,
+      "nodes": [
+        6606608900,
+        11247226443,
+        6606608899
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 709360918,
+      "timestamp": "2019-07-31T20:42:30Z",
+      "version": 1,
+      "changeset": 72872513,
+      "user": "n1y0m1",
+      "uid": 8090417,
+      "nodes": [
+        4503652493,
+        6668078661
+      ],
+      "tags": {
+        "highway": "tertiary_link"
+      }
+    },
+    {
+      "type": "way",
+      "id": 871674793,
+      "timestamp": "2023-09-04T16:42:45Z",
+      "version": 8,
+      "changeset": 140814735,
+      "user": "tg4567",
+      "uid": 12500589,
+      "nodes": [
+        8119060246,
+        8119060247,
+        8119060248,
+        8119060249,
+        8119060250,
+        8119060251,
+        8119060252,
+        8119060253,
+        8119060254,
+        8119060255,
+        8119060256,
+        8119060257,
+        8119060258,
+        8119060259,
+        8119060260,
+        8119060261,
+        8119060246
+      ],
+      "tags": {
+        "addr:city": "\u0627\u0633\u0644\u0627\u0645 \u0622\u0628\u0627\u062f",
+        "addr:street": "\u0633\u0631\u06cc \u0646\u06af\u0631 \u0631\u0648\u0688",
+        "amenity": "university",
+        "name": "\u0628\u06cc\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06cc \u0627\u0633\u0644\u0627\u0645\u06cc \u06cc\u0648\u0646\u06cc\u0648\u0631\u0633\u0679\u06cc",
+        "name:ar": "\u0627\u0644\u062c\u0627\u0645\u0639\u0629 \u0627\u0644\u0625\u0633\u0644\u0627\u0645\u064a\u0629 \u0627\u0644\u0639\u0627\u0644\u0645\u064a\u0629",
+        "name:de": "Internationale Islamische Universit\u00e4t, Islamabad",
+        "name:en": "International Islamic University, Islamabad",
+        "name:es": "Universidad Isl\u00e1mica Internacional, Islamabad",
+        "name:hi": "\u0905\u0902\u0924\u0930\u094d\u0930\u093e\u0937\u094d\u091f\u094d\u0930\u0940\u092f \u0907\u0938\u094d\u0932\u093e\u092e\u0940 \u0935\u093f\u0936\u094d\u0935\u0935\u093f\u0926\u094d\u092f\u093e\u0932\u092f, \u0907\u0938\u094d\u0932\u093e\u092e\u093e\u092c\u093e\u0926",
+        "name:pnb": "\u0628\u06cc\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06cc \u0627\u0633\u0644\u0627\u0645\u06cc \u06cc\u0648\u0646\u06cc\u0648\u0631\u0633\u0679\u06cc",
+        "name:ps": "\u062f \u0627\u0633\u0644\u0627\u0645 \u0622\u0628\u0627\u062f \u0646\u0693\u064a\u0648\u0627\u0644 \u0627\u0633\u0644\u0627\u0645\u064a \u067e\u0648\u0647\u0646\u062a\u0648\u0646",
+        "name:ur": "\u0628\u06cc\u0646 \u0627\u0644\u0627\u0642\u0648\u0627\u0645\u06cc \u0627\u0633\u0644\u0627\u0645\u06cc \u06cc\u0648\u0646\u06cc\u0648\u0631\u0633\u0679\u06cc",
+        "operator": "\u062d\u06a9\u0648\u0645\u062a \u067e\u0627\u06a9\u0633\u062a\u0627\u0646",
+        "operator:type": "public",
+        "wikidata": "Q3918518",
+        "wikipedia": "en:International Islamic University, Islamabad"
+      }
+    },
+    {
+      "type": "way",
+      "id": 979951492,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335,
+      "nodes": [
+        9065309108,
+        9065309109,
+        9065309110,
+        9065309111,
+        9065309108
+      ],
+      "tags": {
+        "leisure": "pitch",
+        "sport": "basketball"
+      }
+    },
+    {
+      "type": "way",
+      "id": 979951493,
+      "timestamp": "2021-09-06T05:48:24Z",
+      "version": 1,
+      "changeset": 110776373,
+      "user": "ZZI@123",
+      "uid": 14061335,
+      "nodes": [
+        9065309112,
+        9065309113,
+        9065309114,
+        9065309115,
+        9065309112
+      ],
+      "tags": {
+        "leisure": "pitch",
+        "sport": "tennis"
+      }
+    },
+    {
+      "type": "way",
+      "id": 979951495,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 2,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        9065312620,
+        9065312621,
+        9065312622,
+        9065312623,
+        9065312620
+      ],
+      "tags": {
+        "building": "university",
+        "building:levels": "3",
+        "name": "FAST School of Management"
+      }
+    },
+    {
+      "type": "way",
+      "id": 979951496,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 2,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        9065312624,
+        9065312625,
+        9065312626,
+        9065312627,
+        9065312628,
+        9065312629,
+        9065312624
+      ],
+      "tags": {
+        "building": "university",
+        "building:levels": "2",
+        "layer": "1",
+        "name": "FAST School of Engineering"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1008652413,
+      "timestamp": "2025-03-04T10:05:49Z",
+      "version": 7,
+      "changeset": 163194461,
+      "user": "Ezra Edwards",
+      "uid": 13831509,
+      "nodes": [
+        4503652505,
+        226754360,
+        11272639678,
+        11348854936,
+        9416723867,
+        3687892299,
+        9416723868,
+        9306507832,
+        10932108343
+      ],
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Service Road East-H-11",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1008706696,
+      "timestamp": "2021-12-02T18:50:05Z",
+      "version": 1,
+      "changeset": 114494481,
+      "user": "n1y0m1",
+      "uid": 8090417,
+      "nodes": [
+        9307076940,
+        9307076939
+      ],
+      "tags": {
+        "highway": "tertiary_link"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1008706697,
+      "timestamp": "2021-12-02T18:50:05Z",
+      "version": 1,
+      "changeset": 114494481,
+      "user": "n1y0m1",
+      "uid": 8090417,
+      "nodes": [
+        4503652509,
+        4503652497,
+        4503658702,
+        4503658699
+      ],
+      "tags": {
+        "access": "destination",
+        "highway": "secondary",
+        "lanes": "4",
+        "name": "Service Road East-H-11",
+        "note": "Only for nescom hospital",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1008706698,
+      "timestamp": "2021-12-02T18:50:05Z",
+      "version": 1,
+      "changeset": 114494481,
+      "user": "n1y0m1",
+      "uid": 8090417,
+      "nodes": [
+        3687894750,
+        4503652509
+      ],
+      "tags": {
+        "access": "destination",
+        "highway": "secondary",
+        "name": "Service Road East-H-11",
+        "note": "Only for nescom hospital",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959846,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223861,
+        11247223862,
+        11247223863,
+        11247223864,
+        11247223861
+      ],
+      "tags": {
+        "building": "university",
+        "building:levels": "6",
+        "name": "FAST School of Computing"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959847,
+      "timestamp": "2023-10-09T15:57:10Z",
+      "version": 2,
+      "changeset": 142356161,
+      "user": "OSMCowboy",
+      "uid": 18256099,
+      "nodes": [
+        11247223866,
+        11247223868,
+        11247226441,
+        11247223882,
+        11251336881
+      ],
+      "tags": {
+        "highway": "pedestrian"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959848,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223868,
+        11247223869,
+        11247223870,
+        11247223871,
+        11247223874,
+        11247223872,
+        11247223873,
+        11247223869
+      ],
+      "tags": {
+        "highway": "path"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959849,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223874,
+        11247223877,
+        11247223875
+      ],
+      "tags": {
+        "highway": "path"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959850,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223876,
+        11247223877,
+        11247223878,
+        11247223879,
+        11247223880,
+        11247223881,
+        11247223882
+      ],
+      "tags": {
+        "highway": "path"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959851,
+      "timestamp": "2025-11-21T14:57:46Z",
+      "version": 3,
+      "changeset": 174952612,
+      "user": "Azlan Ali Khan",
+      "uid": 23532609,
+      "nodes": [
+        6606608899,
+        13322080163,
+        11247223884,
+        11247223885,
+        11247226444,
+        11247223883
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959852,
+      "timestamp": "2025-12-15T14:16:31Z",
+      "version": 4,
+      "changeset": 175962794,
+      "user": "LakeTana",
+      "uid": 17323103,
+      "nodes": [
+        11247223876,
+        11251336876,
+        11251336877,
+        11251336878,
+        11251336880,
+        11251336879,
+        11247223876
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959853,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223882,
+        11247223884
+      ],
+      "tags": {
+        "highway": "path"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959854,
+      "timestamp": "2026-01-06T15:30:40Z",
+      "version": 3,
+      "changeset": 176908316,
+      "user": "LakeTana",
+      "uid": 17323103,
+      "nodes": [
+        11247223885,
+        11247223886,
+        11247223887
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959855,
+      "timestamp": "2026-01-05T11:45:54Z",
+      "version": 2,
+      "changeset": 176857581,
+      "user": "zakaria5847",
+      "uid": 23605554,
+      "nodes": [
+        11247223888,
+        11247223889,
+        11247223890,
+        11247223891,
+        11247223888
+      ],
+      "tags": {
+        "amenity": "parking",
+        "layer": "-1",
+        "parking": "underground"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959856,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223892,
+        11247223893,
+        11247223894,
+        11247223895,
+        11247223892
+      ],
+      "tags": {
+        "building": "university",
+        "name": "Warehouse"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959857,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223896,
+        11247223897,
+        11247223898,
+        11247223899,
+        11247223896
+      ],
+      "tags": {
+        "building": "mosque",
+        "name": "FAST Mosque"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959858,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223900,
+        11247223901,
+        11247223913,
+        11247223902,
+        11247223903,
+        11247223904,
+        11247223905,
+        11247223906,
+        11247223907,
+        11247223908,
+        11247223909,
+        11247223910,
+        11247223911,
+        11247223912,
+        11247223900
+      ],
+      "tags": {
+        "leisure": "pitch",
+        "name": "FAST Cricket Ground",
+        "sport": "cricket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959859,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223914,
+        11247223915,
+        11247223917,
+        11247223916,
+        11247223914
+      ],
+      "tags": {
+        "leisure": "pitch",
+        "sport": "volleyball"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959860,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223918,
+        11247223919,
+        11247223920,
+        11247223921,
+        11247223918
+      ],
+      "tags": {
+        "leisure": "pitch",
+        "sport": "futsal"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959861,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223922,
+        11247223923,
+        11247223924,
+        11247223925,
+        11247223922
+      ],
+      "tags": {
+        "leisure": "pitch",
+        "sport": "cricket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959862,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223926,
+        11247223927,
+        11247223928,
+        11247223929,
+        11247223926
+      ],
+      "tags": {
+        "leisure": "park",
+        "name": "CS Lawn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959863,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223930,
+        11247223931,
+        11247223932,
+        11247223933,
+        11247223934,
+        11247223935,
+        11247223930
+      ],
+      "tags": {
+        "leisure": "park",
+        "name": "EE Lawn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959864,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247223936,
+        11247226437,
+        11247226438,
+        11247226439,
+        11247223936
+      ],
+      "tags": {
+        "leisure": "park",
+        "name": "FSM Lawn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1213959865,
+      "timestamp": "2023-10-08T00:46:36Z",
+      "version": 1,
+      "changeset": 142287550,
+      "user": "Momin Irfan",
+      "uid": 20425331,
+      "nodes": [
+        11247226440,
+        11247223878,
+        11247226441
+      ],
+      "tags": {
+        "highway": "path"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1214367104,
+      "timestamp": "2025-12-15T14:16:31Z",
+      "version": 3,
+      "changeset": 175962794,
+      "user": "LakeTana",
+      "uid": 17323103,
+      "nodes": [
+        11247223866,
+        11251336880
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1214367105,
+      "timestamp": "2025-12-15T14:16:31Z",
+      "version": 3,
+      "changeset": 175962794,
+      "user": "LakeTana",
+      "uid": 17323103,
+      "nodes": [
+        11247223865,
+        11247226442,
+        11247223866
+      ],
+      "tags": {
+        "highway": "service"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1216612298,
+      "timestamp": "2023-10-18T18:29:49Z",
+      "version": 1,
+      "changeset": 142776181,
+      "user": "PerpetualHiker",
+      "uid": 11399630,
+      "nodes": [
+        11272639679,
+        11272639678
+      ],
+      "tags": {
+        "highway": "secondary_link"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314059174,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981,
+      "nodes": [
+        12162590496,
+        12162590497,
+        12162590498,
+        12162590499,
+        12162596101,
+        12162590500,
+        12162590496
+      ],
+      "tags": {
+        "natural": "scrub"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314059175,
+      "timestamp": "2024-09-07T22:19:47Z",
+      "version": 1,
+      "changeset": 156330762,
+      "user": "potato12",
+      "uid": 8733981,
+      "nodes": [
+        12162596102,
+        12162596103,
+        12162596104,
+        12162596105,
+        12162596106,
+        12162596107,
+        12162596108,
+        12162596102
+      ],
+      "tags": {
+        "landuse": "grass"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1528297829,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116,
+      "nodes": [
+        13927275674,
+        13927275673,
+        13927275672,
+        13927275671,
+        13927275670,
+        13927275669,
+        13927275668,
+        13927275674
+      ],
+      "tags": {
+        "generator:source": "solar",
+        "power": "generator"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1528297830,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116,
+      "nodes": [
+        13927275678,
+        13927275677,
+        13927275676,
+        13927275675,
+        13927275678
+      ],
+      "tags": {
+        "generator:source": "solar",
+        "power": "generator"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1528297831,
+      "timestamp": "2026-06-10T21:49:02Z",
+      "version": 1,
+      "changeset": 183945034,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116,
+      "nodes": [
+        13927275682,
+        13927275681,
+        13927275680,
+        13927275679,
+        13927275682
+      ],
+      "tags": {
+        "generator:source": "solar",
+        "power": "generator"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1528304936,
+      "timestamp": "2026-06-10T22:27:19Z",
+      "version": 1,
+      "changeset": 183945749,
+      "user": "Laeeba Hafeez Malik",
+      "uid": 24172116,
+      "nodes": [
+        13927363159,
+        13927363162,
+        13927363161,
+        13927363160,
+        13927363159
+      ],
+      "tags": {
+        "generator:source": "solar",
+        "power": "generator"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1535057989,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981,
+      "nodes": [
+        13986797483,
+        13986797484,
+        13986797485,
+        13986797486,
+        13986797487,
+        13986797488,
+        13986797489,
+        13986797490,
+        13986797491,
+        13986797483
+      ],
+      "tags": {
+        "natural": "wetland"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1535057990,
+      "timestamp": "2026-07-03T20:52:20Z",
+      "version": 1,
+      "changeset": 185061678,
+      "user": "potato12",
+      "uid": 8733981,
+      "nodes": [
+        13986797492,
+        13986797493,
+        13986797494,
+        13986797495,
+        13986797496,
+        13986797497,
+        13986797498,
+        13986797499,
+        13986797492
+      ],
+      "tags": {
+        "natural": "wetland"
+      }
+    }
+  ]
+}

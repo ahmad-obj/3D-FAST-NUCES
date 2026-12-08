@@ -1,0 +1,13 @@
+{
+  "projected_crs": "EPSG:32643",
+  "geographic_crs": "EPSG:4326",
+  "origin_utm_x": 316073.8303310619,
+  "origin_utm_y": 3725831.547529772,
+  "origin_lon_lat": [
+    73.0164364790019,
+    33.65646586903689
+  ],
+  "campus_area_sqm": 62321.0751300785,
+  "campus_width_m": 380.20131606573705,
+  "campus_height_m": 327.252253936138
+}

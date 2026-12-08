@@ -1,0 +1,99 @@
+{
+  "crs": {
+    "geographic": "EPSG:4326",
+    "projected": "EPSG:32643",
+    "origin_utm": [316073.83, 3725831.55],
+    "datum_z_asl_m": 541.5,
+    "campus_axis_angle_deg": 30.0
+  },
+  "buildings": {
+    "Block_A_FSM": {
+      "osm_id": 979951495,
+      "footprint_m": "75.4 x 31.5",
+      "footprint_confidence": "Verified",
+      "levels_above_ground": 3,
+      "semi_basement": true,
+      "estimated_height_m": 15.5,
+      "dome_top_height_m": 22.5,
+      "height_confidence": "Estimated",
+      "roof_features": "12-sided drum + turquoise ribbed dome, tilted rooftop solar arrays, blue water tanks, parapet",
+      "sources": ["GIS-01", "IMG-OFF-03", "IMG-OFF-04", "VID-01", "VID-04"]
+    },
+    "Block_B_FSE": {
+      "osm_id": 979951496,
+      "footprint_m": "L-wing ~70.9 x 66.3 (arm width ~24-27m)",
+      "footprint_confidence": "Verified",
+      "levels_above_ground": 3,
+      "estimated_height_m": 14.5,
+      "dome_top_height_m": 20.5,
+      "height_confidence": "Estimated",
+      "roof_features": "2nd smaller turquoise dome, circular open spiral staircase tower, tilted solar arrays",
+      "sources": ["GIS-01", "IMG-OFF-05", "VID-01", "VID-02", "VID-04"]
+    },
+    "Block_C_Computing": {
+      "osm_id": 1213959846,
+      "footprint_m": "62.7 x 27.8",
+      "footprint_confidence": "Verified",
+      "levels_total": 8,
+      "estimated_height_m": 31.5,
+      "penthouse_height_m": 34.5,
+      "height_confidence": "Estimated",
+      "distinctive_features": "10 diagonal V-struts on G/1F colonnade, white slanted terrace awning at L2, open corner balconies, twin 3x3 green glass curtain walls, rooftop solar",
+      "sources": ["GIS-01", "IMG-OFF-06", "VID-01", "VID-03", "VID-04"]
+    },
+    "Block_D_New_Computing": {
+      "osm_id": null,
+      "footprint_m": "~62.5 x 27.7 (replacing former Warehouse 1213959856 and old Mosque 1213959857 site, u=[-1.5, 61.0], v=[-82.7, -55.0])",
+      "footprint_confidence": "Estimated",
+      "levels_total": 8,
+      "estimated_height_m": 31.5,
+      "height_confidence": "Estimated",
+      "skybridge_connection": "5-level enclosed skybridges spanning ~8.0m alley to Block C",
+      "distinctive_features": "Similar scale to Block C (~62.5m wide), no diagonal struts; vertical slit windows at base, 5-bay L2 open loggia, 12-bay L3 window band, 4 vertical glass slits on flanking towers, twin 3x3 curtain walls, panoramic glass elevators (Oct 2026)",
+      "sources": ["IMG-OFF-01", "IMG-OFF-02", "VID-03", "VID-05", "User_Correction"]
+    },
+    "FAST_Mosque": {
+      "osm_id": null,
+      "footprint_m": "~32.0 x 28.0 (relocated north of Basketball & Tennis courts toward A.K. Brohi Road, u=[12.0, 44.0], v=[58.0, 86.0])",
+      "footprint_confidence": "Estimated",
+      "levels_above_ground": 1,
+      "estimated_height_m": 6.2,
+      "height_confidence": "Estimated",
+      "distinctive_features": "Wide rectangular prayer hall with grey sloped/gable roof, cream/white parapet edge walls, front lower porch, white ablution annex on right",
+      "sources": ["VID-03 (e_021, e_022)", "User_Correction"]
+    },
+    "East_Parking_And_Gatehouse": {
+      "osm_id": 1213959855,
+      "footprint_m": "73.2 x 37.9 (parking deck/basement) + ~10x8m SE 2-story gatehouse",
+      "footprint_confidence": "Verified",
+      "estimated_height_m": 6.5,
+      "height_confidence": "Estimated",
+      "sources": ["GIS-01", "VID-02", "IMG-OFF-INT"]
+    },
+    "Main_Gatehouse_And_Carports": {
+      "osm_id": null,
+      "footprint_m": "Gatehouse ~5x5m; 3 solar carport canopies ~48-55m x 6m each",
+      "footprint_confidence": "Estimated",
+      "estimated_height_m": 3.4,
+      "height_confidence": "Estimated",
+      "sources": ["VID-01", "VID-03"]
+    },
+    "Gazebos_And_Sheds": {
+      "osm_id": null,
+      "footprint_m": "3 octagonal green-roofed gazebos (r~3.0m) + bus shelter shed (14x4m)",
+      "footprint_confidence": "Estimated",
+      "estimated_height_m": 3.8,
+      "height_confidence": "Estimated",
+      "sources": ["IMG-OFF-01", "IMG-OFF-07", "VID-01"]
+    }
+  },
+  "interiors": {
+    "Block_A_Lobby_And_Corridor": {"confidence": "Estimated", "sources": ["VID-03"]},
+    "Auditorium_Lecture_Theater": {"confidence": "Estimated", "sources": ["VID-03"]},
+    "Block_C_D_HU_Beg_Library": {"confidence": "Estimated", "sources": ["IMG-OFF-INT"]},
+    "Block_C_D_B1_Cafeteria": {"confidence": "Estimated", "sources": ["IMG-OFF-INT", "VID-03"]},
+    "Block_C_D_Top_Veranda_And_Elevator": {"confidence": "Estimated", "sources": ["VID-03", "VID-05"]},
+    "East_Underground_Parking": {"confidence": "Estimated", "sources": ["IMG-OFF-INT"]},
+    "Indoor_Table_Tennis_Hall": {"confidence": "Inferred", "sources": ["IMG-OFF-INT"]}
+  }
+}

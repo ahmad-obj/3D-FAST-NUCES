@@ -1,0 +1,166 @@
+{
+  "project": "FAST-NUCES Islamabad Campus 3D Digital Twin",
+  "location": {
+    "address": "3 A.K. Brohi Road, Sector H-11/4, Islamabad, Pakistan",
+    "osm_way_id": 212033242,
+    "center_wgs84": [33.65646587, 73.01643648],
+    "crs_projected": "EPSG:32643",
+    "origin_utm_m": [316073.83, 3725831.55],
+    "campus_area_sqm": 62321.1,
+    "campus_grid_rotation_deg": 30.0
+  },
+  "sources": [
+    {
+      "id": "GIS-01",
+      "type": "vector_gis",
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=73.0135,33.6540,73.0195,33.6585",
+      "date": "2026-12-09",
+      "depicts": "Campus boundary, Blocks A/B/C footprints, Mosque, Underground Parking, Sports Pitches, Lawns, Paths, Roads",
+      "reliability": "High for pre-2025 footprints; incomplete for 2025 Block D east wing",
+      "license": "ODbL 1.0"
+    },
+    {
+      "id": "GIS-02",
+      "type": "dem_elevation",
+      "url": "https://api.open-meteo.com/v1/elevation",
+      "date": "2026-12-09",
+      "depicts": "7x7 Copernicus/SRTM 30m elevation grid (535m to 552m ASL, gentle SW-to-NE slope)",
+      "reliability": "Moderate (30m posting; supplemented by observed campus plinths/steps)",
+      "license": "Open Data"
+    },
+    {
+      "id": "IMG-OFF-01",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/campus-1.webp",
+      "local_path": "references/images/official/campus-1.webp",
+      "date": "2025/2026",
+      "depicts": "Block D (East) and Block C (West) joined by 5-level skybridges, 2 green gazebos",
+      "perspective": "Aerial/elevated NE looking SW",
+      "reliability": "High (Official university site)",
+      "restrictions": "University promotional media, reference only"
+    },
+    {
+      "id": "IMG-OFF-02",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/campus-8.webp",
+      "local_path": "references/images/official/campus-8.webp",
+      "date": "2025",
+      "depicts": "Block D east/north facade nearing completion, Block C and Block A dome behind",
+      "perspective": "Ground/low-elevated East looking WSW",
+      "reliability": "High"
+    },
+    {
+      "id": "IMG-OFF-03",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/campus-100.webp",
+      "local_path": "references/images/official/campus-100.webp",
+      "date": "2024/2025",
+      "depicts": "Block A (FSM) full east elevation, turquoise dome, solar panels, spiral stair of Block B",
+      "perspective": "Elevated NE looking SW",
+      "reliability": "High"
+    },
+    {
+      "id": "IMG-OFF-04",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/fsm-photo-3.webp",
+      "local_path": "references/images/official/fsm-photo-3.webp",
+      "date": "2024/2025",
+      "depicts": "Block A front facade, A plaque, 3-tier fountain, terracotta pots, hedges",
+      "perspective": "Axial front looking WSW",
+      "reliability": "High"
+    },
+    {
+      "id": "IMG-OFF-05",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/fse-photo-2.webp",
+      "local_path": "references/images/official/fse-photo-2.webp",
+      "date": "2024/2025",
+      "depicts": "Block B courtyard, B plaque, teal portal, spiral stair tower, 2nd dome, rooftop solar",
+      "perspective": "Courtyard NE looking SW",
+      "reliability": "High"
+    },
+    {
+      "id": "IMG-OFF-06",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/fsc-photo-1.webp",
+      "local_path": "references/images/official/fsc-photo-1.webp",
+      "date": "2022-2024",
+      "depicts": "Block C north facade (pre-strut/terrace-canopy or wide elevation), Block B edge right",
+      "perspective": "CS Lawn looking SSE",
+      "reliability": "High"
+    },
+    {
+      "id": "IMG-OFF-07",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/campus-6.webp",
+      "local_path": "references/images/official/campus-6.webp",
+      "date": "2024/2025",
+      "depicts": "Basketball court, Tennis court, floodlights, green gazebo, A.K. Brohi Rd",
+      "perspective": "Elevated South looking NNW",
+      "reliability": "High"
+    },
+    {
+      "id": "IMG-OFF-INT",
+      "type": "official_photo_set",
+      "url": "https://isb.nu.edu.pk/NEW/campusFacilities.php",
+      "local_path": "references/images/official/campus-2.webp, campus-3.webp, campus-7.webp, campus-9.webp, showcase-2.webp, students-5.webp, teacher-1.webp",
+      "date": "2024/2025",
+      "depicts": "Interiors: H.U. Beg Library (campus-3), Cafeteria (campus-9, teacher-1), Underground Parking (campus-7), Table Tennis Hall (campus-2), Futsal Night (showcase-2)",
+      "reliability": "High"
+    },
+    {
+      "id": "VID-01",
+      "type": "drone_video",
+      "url": "https://www.youtube.com/watch?v=WM8yPT_qKfY",
+      "local_path": "references/videos/WM8yPT_qKfY.mp4",
+      "date": "2024-07-30",
+      "depicts": "Aerial orbit over Main Gate, solar carports, Block A/B roofs & solar, Block C front with diagonal struts, Cricket Ground, Futsal, Basketball, Banyan tree",
+      "reliability": "High"
+    },
+    {
+      "id": "VID-02",
+      "type": "drone_video",
+      "url": "https://www.youtube.com/watch?v=l93s14IYHLQ",
+      "local_path": "references/videos/l93s14IYHLQ.mp4",
+      "date": "2024-06-04",
+      "depicts": "Bird's-eye campus survey: Fountain courtyard, Block A/B, East Cricket/Futsal/Mosque/Warehouse/Parking",
+      "reliability": "High"
+    },
+    {
+      "id": "VID-03",
+      "type": "walkthrough_video",
+      "url": "https://www.youtube.com/watch?v=WKkspjTVv5A",
+      "local_path": "references/videos/WKkspjTVv5A.mp4",
+      "date": "2026-03-24",
+      "depicts": "2026 ground walkthrough: Main gate, avenue, Block A lobby, Auditorium, Block B, Block C/D side-by-side with skybridges, Outdoor pergola patio, B1 Cafeteria, Panoramic elevator, Top-floor veranda",
+      "reliability": "High (Latest 2026 configuration)"
+    },
+    {
+      "id": "VID-04",
+      "type": "drone_video",
+      "url": "https://www.youtube.com/watch?v=bQrVWW9if0g",
+      "local_path": "references/videos/bQrVWW9if0g.mp4",
+      "date": "2023-01-23",
+      "depicts": "264 kW rooftop solar arrays across Block A, B, C",
+      "reliability": "High"
+    },
+    {
+      "id": "VID-05",
+      "type": "news_short",
+      "url": "https://www.youtube.com/shorts/NXTKAykk1FE",
+      "local_path": "references/videos/NXTKAykk1FE.mp4",
+      "date": "2026-10-15",
+      "depicts": "Block D newly installed panoramic glass elevators",
+      "reliability": "High (Oct 2026)"
+    },
+    {
+      "id": "VID-06",
+      "type": "drone_video",
+      "url": "https://www.youtube.com/watch?v=0WB0LHBI1es",
+      "local_path": "references/videos/0WB0LHBI1es.mp4",
+      "date": "2019-01-10",
+      "depicts": "Historical pre-solar-carport drone orthophotos of FSM fountain plaza and Block A/B",
+      "reliability": "Medium (Historical layout reference for Block A/B courtyard only)"
+    }
+  ]
+}
