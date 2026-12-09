@@ -193,3 +193,51 @@ def get_campus_materials():
         mats[key] = m
 
     return mats
+
+
+def get_phase2_clay_materials():
+    """Return neutral architectural clay palette for Phase 2 geometry/proportion evaluation.
+    Preserves clear tonal separation between walls, window recesses, drums, domes, and ground slabs
+    without compensating for missing or inaccurate massing with decorative textures."""
+    clay_specs = {
+        "sandstone": ((0.76, 0.74, 0.71), 0.85),
+        "peach_brick": ((0.64, 0.59, 0.54), 0.85),
+        "turquoise_tile": ((0.46, 0.53, 0.55), 0.70),
+        "comp_white": ((0.84, 0.83, 0.81), 0.82),
+        "glass_green": ((0.14, 0.16, 0.17), 0.55),
+        "glass_clear": ((0.35, 0.38, 0.40), 0.45),
+        "frame_dark": ((0.20, 0.20, 0.21), 0.65),
+        "steel": ((0.58, 0.59, 0.60), 0.55),
+        "solar_pv": ((0.24, 0.26, 0.29), 0.55),
+        "carport_teal": ((0.52, 0.56, 0.58), 0.78),
+        "red_brick": ((0.56, 0.52, 0.49), 0.88),
+        "paver_grey": ((0.55, 0.55, 0.54), 0.88),
+        "asphalt": ((0.36, 0.36, 0.37), 0.90),
+        "grass": ((0.52, 0.55, 0.48), 0.92),
+        "turf_green": ((0.45, 0.50, 0.44), 0.88),
+        "court_blue": ((0.48, 0.52, 0.56), 0.85),
+        "court_pink": ((0.58, 0.52, 0.52), 0.85),
+        "court_yellow": ((0.65, 0.62, 0.52), 0.85),
+        "white_line": ((0.86, 0.86, 0.85), 0.78),
+        "canopy_white": ((0.88, 0.88, 0.87), 0.75),
+        "roof_grey": ((0.50, 0.51, 0.52), 0.80),
+        "water_tank_blue": ((0.45, 0.50, 0.55), 0.70),
+        "water_fountain": ((0.40, 0.46, 0.48), 0.50),
+        "wood_warm": ((0.48, 0.44, 0.40), 0.82),
+        "chair_red": ((0.55, 0.45, 0.44), 0.78),
+        "picnic_green": ((0.48, 0.52, 0.48), 0.80),
+        "plaque_white": ((0.88, 0.88, 0.88), 0.75),
+        "bark_brown": ((0.40, 0.38, 0.36), 0.90),
+        "foliage_green": ((0.44, 0.47, 0.42), 0.90),
+        "foliage_banyan": ((0.44, 0.46, 0.41), 0.90),
+        "soil_ground": ((0.56, 0.54, 0.51), 0.94),
+    }
+    mats = {}
+    for key, (col, rgh) in clay_specs.items():
+        m, n, l, b = _ensure_principled(f"Clay_{key}")
+        b.inputs['Base Color'].default_value = (*col, 1.0)
+        b.inputs['Roughness'].default_value = rgh
+        b.inputs['Metallic'].default_value = 0.0
+        m.diffuse_color = (*col, 1.0)
+        mats[key] = m
+    return mats

@@ -159,8 +159,69 @@
       "url": "https://www.youtube.com/watch?v=0WB0LHBI1es",
       "local_path": "references/videos/0WB0LHBI1es.mp4",
       "date": "2019-01-10",
+      "epoch": "historical_2019",
       "depicts": "Historical pre-solar-carport drone orthophotos of FSM fountain plaza and Block A/B",
-      "reliability": "Medium (Historical layout reference for Block A/B courtyard only)"
+      "reliability": "Medium (Historical layout reference for Block A/B courtyard and footprints only)"
+    },
+    {
+      "id": "IMG-OFF-08",
+      "type": "official_photo",
+      "url": "https://isb.nu.edu.pk/NEW/assets/img/education/showcase-1.webp",
+      "local_path": "references/images/official/showcase-1.webp",
+      "date": "2024/2025",
+      "epoch": "current_2025_2026",
+      "depicts": "High elevated NNW panorama across campus toward A.K. Brohi Rd and Margalla Hills",
+      "reliability": "High"
+    },
+    {
+      "id": "VID-07",
+      "type": "promo_video",
+      "url": "https://www.youtube.com/watch?v=3AMj9NSvKrI",
+      "local_path": "references/videos/3AMj9NSvKrI.mp4",
+      "date": "2025-07",
+      "epoch": "current_2025_2026",
+      "depicts": "FAST Islamabad Fall 2025 Admissions drone & courtyard views: straight-on Block C+D North elevation, Block A aerial/ground front, Block B courtyard",
+      "reliability": "High (Keystone ortho-like exterior elevation views of Block A, C, D)"
+    },
+    {
+      "id": "VID-08",
+      "type": "tour_video",
+      "url": "https://www.youtube.com/watch?v=Px1w2ZpqHBY",
+      "local_path": "references/videos/Px1w2ZpqHBY.mp4",
+      "date": "2024",
+      "epoch": "transitional_2023_2024",
+      "depicts": "Campus tour: SW aerial overview of A.K. Brohi Rd & Main Gate, Block A West side facade, axial Block B courtyard, Block C with Block D excavation pit",
+      "reliability": "High (Clear Block A West/NW elevations and Block B axial courtyard)"
+    },
+    {
+      "id": "VID-09",
+      "type": "walkthrough_video",
+      "url": "https://www.youtube.com/watch?v=6P8L5t4QojY",
+      "local_path": "references/videos/6P8L5t4QojY.mp4",
+      "date": "2025-05",
+      "epoch": "current_2025_2026",
+      "depicts": "23-min May 2025 drone & ground walkthrough: high aerials of Basketball/Tennis/Cricket/Futsal, Relocated Mosque Hall, Block D East flank, Block B solar roof",
+      "reliability": "High (Clear aerial views of Relocated Mosque & Block D East facade)"
+    },
+    {
+      "id": "VID-10",
+      "type": "walkthrough_video",
+      "url": "https://www.youtube.com/watch?v=OmhqKH4CaOs",
+      "local_path": "references/videos/OmhqKH4CaOs.mp4",
+      "date": "2025-10",
+      "epoch": "current_2025_2026",
+      "depicts": "Oct/Nov 2025 ground walkthrough: Block B/Block A SE courtyard connector & fountain, Courts awnings, Relocated Mosque / NW walkway",
+      "reliability": "High"
+    },
+    {
+      "id": "VID-11",
+      "type": "event_video",
+      "url": "https://www.youtube.com/watch?v=AqoRdIkrRko",
+      "local_path": "references/videos/AqoRdIkrRko.mp4",
+      "date": "2024/2025",
+      "epoch": "current_2025_2026",
+      "depicts": "Aero Wars on Cricket Ground showing white ground pavilion / Mosque back & CS Lawn trees",
+      "reliability": "Medium"
     }
   ]
 }

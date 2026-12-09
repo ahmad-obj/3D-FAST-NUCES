@@ -1,83 +1,76 @@
 {
-  "blend_file": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/blend/FAST_Islamabad_FINAL.blend",
+  "blend_file": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/blend/FAST_Islamabad_Phase2_Geometry.blend",
   "units": {
     "system": "METRIC",
     "scale_length": 1.0,
     "length_unit": "METERS"
   },
   "scene_totals": {
-    "objects": 69,
-    "meshes": 47,
-    "materials": 32,
+    "objects": 47,
+    "meshes": 40,
+    "materials": 28,
     "collections": [
       "01_Terrain_And_Roads",
       "02_Exterior_Architecture",
       "03_Lawns_And_Sports",
       "04_Site_Structures",
-      "05_Cameras_And_Lights",
-      "06_Interiors",
-      "07_Landscaping_And_Context",
-      "Interior_BlockA_Lobby_Auditorium",
-      "Interior_BlockC_B1_Cafeteria",
-      "Interior_BlockCD_HU_Beg_Library",
-      "Interior_BlockD_Veranda_Elevator",
-      "Interior_East_Covered_Parking"
+      "05_Cameras_And_Lights"
     ],
-    "total_vertices": 76579,
-    "total_polygons": 69047
+    "total_vertices": 57443,
+    "total_polygons": 43663
   },
   "mesh_checks": [
     {
       "name": "Block_A_FSM",
-      "verts": 10625,
-      "polys": 7884,
+      "verts": 12881,
+      "polys": 9632,
       "zero_area_faces": 0,
-      "confidence": "Verified",
-      "sources": "GIS-01, IMG-OFF-03, IMG-OFF-04, VID-01, VID-04",
-      "u_span_m": 35.32,
-      "v_span_m": 79.23,
+      "confidence": "Measured",
+      "sources": "GIS-01 (979951495), IMG-OFF-03, IMG-OFF-04, VID-07 (f_003, f_022), VID-08 (f_001)",
+      "u_span_m": 37.85,
+      "v_span_m": 79.47,
       "z_min_m": 0.03,
-      "z_max_m": 28.58,
-      "height_m": 28.55
+      "z_max_m": 24.9,
+      "height_m": 24.88
     },
     {
       "name": "Block_B_FSE",
-      "verts": 10997,
-      "polys": 8161,
+      "verts": 11345,
+      "polys": 8440,
       "zero_area_faces": 0,
-      "confidence": "Verified",
-      "sources": "GIS-01, IMG-OFF-05, VID-01, VID-02, VID-03, VID-04",
-      "u_span_m": 71.6,
-      "v_span_m": 71.9,
+      "confidence": "Measured",
+      "sources": "GIS-01 (979951496), IMG-OFF-05, VID-01, VID-08 (f_005), VID-09 (f_017), VID-10 (f_010, f_013)",
+      "u_span_m": 70.45,
+      "v_span_m": 71.08,
       "z_min_m": 0.32,
-      "z_max_m": 23.52,
-      "height_m": 23.2
+      "z_max_m": 21.85,
+      "height_m": 21.53
     },
     {
       "name": "Block_C_Computing",
-      "verts": 12568,
-      "polys": 9406,
+      "verts": 13380,
+      "polys": 10029,
       "zero_area_faces": 0,
-      "confidence": "Verified",
-      "sources": "GIS-01, IMG-OFF-06, VID-01, VID-03, VID-04",
+      "confidence": "Measured",
+      "sources": "GIS-01 (1213959846), IMG-OFF-01, VID-01, VID-07 (f_004), VID-08 (f_006)",
       "u_span_m": 72.7,
-      "v_span_m": 39.13,
+      "v_span_m": 39.08,
       "z_min_m": -2.98,
-      "z_max_m": 34.37,
-      "height_m": 37.35
+      "z_max_m": 36.54,
+      "height_m": 39.52
     },
     {
       "name": "Block_D_Computing",
-      "verts": 13192,
-      "polys": 9878,
+      "verts": 14496,
+      "polys": 10872,
       "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "IMG-OFF-01, IMG-OFF-02, VID-03, VID-05, User_Correction",
-      "u_span_m": 70.9,
-      "v_span_m": 30.7,
-      "z_min_m": -2.46,
-      "z_max_m": 28.94,
-      "height_m": 31.4
+      "confidence": "Estimated_Calibrated",
+      "sources": "IMG-OFF-01, IMG-OFF-02, VID-07 (f_004), VID-09 (f_001, f_002), VID-05",
+      "u_span_m": 73.82,
+      "v_span_m": 30.6,
+      "z_min_m": -2.0,
+      "z_max_m": 36.07,
+      "height_m": 38.07
     },
     {
       "name": "Campus_Perimeter_Wall",
@@ -93,186 +86,108 @@
       "height_m": 8.5
     },
     {
-      "name": "Context_Neighbor_And_Margalla_Hills",
-      "verts": 155,
-      "polys": 102,
-      "zero_area_faces": 0,
-      "confidence": "Inferred",
-      "sources": "GIS-01, VID-01, VID-03 (e_022)",
-      "u_span_m": 6413.55,
-      "v_span_m": 4795.89,
-      "z_min_m": -4.0,
-      "z_max_m": 293.37,
-      "height_m": 297.37
-    },
-    {
       "name": "Court_Cricket_Nets",
-      "verts": 41,
-      "polys": 40,
+      "verts": 8,
+      "polys": 6,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-01",
       "u_span_m": 26.78,
       "v_span_m": 37.96,
-      "z_min_m": -3.12,
-      "z_max_m": -2.24,
-      "height_m": 0.88
+      "z_min_m": -2.85,
+      "z_max_m": -2.53,
+      "height_m": 0.32
     },
     {
       "name": "Court_Volleyball",
-      "verts": 35,
-      "polys": 34,
+      "verts": 8,
+      "polys": 6,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-01",
       "u_span_m": 37.82,
       "v_span_m": 18.25,
-      "z_min_m": -2.1,
-      "z_max_m": -1.19,
-      "height_m": 0.91
+      "z_min_m": -1.78,
+      "z_max_m": -1.48,
+      "height_m": 0.3
+    },
+    {
+      "name": "East_Campus_Graded_Plaza",
+      "verts": 8,
+      "polys": 6,
+      "zero_area_faces": 0,
+      "confidence": "Estimated_Calibrated",
+      "sources": "IMG-OFF-01, VID-07 (f_004)",
+      "u_span_m": 140.0,
+      "v_span_m": 41.0,
+      "z_min_m": -2.5,
+      "z_max_m": 1.22,
+      "height_m": 3.72
     },
     {
       "name": "East_Parking_Lot",
-      "verts": 73,
-      "polys": 72,
+      "verts": 8,
+      "polys": 6,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-02",
       "u_span_m": 73.2,
       "v_span_m": 37.87,
-      "z_min_m": -2.18,
-      "z_max_m": -0.64,
-      "height_m": 1.53
+      "z_min_m": -1.79,
+      "z_max_m": -1.19,
+      "height_m": 0.6
     },
     {
       "name": "FAST_Mosque_Relocated",
       "verts": 248,
       "polys": 182,
       "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "VID-03 (e_021, e_022), User_Correction",
-      "u_span_m": 38.08,
-      "v_span_m": 26.2,
-      "z_min_m": -1.55,
-      "z_max_m": 6.05,
-      "height_m": 7.6
-    },
-    {
-      "name": "Interior_BlockA_Lobby_And_Auditorium",
-      "verts": 2264,
-      "polys": 1674,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "VID-03 (f_014..f_018)",
-      "u_span_m": 25.0,
-      "v_span_m": 39.73,
-      "z_min_m": 3.03,
-      "z_max_m": 8.13,
-      "height_m": 5.1
-    },
-    {
-      "name": "Interior_BlockC_Cafeteria",
-      "verts": 4960,
-      "polys": 3720,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "IMG-OFF-INT (campus-9, teacher-1), VID-03 (f_028)",
-      "u_span_m": 52.0,
-      "v_span_m": 20.0,
-      "z_min_m": -2.48,
-      "z_max_m": 1.22,
-      "height_m": 3.7
-    },
-    {
-      "name": "Interior_BlockD_Veranda_Seating",
-      "verts": 1088,
-      "polys": 816,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "VID-03 (f_034, e_015), VID-05",
-      "u_span_m": 38.0,
-      "v_span_m": 2.8,
-      "z_min_m": 7.24,
-      "z_max_m": 8.23,
-      "height_m": 0.99
-    },
-    {
-      "name": "Interior_East_Covered_Parking",
-      "verts": 520,
-      "polys": 390,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "GIS-01, IMG-OFF-INT (campus-7)",
-      "u_span_m": 70.0,
-      "v_span_m": 34.0,
-      "z_min_m": -6.12,
-      "z_max_m": -2.92,
-      "height_m": 3.2
-    },
-    {
-      "name": "Interior_HU_Beg_Library",
-      "verts": 1784,
-      "polys": 1338,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "IMG-OFF-INT (campus-3, students-4)",
-      "u_span_m": 52.0,
-      "v_span_m": 20.0,
-      "z_min_m": 12.55,
-      "z_max_m": 16.22,
-      "height_m": 3.67
-    },
-    {
-      "name": "Landscaping_Trees_And_Planters",
-      "verts": 11500,
-      "polys": 19750,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "IMG-OFF-03, VID-01, VID-02, VID-03",
-      "u_span_m": 168.97,
-      "v_span_m": 125.26,
-      "z_min_m": -1.13,
-      "z_max_m": 16.59,
-      "height_m": 17.72
+      "confidence": "Estimated_Calibrated",
+      "sources": "VID-03 (e_021, e_022), VID-09 (f_001, f_002), VID-10 (f_022), User_Correction",
+      "u_span_m": 35.27,
+      "v_span_m": 17.4,
+      "z_min_m": -1.49,
+      "z_max_m": 5.96,
+      "height_m": 7.45
     },
     {
       "name": "Lawn_CS",
-      "verts": 97,
-      "polys": 96,
+      "verts": 8,
+      "polys": 6,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-01",
       "u_span_m": 69.2,
-      "v_span_m": 79.0,
-      "z_min_m": -0.27,
-      "z_max_m": 1.52,
-      "height_m": 1.78
+      "v_span_m": 85.0,
+      "z_min_m": 0.44,
+      "z_max_m": 0.74,
+      "height_m": 0.3
     },
     {
       "name": "Lawn_EE",
-      "verts": 27,
-      "polys": 26,
+      "verts": 12,
+      "polys": 8,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-01",
       "u_span_m": 23.8,
       "v_span_m": 20.46,
-      "z_min_m": 1.26,
-      "z_max_m": 2.01,
-      "height_m": 0.74
+      "z_min_m": 1.51,
+      "z_max_m": 1.99,
+      "height_m": 0.48
     },
     {
       "name": "Lawn_FSM",
-      "verts": 61,
-      "polys": 60,
+      "verts": 8,
+      "polys": 6,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-01",
       "u_span_m": 20.26,
       "v_span_m": 75.93,
-      "z_min_m": 0.79,
-      "z_max_m": 1.87,
-      "height_m": 1.08
+      "z_min_m": 1.22,
+      "z_max_m": 1.7,
+      "height_m": 0.48
     },
     {
       "name": "North_Parking_Lot",
@@ -281,11 +196,11 @@
       "zero_area_faces": 0,
       "confidence": "Estimated",
       "sources": "VID-01, GIS-01",
-      "u_span_m": 110.0,
-      "v_span_m": 34.0,
-      "z_min_m": -0.23,
-      "z_max_m": 0.63,
-      "height_m": 0.86
+      "u_span_m": 112.0,
+      "v_span_m": 24.0,
+      "z_min_m": 0.01,
+      "z_max_m": 0.49,
+      "height_m": 0.48
     },
     {
       "name": "Path_1213959847",
@@ -367,16 +282,16 @@
     },
     {
       "name": "Pitch_Cricket_Ground",
-      "verts": 99,
-      "polys": 98,
+      "verts": 28,
+      "polys": 16,
       "zero_area_faces": 0,
       "confidence": "Verified",
       "sources": "GIS-01, VID-01",
       "u_span_m": 106.33,
       "v_span_m": 109.14,
-      "z_min_m": -2.55,
-      "z_max_m": -0.6,
-      "height_m": 1.95
+      "z_min_m": -1.69,
+      "z_max_m": -1.4,
+      "height_m": 0.29
     },
     {
       "name": "Road_1008652413",
@@ -587,19 +502,6 @@
       "height_m": 0.28
     },
     {
-      "name": "Site_Furniture_Hedges_And_Details",
-      "verts": 1240,
-      "polys": 872,
-      "zero_area_faces": 0,
-      "confidence": "Estimated",
-      "sources": "IMG-OFF-03, IMG-OFF-04, VID-01, VID-02",
-      "u_span_m": 108.35,
-      "v_span_m": 122.53,
-      "z_min_m": 0.28,
-      "z_max_m": 33.59,
-      "height_m": 33.31
-    },
-    {
       "name": "Site_Gates_Carports_Gazebos",
       "verts": 656,
       "polys": 490,
@@ -645,24 +547,28 @@
       "osm_id": 979951495,
       "ref_u_span_m": 32.19,
       "ref_v_span_m": 75.85,
-      "model_u_span_m": 35.32,
-      "model_v_span_m": 79.23,
-      "delta_u_m": 3.13,
-      "delta_v_m": 3.38,
-      "model_height_m": 28.55,
-      "confidence": "Verified"
+      "model_u_span_m": 37.85,
+      "model_v_span_m": 79.47,
+      "delta_u_m": 5.66,
+      "delta_v_m": 3.62,
+      "z_max_m": 24.9,
+      "model_height_m": 24.88,
+      "height_uncertainty_1sigma_m": 2.6,
+      "confidence": "Measured"
     },
     {
       "object": "Block_B_FSE",
       "osm_id": 979951496,
       "ref_u_span_m": 70.85,
       "ref_v_span_m": 66.33,
-      "model_u_span_m": 71.6,
-      "model_v_span_m": 71.9,
-      "delta_u_m": 0.75,
-      "delta_v_m": 5.57,
-      "model_height_m": 23.2,
-      "confidence": "Verified"
+      "model_u_span_m": 70.45,
+      "model_v_span_m": 71.08,
+      "delta_u_m": -0.4,
+      "delta_v_m": 4.75,
+      "z_max_m": 21.85,
+      "model_height_m": 21.53,
+      "height_uncertainty_1sigma_m": 1.2,
+      "confidence": "Measured"
     },
     {
       "object": "Block_C_Computing",
@@ -670,11 +576,13 @@
       "ref_u_span_m": 62.7,
       "ref_v_span_m": 27.77,
       "model_u_span_m": 72.7,
-      "model_v_span_m": 39.13,
+      "model_v_span_m": 39.08,
       "delta_u_m": 10.0,
-      "delta_v_m": 11.36,
-      "model_height_m": 37.35,
-      "confidence": "Verified"
+      "delta_v_m": 11.31,
+      "z_max_m": 36.54,
+      "model_height_m": 39.52,
+      "height_uncertainty_1sigma_m": 3.6,
+      "confidence": "Measured"
     },
     {
       "object": "Lawn_FSM",
@@ -683,9 +591,11 @@
       "ref_v_span_m": 75.93,
       "model_u_span_m": 20.26,
       "model_v_span_m": 75.93,
-      "delta_u_m": 0.0,
+      "delta_u_m": -0.0,
       "delta_v_m": 0.0,
-      "model_height_m": 1.08,
+      "z_max_m": 1.7,
+      "model_height_m": 0.48,
+      "height_uncertainty_1sigma_m": 0.2,
       "confidence": "Verified"
     },
     {
@@ -695,170 +605,254 @@
       "ref_v_span_m": 109.14,
       "model_u_span_m": 106.33,
       "model_v_span_m": 109.14,
-      "delta_u_m": 0.0,
+      "delta_u_m": -0.0,
       "delta_v_m": 0.0,
-      "model_height_m": 1.95,
+      "z_max_m": -1.4,
+      "model_height_m": 0.29,
+      "height_uncertainty_1sigma_m": 0.2,
       "confidence": "Verified"
+    },
+    {
+      "object": "Block_D_Computing",
+      "osm_id": null,
+      "ref_u_span_m": 63.5,
+      "ref_v_span_m": 27.7,
+      "model_u_span_m": 73.82,
+      "model_v_span_m": 30.6,
+      "z_max_m": 36.07,
+      "model_height_m": 38.07,
+      "height_uncertainty_1sigma_m": 3.8,
+      "confidence": "Estimated_Calibrated"
+    },
+    {
+      "object": "FAST_Mosque_Relocated",
+      "osm_id": null,
+      "ref_u_min_m": 13.0,
+      "ref_v_min_m": 53.5,
+      "model_u_range": [
+        12.3,
+        47.57
+      ],
+      "model_v_range": [
+        51.0,
+        68.4
+      ],
+      "z_max_m": 5.96,
+      "height_uncertainty_1sigma_m": 2.5,
+      "confidence": "Estimated_Calibrated"
     }
   ],
+  "architectural_coherence_checks": [
+    {
+      "check": "Block_C_vs_Block_D_Skyline_Match",
+      "block_c_zmax_m": 36.54,
+      "block_d_zmax_m": 36.07,
+      "delta_z_m": 0.47,
+      "pass": true
+    },
+    {
+      "check": "Relocated_Mosque_North_of_Courts",
+      "mosque_u_min_m": 12.3,
+      "mosque_v_min_m": 51.0,
+      "clearance_north_of_basketball_m": 2.2,
+      "pass": true
+    },
+    {
+      "check": "Solar_Carports_Clear_of_CS_Lawn",
+      "cs_lawn_vmax_m": 42.0,
+      "carports_vmin_m": 53.3,
+      "gap_m": 11.3,
+      "pass": true
+    }
+  ],
+  "camera_comparison_deltas": {
+    "cam_block_cd_north": {
+      "pnp_rms_px": 10.47,
+      "baseline_edge_f1": 0.251,
+      "phase2_edge_f1": 0.273,
+      "edge_f1_delta": 0.022
+    },
+    "cam_block_c_detail": {
+      "pnp_rms_px": 14.97,
+      "baseline_edge_f1": 0.236,
+      "phase2_edge_f1": 0.217,
+      "edge_f1_delta": -0.019
+    },
+    "cam_block_a_aerial": {
+      "pnp_rms_px": 11.78,
+      "baseline_edge_f1": 0.179,
+      "phase2_edge_f1": 0.179,
+      "edge_f1_delta": 0.0
+    },
+    "cam_courtyard_px1": {
+      "pnp_rms_px": 25.92,
+      "baseline_edge_f1": 0.247,
+      "phase2_edge_f1": 0.259,
+      "edge_f1_delta": 0.012
+    },
+    "cam_east_6p8_f001": {
+      "pnp_rms_px": 9.97,
+      "baseline_edge_f1": 0.197,
+      "phase2_edge_f1": 0.177,
+      "edge_f1_delta": -0.02
+    },
+    "cam_east_6p8_f002": {
+      "pnp_rms_px": 21.58,
+      "baseline_edge_f1": 0.223,
+      "phase2_edge_f1": 0.295,
+      "edge_f1_delta": 0.072
+    },
+    "cam_campus1_4k": {
+      "pnp_rms_px": 28.38,
+      "baseline_edge_f1": 0.239,
+      "phase2_edge_f1": 0.163,
+      "edge_f1_delta": -0.076
+    },
+    "cam_block_b_court": {
+      "pnp_rms_px": 30.46,
+      "baseline_edge_f1": null,
+      "phase2_edge_f1": 0.134,
+      "edge_f1_delta": null
+    }
+  },
   "material_checks": [
     {
-      "name": "Mat_Asphalt",
+      "name": "Clay_asphalt",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_bark_brown",
+      "name": "Clay_canopy_white",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_canopy_white",
+      "name": "Clay_carport_teal",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Carport_Teal",
+      "name": "Clay_chair_red",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_chair_red",
+      "name": "Clay_comp_white",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Computing_White",
+      "name": "Clay_court_blue",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_court_blue",
+      "name": "Clay_court_pink",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_court_pink",
+      "name": "Clay_court_yellow",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_court_yellow",
+      "name": "Clay_frame_dark",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_foliage_banyan",
+      "name": "Clay_glass_clear",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_foliage_green",
+      "name": "Clay_glass_green",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Frame_Charcoal",
+      "name": "Clay_grass",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Glass_Clear",
+      "name": "Clay_paver_grey",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Glass_DarkGreen",
+      "name": "Clay_peach_brick",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Grass_Lawn",
+      "name": "Clay_picnic_green",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Green_Turf",
+      "name": "Clay_plaque_white",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Interior_LED",
+      "name": "Clay_red_brick",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Metal_Steel",
+      "name": "Clay_roof_grey",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Paver_Grey",
+      "name": "Clay_sandstone",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_picnic_green",
+      "name": "Clay_soil_ground",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_plaque_white",
+      "name": "Clay_solar_pv",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Portal_Peach_Brick",
+      "name": "Clay_steel",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_RedBrick_Plaza",
+      "name": "Clay_turf_green",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_roof_grey",
+      "name": "Clay_turquoise_tile",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Sandstone_Cream",
+      "name": "Clay_water_fountain",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_soil_ground",
+      "name": "Clay_water_tank_blue",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Solar_PV",
+      "name": "Clay_white_line",
       "has_principled": true,
       "missing_images": []
     },
     {
-      "name": "Mat_Turquoise_Tile",
-      "has_principled": true,
-      "missing_images": []
-    },
-    {
-      "name": "Mat_water_fountain",
-      "has_principled": true,
-      "missing_images": []
-    },
-    {
-      "name": "Mat_water_tank_blue",
-      "has_principled": true,
-      "missing_images": []
-    },
-    {
-      "name": "Mat_white_line",
-      "has_principled": true,
-      "missing_images": []
-    },
-    {
-      "name": "Mat_wood_warm",
+      "name": "Clay_wood_warm",
       "has_principled": true,
       "missing_images": []
     }

@@ -1,0 +1,184 @@
+{
+  "metadata": {
+    "project": "FAST-NUCES Islamabad Campus — Phase 2 Calibrated Spatial Registry",
+    "crs": "EPSG:32643",
+    "origin_utm_m": [316073.8303310619, 3725831.547529772],
+    "campus_grid_rotation_deg": 30.0,
+    "utm_meridian_convergence_deg": -1.10,
+    "datum_z_asl_m": 542.61,
+    "calibration_method": "PyCOLMAP SIFT SfM + OpenCV 4K Edge Profile Metrology + Multi-View Joint Bundle Adjustment (SciPy soft_l1)",
+    "notes": "All architectural dimensions classified as Measured (GIS/Bundle/4K Pixels), Estimated (cross-view constrained), or Inferred."
+  },
+  "site": {
+    "east_plaza_graded_z_m": 1.22,
+    "plaza_transition_u_range": [-80.0, 68.0],
+    "perimeter_wall_height_m": 2.4,
+    "solar_carports": [
+      {"cu": -48.0, "cv": 74.0, "length_u": 56.0, "width_v": 5.4, "height_m": 2.95},
+      {"cu": -50.0, "cv": 65.0, "length_u": 52.0, "width_v": 5.4, "height_m": 2.95},
+      {"cu": -52.0, "cv": 56.0, "length_u": 48.0, "width_v": 5.4, "height_m": 2.95}
+    ]
+  },
+  "buildings": {
+    "Block_A_FSM": {
+      "confidence": "Measured",
+      "sources": ["GIS-01 (979951495)", "IMG-OFF-03", "IMG-OFF-04", "VID-07 (f_003, f_022)", "VID-08 (f_001)"],
+      "footprint_uv": {"uc": -136.45, "vc": 18.10, "su": 31.50, "sv": 75.40},
+      "plinth_offset_m": 0.35,
+      "plinth_step_h_m": 0.85,
+      "bay_layout": {
+        "south_wing_bays": 5,
+        "center_pavilion_bays": 5,
+        "north_wing_bays": 5,
+        "total_bays_top_floor": 15,
+        "center_pavilion_width_m": 24.0,
+        "wing_width_m": 25.7,
+        "wing_bay_pitch_m": 4.65,
+        "portal_outer_width_m": 12.6,
+        "portal_opening_width_m": 4.6,
+        "portal_sidelight_width_m": 0.95
+      },
+      "heights_above_plinth_m": {
+        "g_h": 3.90,
+        "l1_h": 3.45,
+        "l2_h": 3.45,
+        "l3_h": 3.80,
+        "roof_overhang_h": 0.85,
+        "total_eave_h": 15.45,
+        "eave_uncertainty_m": 2.6,
+        "window_oriel_w": 1.95,
+        "window_oriel_h": 1.55,
+        "l3_window_w": 2.10,
+        "l3_window_h": 1.85
+      },
+      "dome": {
+        "center_u": -128.5,
+        "center_v": 18.10,
+        "radius_m": 4.10,
+        "drum_h_m": 2.05,
+        "cap_h_m": 2.75,
+        "apex_above_plinth_m": 20.78,
+        "uncertainty_m": 1.0
+      }
+    },
+    "Block_B_FSE": {
+      "confidence": "Measured",
+      "sources": ["GIS-01 (979951496)", "IMG-OFF-05", "VID-01", "VID-08 (f_005)", "VID-09 (f_017)", "VID-10 (f_010, f_013)"],
+      "outer_bounds_uv": {
+        "west_u_min": -149.4,
+        "east_u_max": -79.0,
+        "south_v_min": -87.0,
+        "north_v_max": -21.5
+      },
+      "courtyard_geometry": {
+        "chamfer_portal_center_uv": [-119.2, -60.8],
+        "chamfer_angle_deg": 45.0,
+        "chamfer_width_m": 13.6,
+        "portal_brick_width_m": 10.2,
+        "portal_opening_width_m": 4.2,
+        "wing_arch_bays_each": 4,
+        "wing_length_m": 19.6,
+        "veranda_recess_depth_m": 2.35,
+        "stair_tower_north_uv": [-124.5, -32.4],
+        "stair_tower_east_uv": [-90.8, -66.2],
+        "stair_tower_size_m": 7.4
+      },
+      "heights_above_plinth_m": {
+        "plinth_h": 0.60,
+        "g_h": 3.80,
+        "l1_h": 3.70,
+        "l2_h": 3.80,
+        "cornice_h": 0.65,
+        "total_eave_h": 12.55,
+        "eave_uncertainty_m": 1.2
+      },
+      "dome": {
+        "center_u": -124.5,
+        "center_v": -66.0,
+        "radius_m": 3.35,
+        "drum_h_m": 2.85,
+        "cap_h_m": 2.35,
+        "apex_above_plinth_m": 18.28,
+        "uncertainty_m": 1.0
+      }
+    },
+    "Block_C_Computing": {
+      "confidence": "Measured",
+      "sources": ["GIS-01 (1213959846)", "IMG-OFF-01", "VID-01", "VID-07 (f_004)", "VID-08 (f_006)"],
+      "footprint_uv": {"uc": -40.82, "vc": -68.85, "su": 62.70, "sv": 27.77},
+      "shared_datum_plaza_z_m": 1.22,
+      "base_z_rel_plaza": 0.45,
+      "bay_layout": {
+        "tower_w_m": 11.4,
+        "plaza_colonnade_bays": 12,
+        "diagonal_trusses": 11,
+        "mid_floor_window_cols": 13,
+        "upper_center_cols_l": 2,
+        "curtain_w_m": 8.4,
+        "upper_center_cols_mid": 3,
+        "upper_center_cols_r": 2
+      },
+      "heights_above_plaza_m": {
+        "g_l1_top": 7.85,
+        "l2_top": 11.45,
+        "l3_top": 15.25,
+        "l4_cornice_top": 19.25,
+        "l7_roof_top": 31.65,
+        "penthouse_top": 34.35,
+        "uncertainty_m": 3.6
+      }
+    },
+    "Block_D_Computing": {
+      "confidence": "Estimated_Calibrated",
+      "sources": ["IMG-OFF-01", "IMG-OFF-02", "VID-07 (f_004)", "VID-09 (f_001, f_002)", "VID-05"],
+      "footprint_uv": {"uc": 31.95, "vc": -68.80, "su": 63.50, "sv": 27.70},
+      "u_min": 0.20,
+      "u_max": 63.70,
+      "v_min": -82.65,
+      "v_max": -54.95,
+      "skybridge_gap_m": 9.67,
+      "skybridge_levels_above_plaza": [11.45, 15.25, 19.25, 23.35],
+      "shared_datum_plaza_z_m": 1.22,
+      "semi_basement_bot_z_m": -1.20,
+      "bay_layout": {
+        "east_tower_w_m": 12.6,
+        "west_tower_w_m": 12.2,
+        "tower_vertical_slits": 4,
+        "base_tall_bays": 10,
+        "l2_open_loggia_bays": 5,
+        "l3_l4_center_cols": 10,
+        "upper_center_cols_l": 2,
+        "curtain_w_m": 8.6,
+        "upper_center_cols_mid": 3,
+        "upper_center_cols_r": 2
+      },
+      "heights_above_plaza_m": {
+        "base_top": 0.45,
+        "g_l1_top": 7.85,
+        "l2_top": 11.45,
+        "l3_top": 15.25,
+        "l4_cornice_top": 19.25,
+        "l7_roof_top": 31.95,
+        "penthouse_top": 34.45,
+        "uncertainty_m": 3.8
+      }
+    },
+    "FAST_Mosque_Relocated": {
+      "confidence": "Estimated_Calibrated",
+      "sources": ["VID-03 (e_021, e_022)", "VID-09 (f_001, f_002)", "VID-10 (f_022)", "User_Correction"],
+      "footprint_uv": {"u_min": 13.0, "u_max": 41.5, "v_min": 53.5, "v_max": 67.5},
+      "uc": 27.25,
+      "vc": 60.50,
+      "su": 28.50,
+      "sv": 14.00,
+      "annex_east_uv": {"uc": 44.5, "vc": 59.5, "su": 6.0, "sv": 10.5, "height_m": 3.8},
+      "heights_m": {
+        "plinth_h": 0.45,
+        "wall_h": 5.00,
+        "parapet_h": 0.75,
+        "ridge_h": 6.20,
+        "uncertainty_m": 2.5
+      }
+    }
+  }
+}

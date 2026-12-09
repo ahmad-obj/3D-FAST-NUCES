@@ -4,8 +4,9 @@ import math
 import os
 
 
-BASE_DIR = "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d"
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SCENE_DATA_PATH = os.path.join(BASE_DIR, "gis", "campus_scene_data.json")
+PARAMS_PATH = os.path.join(BASE_DIR, "measurements", "campus_parameters.json")
 ROT_RAD = math.radians(30.0)
 COS_R = math.cos(ROT_RAD)
 SIN_R = math.sin(ROT_RAD)
@@ -13,6 +14,11 @@ SIN_R = math.sin(ROT_RAD)
 
 def load_scene_data():
     with open(SCENE_DATA_PATH, "r") as f:
+        return json.load(f)
+
+
+def load_campus_parameters():
+    with open(PARAMS_PATH, "r") as f:
         return json.load(f)
 
 

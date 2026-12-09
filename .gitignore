@@ -4,3 +4,10 @@ __pycache__/
 *.blend1
 references/videos/*.mp4
 references/videos/*.vtt
+validation/sfm_*/*.db
+validation/sfm_*/*.db-*
+references/images/sfm_*/
+validation/metrology/grid_*.png
+validation/metrology/fullgrid_*.png
+
+

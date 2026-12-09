@@ -1,15 +1,18 @@
 """Phase 3 Detailed Exterior: Relocated FAST Mosque, Gates, Solar Carports, Gazebos & Sports Courts."""
 import math
 import bmesh
-from core.gis_loader import terrain_z, uv_to_xy, xy_to_uv
+from core.gis_loader import load_campus_parameters, terrain_z, uv_to_xy, xy_to_uv
 from core.arch_primitives import (
     add_uv_box, add_cylinder_uv, add_oriented_strut, uv_point_3d, finalize_bmesh_object,
 )
 
 
-def build_relocated_mosque(col, mats, terrain_plane):
-    """Build relocated FAST Mosque north of Basketball/Tennis courts toward A.K. Brohi Road
-    (based on tour_wk_end/e_021.jpg, e_022.jpg & user verification)."""
+def build_relocated_mosque(col, mats, terrain_plane, params=None):
+    """Build relocated FAST Mosque immediately north of Basketball/Tennis courts toward A.K. Brohi Road
+    (calibrated from walk_6p8/f_001, f_002, tour_wk_end/e_021, e_022 & walk_omh/f_022)."""
+    if params is None:
+        params = load_campus_parameters()["buildings"]["FAST_Mosque_Relocated"]
+
     mat_list = [
         mats["sandstone"],   # 0 cream/white masonry walls
         mats["roof_grey"],   # 1 sloped metal/grey roof
@@ -20,22 +23,21 @@ def build_relocated_mosque(col, mats, terrain_plane):
     ]
     bm = bmesh.new()
 
-    # Located at u=[12, 44] (32m wide), v=[58, 84] (26m deep) directly North of Basketball/Tennis courts
-    uc, vc = 28.0, 71.0
-    su, sv = 30.0, 22.0
-    z0 = terrain_z(*uv_to_xy(uc, vc), terrain_plane) + 0.15
+    uc, vc = params["uc"], params["vc"]
+    su, sv = params["su"], params["sv"]
+    hs = params["heights_m"]
+    z0 = terrain_z(*uv_to_xy(uc, vc), terrain_plane) + 0.12
 
-    # Stepped plinth & South entrance porch
-    add_uv_box(bm, uc, vc, su + 1.6, sv + 2.4, z0 - 0.8, z0 + 0.45, mat_idx=4)
-    # Main rectangular prayer hall (e_021.jpg: wide hall with cream/white end parapets)
-    z_w0 = z0 + 0.45
-    z_w1 = z_w0 + 4.8
+    # Stepped plinth & South entrance apron (facing Basketball/Tennis windscreen at v=49.5)
+    add_uv_box(bm, uc, vc, su + 1.4, sv + 1.8, z0 - 0.8, z0 + hs["plinth_h"], mat_idx=4)
+    z_w0 = z0 + hs["plinth_h"]
+    z_w1 = z_w0 + hs["wall_h"]
     add_uv_box(bm, uc, vc, su, sv, z_w0, z_w1, mat_idx=0)
-    # Side & end stepped parapet walls (visible white gable-top edge walls in e_021.jpg)
-    add_uv_box(bm, uc - su * 0.5 + 0.25, vc, 0.5, sv + 0.4, z_w1, z_w1 + 0.95, mat_idx=0)
-    add_uv_box(bm, uc + su * 0.5 - 0.25, vc, 0.5, sv + 0.4, z_w1, z_w1 + 0.95, mat_idx=0)
+    # Side & end stepped parapet walls (visible white gable-top edge walls in e_021.jpg & walk_6p8/f_001)
+    add_uv_box(bm, uc - su * 0.5 + 0.25, vc, 0.5, sv + 0.4, z_w1, z_w1 + hs["parapet_h"], mat_idx=0)
+    add_uv_box(bm, uc + su * 0.5 - 0.25, vc, 0.5, sv + 0.4, z_w1, z_w1 + hs["parapet_h"], mat_idx=0)
     # Sloped/gabled grey metal roof spanning above prayer hall
-    ridge_z = z_w1 + 1.55
+    ridge_z = z_w0 + hs["ridge_h"]
     p_sw = uv_point_3d(uc - su * 0.5 - 0.2, vc - sv * 0.5 - 0.3, z_w1 - 0.05)
     p_se = uv_point_3d(uc + su * 0.5 + 0.2, vc - sv * 0.5 - 0.3, z_w1 - 0.05)
     p_nw = uv_point_3d(uc - su * 0.5 - 0.2, vc + sv * 0.5 + 0.3, z_w1 - 0.05)
@@ -46,28 +48,30 @@ def build_relocated_mosque(col, mats, terrain_plane):
         f = bm.faces.new([bm.verts.new(p) for p in quad])
         f.material_index = 1
     # Lower South entrance awning porch (facing courts)
-    add_uv_box(bm, uc, vc - sv * 0.5 - 1.5, su - 2.0, 3.0, z_w0 + 2.8, z_w0 + 3.2, mat_idx=1)
+    add_uv_box(bm, uc, vc - sv * 0.5 - 1.25, su - 1.5, 2.5, z_w0 + 2.7, z_w0 + 3.05, mat_idx=1)
     for pu in range(int(uc - su * 0.5 + 2), int(uc + su * 0.5), 4):
-        add_uv_box(bm, pu, vc - sv * 0.5 - 2.7, 0.28, 0.28, z_w0, z_w0 + 2.8, mat_idx=0)
-    # East ablution/annex wing (visible on right of e_021.jpg with warm lit windows)
-    add_uv_box(bm, uc + su * 0.5 + 3.8, vc - 1.5, 6.8, 12.0, z_w0, z_w0 + 3.6, mat_idx=0)
-    for wv in (-4.5, -1.5, 1.5):
-        add_uv_box(bm, uc + su * 0.5 + 3.8, vc + wv - 1.5, 6.95, 1.6, z_w0 + 1.4, z_w0 + 2.6, mat_idx=2)
+        add_uv_box(bm, pu, vc - sv * 0.5 - 2.3, 0.26, 0.26, z_w0, z_w0 + 2.7, mat_idx=0)
+    # East ablution/annex wing (e_021.jpg & walk_omh/f_022.jpg)
+    ax = params["annex_east_uv"]
+    add_uv_box(bm, ax["uc"], ax["vc"], ax["su"], ax["sv"], z_w0, z_w0 + ax["height_m"], mat_idx=0)
+    for wv in (-3.5, 0.0, 3.5):
+        add_uv_box(bm, ax["uc"], ax["vc"] + wv, ax["su"] + 0.14, 1.5, z_w0 + 1.4, z_w0 + 2.6, mat_idx=2)
     # South & North rectangular window bays on main hall
-    for wu in range(int(uc - 12), int(uc + 14), 4):
-        add_uv_box(bm, wu, vc - sv * 0.5 - 0.05, 1.8, 0.12, z_w0 + 1.1, z_w0 + 3.1, mat_idx=2)
-        add_uv_box(bm, wu, vc + sv * 0.5 + 0.05, 1.8, 0.12, z_w0 + 1.1, z_w0 + 3.1, mat_idx=2)
+    for wu in range(int(uc - 12), int(uc + 13), 4):
+        add_uv_box(bm, wu, vc - sv * 0.5 - 0.05, 1.8, 0.12, z_w0 + 1.1, z_w0 + 3.0, mat_idx=2)
+        add_uv_box(bm, wu, vc + sv * 0.5 + 0.05, 1.8, 0.12, z_w0 + 1.1, z_w0 + 3.0, mat_idx=2)
 
     return finalize_bmesh_object(
         bm, "FAST_Mosque_Relocated", col, mat_list,
-        confidence="Estimated",
-        sources=["VID-03 (e_021, e_022)", "User_Correction"],
-        notes="Relocated north of Basketball & Tennis courts toward A.K. Brohi Road"
+        confidence=params["confidence"],
+        sources=params["sources"],
+        notes="Phase 2 calibrated Relocated Mosque immediately North of Basketball & Tennis courts"
     )
 
 
 def build_gates_carports_and_gazebos(col, mats, terrain_plane):
-    """Build Main Gatehouse + Signboard, East Gatehouse, 3 Solar Carports, and 3 Octagonal Gazebos."""
+    """Build Main Gatehouse + Signboard, East Gatehouse, 3 Solar Carports (positioned clear of CS Lawn), and 3 Octagonal Gazebos."""
+    site_cfg = load_campus_parameters()["site"]
     mat_list = [
         mats["comp_white"],   # 0
         mats["turf_green"],   # 1 green hipped roofs
@@ -81,11 +85,10 @@ def build_gates_carports_and_gazebos(col, mats, terrain_plane):
     ]
     bm = bmesh.new()
 
-    # 1. Main Gatehouse (u=-82.5, v=92.5), Barrier Arms, and FAST-NUCES Signboard (tour_wk/f_001, f_002)
+    # 1. Main Gatehouse (u=-82.5, v=92.5), Barrier Arms, and FAST-NUCES Signboard
     mg_z = terrain_z(*uv_to_xy(-82.5, 92.5), terrain_plane)
     add_uv_box(bm, -85.5, 92.5, 3.6, 3.6, mg_z - 0.3, mg_z + 2.7, mat_idx=0)
     add_uv_box(bm, -85.5, 92.5, 3.7, 2.2, mg_z + 1.1, mg_z + 2.2, mat_idx=8)
-    # Green pyramidal/hipped gatehouse roof
     p_top = uv_point_3d(-85.5, 92.5, mg_z + 4.1)
     corners = [uv_point_3d(-87.7, 90.3, mg_z + 2.7), uv_point_3d(-83.3, 90.3, mg_z + 2.7),
                uv_point_3d(-83.3, 94.7, mg_z + 2.7), uv_point_3d(-87.7, 94.7, mg_z + 2.7)]
@@ -94,35 +97,32 @@ def build_gates_carports_and_gazebos(col, mats, terrain_plane):
     for k in range(4):
         f = bm.faces.new([vc_g[k], vc_g[(k+1)%4], vt])
         f.material_index = 1
-    # Red-and-white barrier arms across Main Gate driveway
     for bv in (91.5, 94.0):
         add_uv_box(bm, -80.5, bv, 4.6, 0.14, mg_z + 0.95, mg_z + 1.12, mat_idx=5)
-    # FAST-NUCES Main Entrance Signboard (west of gate)
     add_uv_box(bm, -91.5, 91.5, 5.2, 0.35, mg_z + 0.5, mg_z + 2.6, mat_idx=6)
 
-    # 2. East Gatehouse (SE corner of Cricket Ground / NE corner of East Parking: u=156, v=-42)
+    # 2. East Gatehouse
     eg_z = terrain_z(*uv_to_xy(156.0, -42.0), terrain_plane)
     add_uv_box(bm, 156.0, -42.0, 8.0, 6.5, eg_z - 0.5, eg_z + 5.8, mat_idx=0)
     add_uv_box(bm, 156.0, -42.0, 8.2, 2.4, eg_z + 1.2, eg_z + 2.4, mat_idx=8)
 
-    # 3. Three Solar Carport Canopies in North Parking (drone_wm8/frame_001, frame_002)
-    for cu_c, cv_c, w_c in ((-48.0, 63.0, 56.0), (-50.0, 54.0, 52.0), (-52.0, 45.0, 48.0)):
+    # 3. Three Solar Carport Canopies in North Parking (calibrated cleanly out of CS Lawn)
+    for cp in site_cfg["solar_carports"]:
+        cu_c, cv_c, w_c = cp["cu"], cp["cv"], cp["length_u"]
         cz = terrain_z(*uv_to_xy(cu_c, cv_c), terrain_plane)
-        # Teal underside + dark PV top
-        add_uv_box(bm, cu_c, cv_c, w_c, 5.4, cz + 2.75, cz + 2.95, mat_idx=3)
-        add_uv_box(bm, cu_c, cv_c, w_c, 5.4, cz + 2.95, cz + 3.08, mat_idx=2)
-        # Steel support posts every 6m
+        add_uv_box(bm, cu_c, cv_c, w_c, cp["width_v"], cz + 2.75, cz + 2.95, mat_idx=3)
+        add_uv_box(bm, cu_c, cv_c, w_c, cp["width_v"], cz + 2.95, cz + 3.08, mat_idx=2)
         n_posts = int(w_c / 6.0)
         for p in range(n_posts + 1):
             pu = cu_c - w_c * 0.48 + (w_c * 0.96) * p / max(1, n_posts)
             add_uv_box(bm, pu, cv_c, 0.16, 0.16, cz - 0.2, cz + 2.75, mat_idx=4)
 
-    # 4. Bus Shelter Shed West of Basketball Court (campus-6.webp: u=4, v=34)
-    bs_z = terrain_z(*uv_to_xy(4.0, 34.0), terrain_plane)
-    add_uv_box(bm, 4.0, 34.0, 4.2, 13.5, bs_z + 2.6, bs_z + 2.8, mat_idx=7)
-    for sv_p in (28.0, 34.0, 40.0):
-        add_uv_box(bm, 2.2, sv_p, 0.15, 0.15, bs_z, bs_z + 2.6, mat_idx=4)
-        add_uv_box(bm, 5.8, sv_p, 0.15, 0.15, bs_z, bs_z + 2.6, mat_idx=4)
+    # 4. Brown Car/Bus Shelter Shed West of Relocated Mosque (walk_6p8/f_001 bottom right)
+    bs_z = terrain_z(*uv_to_xy(5.0, 60.0), terrain_plane)
+    add_uv_box(bm, 5.0, 60.0, 11.0, 5.2, bs_z + 2.6, bs_z + 2.8, mat_idx=7)
+    for su_p in (0.5, 5.0, 9.5):
+        add_uv_box(bm, su_p, 57.6, 0.15, 0.15, bs_z, bs_z + 2.6, mat_idx=4)
+        add_uv_box(bm, su_p, 62.4, 0.15, 0.15, bs_z, bs_z + 2.6, mat_idx=4)
 
     # 5. Three Octagonal Green-Roofed Gazebos
     for gu, gv in ((-6.0, -45.0), (14.0, -34.0), (0.0, 74.0)):

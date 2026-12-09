@@ -66,8 +66,11 @@ def build_exterior():
         if obj:
             set_confidence(obj, "Verified", ["GIS-01"])
 
-    np_z = terrain_z(*uv_to_xy(-60.0, 55.0), tp)
-    np_obj = create_box_uv("North_Parking_Lot", -65.0, 56.0, 110.0, 34.0, np_z - 0.4, 0.48, ROT_RAD, col_env, mats["asphalt"])
+    from core.gis_loader import load_campus_parameters
+    params = load_campus_parameters()
+
+    np_z = terrain_z(*uv_to_xy(-60.0, 68.0), tp)
+    np_obj = create_box_uv("North_Parking_Lot", -65.0, 69.0, 112.0, 24.0, np_z - 0.4, 0.48, ROT_RAD, col_env, mats["asphalt"])
     set_confidence(np_obj, "Estimated", ["VID-01", "GIS-01"])
 
     ep_pts = feats[1213959855]["local_pts"]
@@ -75,12 +78,17 @@ def build_exterior():
     ep_obj = create_extruded_polygon("East_Parking_Lot", ep_pts, ep_z - 0.5, 0.6, col_env, mats["asphalt"])
     set_confidence(ep_obj, "Verified", ["GIS-01", "VID-02"])
 
-    # 2. Lawns & Sports Grounds (clean rectangular CS Lawn trimmed south of North Parking at v=+36)
+    plaza_z = params["site"]["east_plaza_graded_z_m"]
+    plaza_pts = [uv_to_xy(-74.0, -86.0), uv_to_xy(66.0, -86.0), uv_to_xy(66.0, -45.0), uv_to_xy(-74.0, -45.0)]
+    pl_obj = create_extruded_polygon("East_Campus_Graded_Plaza", plaza_pts, -2.5, plaza_z + 2.5, col_env, mats["paver_grey"])
+    set_confidence(pl_obj, "Estimated_Calibrated", ["IMG-OFF-01", "VID-07 (f_004)"])
+
+    # 2. Lawns & Sports Grounds (CS Lawn spans v=[-43, +42] south of shifted North Parking)
     cs_pts = [
         uv_to_xy(-78.0, -43.0),
         uv_to_xy(-8.8, -43.0),
-        uv_to_xy(-8.8, 36.0),
-        uv_to_xy(-78.0, 36.0),
+        uv_to_xy(-8.8, 42.0),
+        uv_to_xy(-78.0, 42.0),
     ]
     for fid, name, mat, h, override_pts in [
         (1213959862, "Lawn_CS", mats["grass"], 0.10, cs_pts),
@@ -96,11 +104,12 @@ def build_exterior():
         set_confidence(obj, "Verified", ["GIS-01", "VID-01"])
 
     # 3. Detailed Exterior Architecture (Blocks A, B, C, D, Mosque, Site Structures)
-    build_block_a(col_ext, mats, tp)
-    build_block_b(col_ext, mats, tp)
-    build_block_c(col_ext, mats, tp)
-    build_block_d_and_skybridges(col_ext, mats, tp)
-    build_relocated_mosque(col_ext, mats, tp)
+    blds = params["buildings"]
+    build_block_a(col_ext, mats, tp, blds["Block_A_FSM"])
+    build_block_b(col_ext, mats, tp, blds["Block_B_FSE"])
+    build_block_c(col_ext, mats, tp, blds["Block_C_Computing"])
+    build_block_d_and_skybridges(col_ext, mats, tp, blds["Block_D_Computing"])
+    build_relocated_mosque(col_ext, mats, tp, blds["FAST_Mosque_Relocated"])
     build_gates_carports_and_gazebos(col_site, mats, tp)
     build_sports_courts_and_fountain(col_land, mats, tp, feats)
 
