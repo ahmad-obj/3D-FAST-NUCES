@@ -4,48 +4,48 @@
     "edge_precision_3px": 0.385,
     "edge_recall_3px": 0.186,
     "edge_f1_3px": 0.251,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_block_cd_north.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_block_cd_north.png"
   },
   "cam_block_c_detail": {
     "pnp_rms_px": 14.97,
     "edge_precision_3px": 0.31,
     "edge_recall_3px": 0.191,
     "edge_f1_3px": 0.236,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_block_c_detail.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_block_c_detail.png"
   },
   "cam_block_a_aerial": {
     "pnp_rms_px": 11.78,
     "edge_precision_3px": 0.245,
     "edge_recall_3px": 0.14,
     "edge_f1_3px": 0.179,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_block_a_aerial.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_block_a_aerial.png"
   },
   "cam_courtyard_px1": {
     "pnp_rms_px": 25.92,
     "edge_precision_3px": 0.52,
     "edge_recall_3px": 0.162,
     "edge_f1_3px": 0.247,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_courtyard_px1.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_courtyard_px1.png"
   },
   "cam_east_6p8_f001": {
     "pnp_rms_px": 9.97,
     "edge_precision_3px": 0.574,
     "edge_recall_3px": 0.119,
     "edge_f1_3px": 0.197,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_east_6p8_f001.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_east_6p8_f001.png"
   },
   "cam_east_6p8_f002": {
     "pnp_rms_px": 21.58,
     "edge_precision_3px": 0.615,
     "edge_recall_3px": 0.136,
     "edge_f1_3px": 0.223,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_east_6p8_f002.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_east_6p8_f002.png"
   },
   "cam_campus1_4k": {
     "pnp_rms_px": 28.38,
     "edge_precision_3px": 0.367,
     "edge_recall_3px": 0.177,
     "edge_f1_3px": 0.239,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_baseline_cam_campus1_4k.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_baseline_cam_campus1_4k.png"
   }
 }

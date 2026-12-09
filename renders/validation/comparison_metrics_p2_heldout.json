@@ -4,13 +4,13 @@
     "edge_precision_3px": 0.266,
     "edge_recall_3px": 0.124,
     "edge_f1_3px": 0.169,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_p2_heldout_heldout_block_a_axial.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_p2_heldout_heldout_block_a_axial.png"
   },
   "heldout_courtyard_ab": {
     "pnp_rms_px": 16.17,
     "edge_precision_3px": 0.488,
     "edge_recall_3px": 0.247,
     "edge_f1_3px": 0.328,
-    "plate": "/home/mmm/maps-to-whatsapp-message/fast_islamabad_3d/renders/validation/p2_p2_heldout_heldout_courtyard_ab.png"
+    "plate": "/home/mmm/Projects/Uni/fast_islamabad_3d/renders/validation/p2_p2_heldout_heldout_courtyard_ab.png"
   }
 }
