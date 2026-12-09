@@ -112,6 +112,9 @@ def build_block_b(col, mats, terrain_plane, params=None):
         mats["turf_green"],      # 7
         mats["plaque_white"],    # 8
         mats["wood_warm"],       # 9
+        mats["red_brick"],       # 10
+        mats["paver_grey"],      # 11
+        mats["water_fountain"],  # 12
     ]
     bm = bmesh.new()
 
@@ -182,6 +185,24 @@ def build_block_b(col, mats, terrain_plane, params=None):
     add_uv_box(bm, -120.0, -21.2, 4.2, 10.5, z_g0 + 3.1, z_g0 + 3.4, mat_idx=7)
     for pv_l in (-25.2, -21.2, -17.2):
         add_cylinder_uv(bm, -118.4, pv_l, 0.14, z_g0, z_g0 + 3.1, segs=8, mat_idx=6)
+
+    # 6b. Block B Courtyard Paved Cross-Paths & Central Fountain (G-09, seen in fse-photo-2, walk_omh/f_010, tour_0w/f_028)
+    bf_u, bf_v = -104.5, -49.5
+    z_bc = terrain_z(*uv_to_xy(bf_u, bf_v), terrain_plane) + 0.16
+    add_uv_box(bm, bf_u, bf_v, 28.0, 2.4, z_bc - 0.3, z_bc + 0.03, mat_idx=11)
+    add_uv_box(bm, bf_u, bf_v, 2.4, 28.0, z_bc - 0.3, z_bc + 0.04, mat_idx=11)
+    add_uv_box(bm, bf_u, bf_v, 7.6, 7.6, z_bc - 0.3, z_bc + 0.06, mat_idx=11)
+    add_uv_box(bm, bf_u, bf_v, 4.4, 4.4, z_bc + 0.06, z_bc + 0.42, mat_idx=10)
+    add_uv_box(bm, bf_u, bf_v, 3.8, 3.8, z_bc + 0.08, z_bc + 0.36, mat_idx=2)
+    add_uv_box(bm, bf_u, bf_v, 3.6, 3.6, z_bc + 0.10, z_bc + 0.32, mat_idx=12)
+    add_cylinder_uv(bm, bf_u, bf_v, 0.28, z_bc + 0.12, z_bc + 1.85, segs=10, mat_idx=0)
+    add_cylinder_uv(bm, bf_u, bf_v, 0.95, z_bc + 0.85, z_bc + 1.00, segs=12, mat_idx=0)
+    add_cylinder_uv(bm, bf_u, bf_v, 0.55, z_bc + 1.45, z_bc + 1.58, segs=12, mat_idx=0)
+
+    # 6c. Block B Outer West Ground-Level Carport Canopy (walk_6p8/f_017)
+    add_uv_box(bm, -152.2, -62.0, 5.4, 24.0, z0 + 2.8, z0 + 3.05, mat_idx=6)
+    for pv_w in (-72.0, -65.0, -58.0, -51.0):
+        add_uv_box(bm, -154.6, pv_w, 0.16, 0.16, z0 - 0.2, z0 + 2.8, mat_idx=6)
 
     # 7. 2nd Turquoise Dome (tall 3.1m blue-glass drum) behind chamfered portal + Tilted Solar Arrays
     add_turquoise_dome(bm, dm["center_u"], dm["center_v"], z_roof, radius=dm["radius_m"], drum_h=dm["drum_h_m"],

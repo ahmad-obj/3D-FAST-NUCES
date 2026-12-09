@@ -1,18 +1,38 @@
 {
   "metadata": {
-    "project": "FAST-NUCES Islamabad Campus — Phase 2 Calibrated Spatial Registry",
+    "project": "FAST-NUCES Islamabad Campus — Phase 3 Calibrated Spatial Registry",
     "crs": "EPSG:32643",
     "origin_utm_m": [316073.8303310619, 3725831.547529772],
     "campus_grid_rotation_deg": 30.0,
     "utm_meridian_convergence_deg": -1.10,
     "datum_z_asl_m": 542.61,
-    "calibration_method": "PyCOLMAP SIFT SfM + OpenCV 4K Edge Profile Metrology + Multi-View Joint Bundle Adjustment (SciPy soft_l1)",
-    "notes": "All architectural dimensions classified as Measured (GIS/Bundle/4K Pixels), Estimated (cross-view constrained), or Inferred."
+    "calibration_method": "PyCOLMAP SIFT SfM (wm8, l93, 6p8, 0w) + OpenCV 4K Homography Rectification + SciPy soft_l1 Multi-View Bundle Adjustment",
+    "notes": "All architectural dimensions classified as Measured (GIS/Bundle/4K Pixels/Rectified Ortho), Estimated (cross-view constrained), or Inferred."
   },
   "site": {
     "east_plaza_graded_z_m": 1.22,
     "plaza_transition_u_range": [-80.0, 68.0],
     "perimeter_wall_height_m": 2.4,
+    "fsm_courtyard": {
+      "terrace_z_m": 2.13,
+      "central_ave_step_z_m": 0.45,
+      "ns_walkway_u": -109.75,
+      "ns_walkway_w": 2.30,
+      "ew_walkway_v": 18.08,
+      "ew_walkway_w": 3.00,
+      "fountain_center_uv": [-97.8, 18.08],
+      "fountain_plaza_w": 9.40,
+      "fountain_pool_outer_w": 4.80,
+      "fountain_pool_inner_w": 4.20,
+      "fountain_notch_w": 0.60,
+      "landing_east_u_range": [-120.75, -115.6],
+      "landing_east_v_range": [11.5, 24.7],
+      "ne_pine_circle": {"cu": -96.0, "cv": 41.8, "r_outer": 5.8, "r_inner": 4.7},
+      "se_amphitheater_circle": {"cu": -97.5, "cv": -3.5, "r_outer": 6.0, "r_inner": 4.4},
+      "ee_pine_circle": {"cu": -96.0, "cv": -32.0, "r_outer": 2.4},
+      "flagpoles_uv": [-101.5, -19.2],
+      "north_turning_island": {"cu": -135.5, "cv": 66.8, "r_u": 4.8, "r_v": 3.5}
+    },
     "solar_carports": [
       {"cu": -48.0, "cv": 74.0, "length_u": 56.0, "width_v": 5.4, "height_m": 2.95},
       {"cu": -50.0, "cv": 65.0, "length_u": 52.0, "width_v": 5.4, "height_m": 2.95},
@@ -22,43 +42,50 @@
   "buildings": {
     "Block_A_FSM": {
       "confidence": "Measured",
-      "sources": ["GIS-01 (979951495)", "IMG-OFF-03", "IMG-OFF-04", "VID-07 (f_003, f_022)", "VID-08 (f_001)"],
-      "footprint_uv": {"uc": -136.45, "vc": 18.10, "su": 31.50, "sv": 75.40},
-      "plinth_offset_m": 0.35,
+      "sources": ["GIS-01 (979951495)", "IMG-OFF-03", "IMG-OFF-04", "VID-06 (tour_0w)", "VID-07 (f_003, f_022, 3am_end_08/09)", "VID-08 (f_001)"],
+      "footprint_uv": {"uc": -136.48, "vc": 18.08, "su": 31.47, "sv": 75.60},
+      "plinth_offset_m": 0.00,
       "plinth_step_h_m": 0.85,
       "bay_layout": {
-        "south_wing_bays": 5,
-        "center_pavilion_bays": 5,
-        "north_wing_bays": 5,
-        "total_bays_top_floor": 15,
-        "center_pavilion_width_m": 24.0,
-        "wing_width_m": 25.7,
-        "wing_bay_pitch_m": 4.65,
-        "portal_outer_width_m": 12.6,
-        "portal_opening_width_m": 4.6,
-        "portal_sidelight_width_m": 0.95
+        "south_wing_bays": 7,
+        "center_pavilion_bays": 7,
+        "north_wing_bays": 7,
+        "total_bays_top_floor": 21,
+        "wing_bay_pitch_m": 3.28,
+        "center_pavilion_width_m": 24.30,
+        "center_pavilion_col_span_m": 23.15,
+        "center_pavilion_l12_proj_m": 0.45,
+        "center_pavilion_l3_proj_m": 0.85,
+        "corner_wrap_width_m": 3.10,
+        "portal_outer_width_m": 10.60,
+        "portal_opening_width_m": 4.40,
+        "portal_sidelight_width_m": 0.72,
+        "north_portal_outer_width_m": 9.60,
+        "north_portal_opening_width_m": 4.20
       },
       "heights_above_plinth_m": {
-        "g_h": 3.90,
-        "l1_h": 3.45,
-        "l2_h": 3.45,
-        "l3_h": 3.80,
-        "roof_overhang_h": 0.85,
-        "total_eave_h": 15.45,
-        "eave_uncertainty_m": 2.6,
-        "window_oriel_w": 1.95,
+        "g_h": 4.35,
+        "l1_h": 3.55,
+        "l2_h": 4.20,
+        "l3_h": 3.40,
+        "roof_overhang_h": 1.20,
+        "pavilion_cornice_step_h": 0.30,
+        "total_eave_h": 16.70,
+        "total_pavilion_eave_h": 17.00,
+        "eave_uncertainty_m": 0.50,
+        "window_oriel_w": 1.80,
         "window_oriel_h": 1.55,
-        "l3_window_w": 2.10,
-        "l3_window_h": 1.85
+        "l3_window_w": 1.95,
+        "l3_window_h": 1.82
       },
       "dome": {
-        "center_u": -128.5,
-        "center_v": 18.10,
-        "radius_m": 4.10,
-        "drum_h_m": 2.05,
-        "cap_h_m": 2.75,
-        "apex_above_plinth_m": 20.78,
-        "uncertainty_m": 1.0
+        "center_u": -128.0,
+        "center_v": 18.08,
+        "radius_m": 3.70,
+        "drum_h_m": 2.50,
+        "cap_h_m": 2.70,
+        "apex_above_plinth_m": 22.72,
+        "uncertainty_m": 0.40
       }
     },
     "Block_B_FSE": {
@@ -117,6 +144,16 @@
         "curtain_w_m": 8.4,
         "upper_center_cols_mid": 3,
         "upper_center_cols_r": 2
+      },
+      "north_cafeteria_pergola": {
+        "u_min": -64.5,
+        "u_max": -17.0,
+        "v_min": -54.4,
+        "v_max": -46.2,
+        "pergola_h_m": 5.1,
+        "table_rows": 3,
+        "tables_per_row": 7,
+        "sources": ["VID-09 (walk_6p8/f_021, f_024)", "VID-10 (walk_omh/f_015)", "VID-03 (tour_wk/f_023, f_024)", "IMG-OFF-INT (students-5)"]
       },
       "heights_above_plaza_m": {
         "g_l1_top": 7.85,

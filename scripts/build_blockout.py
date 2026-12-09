@@ -97,9 +97,17 @@ def build_upright_wall(name, pts_2d, thickness, height, terrain_plane, col, mat)
 
 
 def build_polyline_ribbon(name, pts_2d, width, z_offset, height, terrain_plane, col, mat):
-    """Extrude a 2D polyline into a flat ribbon following terrain height."""
+    """Extrude a 2D polyline into a flat ribbon following terrain height without degenerate zero-area faces."""
     if len(pts_2d) < 2:
         return None
+    # Deduplicate consecutive near-identical vertices to avoid zero-length edges
+    clean_pts = [pts_2d[0]]
+    for p in pts_2d[1:]:
+        if math.hypot(p[0] - clean_pts[-1][0], p[1] - clean_pts[-1][1]) >= 0.08:
+            clean_pts.append(p)
+    if len(clean_pts) < 2:
+        return None
+    pts_2d = clean_pts
     bm = bmesh.new()
     hw = width * 0.5
     left_v = []
@@ -120,6 +128,7 @@ def build_polyline_ribbon(name, pts_2d, width, z_offset, height, terrain_plane, 
         bm.faces.new([left_v[i], right_v[i], right_v[i+1], left_v[i+1]])
     if height > 0.0:
         bmesh.ops.solidify(bm, geom=list(bm.faces), thickness=height)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-4)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new(name + "_Mesh")
     bm.to_mesh(mesh)

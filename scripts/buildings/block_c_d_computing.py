@@ -5,7 +5,7 @@ import math
 import bmesh
 from core.gis_loader import load_campus_parameters, terrain_z, uv_to_xy
 from core.arch_primitives import (
-    add_uv_box, add_oriented_strut, add_recessed_window_wall,
+    add_uv_box, add_cylinder_uv, add_oriented_strut, add_recessed_window_wall,
     add_solar_array, uv_point_3d, finalize_bmesh_object,
 )
 
@@ -210,27 +210,64 @@ def build_block_c(col, mats, terrain_plane, params=None):
     add_solar_array(bm, u_min + 12.5, u_max - 12.5, v_min + 2.5, v_main_max - 2.5, z_l7_top + 0.6, row_spacing=2.6, panel_depth=1.8, tilt_deg=20, mat_pv=5, mat_steel=4, along_u=True)
     add_uv_box(bm, u_min + 0.5, v_max + 0.05, 0.9, 0.08, z_g0 + 2.4, z_g0 + 3.3, mat_idx=8)
 
-    # 7. West Outdoor Cafeteria Pergola Courtyard & Green Picnic Tables
-    courtyard_u = u_min - 4.2
-    add_uv_box(bm, courtyard_u, -64.0, 7.6, 36.0, z_plaza - 1.5, z_plaza + 0.05, mat_idx=6)
-    for pv_p in range(-80, -44, 5):
-        add_uv_box(bm, courtyard_u - 3.4, pv_p, 0.25, 0.25, z_plaza, z_g2, mat_idx=3)
-        add_uv_box(bm, courtyard_u + 3.4, pv_p, 0.25, 0.25, z_plaza, z_g2, mat_idx=3)
-        add_uv_box(bm, courtyard_u, pv_p, 7.1, 0.22, z_g2 - 0.25, z_g2, mat_idx=3)
-    add_uv_box(bm, courtyard_u - 3.4, -62.0, 0.22, 36.0, z_g2 - 0.25, z_g2, mat_idx=3)
-    add_uv_box(bm, courtyard_u + 3.4, -62.0, 0.22, 36.0, z_g2 - 0.25, z_g2, mat_idx=3)
-    for row in range(7):
-        tv = -78.0 + row * 4.8
-        for tu_off in (-1.8, 1.8):
-            add_uv_box(bm, courtyard_u + tu_off, tv, 1.4, 1.4, z_plaza + 0.72, z_plaza + 0.80, mat_idx=7)
-            add_uv_box(bm, courtyard_u + tu_off, tv, 1.9, 1.9, z_plaza + 0.40, z_plaza + 0.46, mat_idx=7)
-            add_uv_box(bm, courtyard_u + tu_off, tv, 0.25, 0.25, z_plaza, z_plaza + 0.72, mat_idx=7)
+    # 7. Block C North Plaza Outdoor Cafeteria Pergola & Picnic Tables (S-01 Corrected!)
+    # Placed directly on Block C's North Red-Brick Plaza (walk_6p8/f_021, f_024, walk_omh/f_015, tour_wk/f_023, f_024)
+    perg_cfg = params.get("north_cafeteria_pergola", {
+        "u_min": -64.5, "u_max": -17.0, "v_min": -54.4, "v_max": -46.2,
+        "pergola_h_m": 5.1, "table_rows": 3, "tables_per_row": 7,
+    })
+    pu0, pu1 = perg_cfg["u_min"], perg_cfg["u_max"]
+    pv0, pv1 = perg_cfg["v_min"], perg_cfg["v_max"]
+    p_uc, p_vc = 0.5 * (pu0 + pu1), 0.5 * (pv0 + pv1)
+    p_su, p_sv = pu1 - pu0, pv1 - pv0
+    z_perg = z_plaza + perg_cfg["pergola_h_m"]
+
+    # Tall cream steel pergola columns along North edge (v=pv1) & cross beams tying back to Block C fascia
+    n_bays_p = 10
+    for b_idx in range(n_bays_p + 1):
+        pu_p = pu0 + p_su * b_idx / n_bays_p
+        add_uv_box(bm, pu_p, pv1, 0.16, 0.16, z_plaza + 0.18, z_perg, mat_idx=3)
+        add_uv_box(bm, pu_p, pv0 + 0.25, 0.16, 0.16, z_plaza + 0.18, z_perg, mat_idx=3)
+        add_uv_box(bm, pu_p, p_vc, 0.14, p_sv, z_perg - 0.22, z_perg, mat_idx=3)
+    # Longitudinal purlins & folded retractable canopy awnings
+    for lv_p in (pv0 + 0.3, p_vc - 1.2, p_vc + 1.2, pv1):
+        add_uv_box(bm, p_uc, lv_p, p_su + 0.2, 0.12, z_perg - 0.18, z_perg - 0.04, mat_idx=3)
+    for b_idx in range(n_bays_p):
+        if b_idx % 2 == 0:
+            bu_a = pu0 + p_su * (b_idx + 0.5) / n_bays_p
+            add_uv_box(bm, bu_a, p_vc, p_su / n_bays_p - 0.2, p_sv - 0.8, z_perg - 0.35, z_perg - 0.24, mat_idx=3)
+
+    # 3 longitudinal rows of green round/octagonal picnic tables with circular benches (West/center 38m of plaza)
+    n_rows_t = perg_cfg["table_rows"]
+    n_cols_t = perg_cfg["tables_per_row"]
+    for r_i in range(n_rows_t):
+        tv = pv0 + 1.4 + r_i * ((p_sv - 2.6) / max(1, n_rows_t - 1))
+        for c_i in range(n_cols_t):
+            tu = (pu0 + 2.2) + c_i * 5.2
+            add_cylinder_uv(bm, tu, tv, 0.68, z_plaza + 0.72, z_plaza + 0.78, segs=8, mat_idx=7)
+            add_cylinder_uv(bm, tu, tv, 0.96, z_plaza + 0.40, z_plaza + 0.45, segs=8, mat_idx=7)
+            add_cylinder_uv(bm, tu, tv, 0.18, z_plaza + 0.18, z_plaza + 0.72, segs=8, mat_idx=4)
+
+    # 8. Block B–C Lower Alley Passage, Retaining Wall/Ramp/Stairs & Overhead Connector Bridge (S-04)
+    alley_u = u_min - 3.4  # -75.57 (midway between Block B u=-79.0 and Block C u=-72.17)
+    z_alley = z_plaza - 1.35
+    add_uv_box(bm, alley_u, -64.0, 6.8, 36.0, z_alley - 0.5, z_alley, mat_idx=9)
+    # Concrete retaining wall + stainless steel handrail + stepped ramp at North exit of B–C alley (v=-48..-45)
+    add_uv_box(bm, alley_u, -45.6, 6.8, 0.35, z_alley, z_plaza + 0.25, mat_idx=0)
+    add_uv_box(bm, alley_u, -45.6, 6.8, 0.08, z_plaza + 1.05, z_plaza + 1.15, mat_idx=4)
+    for step_i in range(6):
+        add_uv_box(bm, alley_u + 1.8, -46.2 - step_i * 0.45, 2.2, 0.45, z_alley, z_plaza + 0.18 - step_i * 0.22, mat_idx=9)
+    # Overhead covered L1/L2 connector bridge between Block B East tip (u=-79.0) and Block C West (u=-72.17)
+    add_uv_box(bm, alley_u, -71.5, 7.2, 4.6, z_g2 - 0.35, z_g2, mat_idx=0)
+    add_uv_box(bm, alley_u, -71.5, 7.2, 4.6, z_l2_top - 0.30, z_l2_top, mat_idx=0)
+    add_uv_box(bm, alley_u, -69.3, 7.2, 0.08, z_g2 + 0.90, z_g2 + 1.00, mat_idx=4)
+    add_uv_box(bm, alley_u, -73.7, 7.2, 0.08, z_g2 + 0.90, z_g2 + 1.00, mat_idx=4)
 
     return finalize_bmesh_object(
         bm, "Block_C_Computing", col, mat_list,
         confidence=params["confidence"],
         sources=params["sources"],
-        notes="Phase 2 calibrated 8-level Block C: 12 plaza bays, 11 trusses, L3 corner awnings, L5-L7 corner open loggias"
+        notes="Phase 3 corrected Block C: cafeteria pergola & green picnic tables moved onto North Plaza; B-C alley replaced with retaining ramp & B-C bridge"
     )
 
 

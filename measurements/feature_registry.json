@@ -1,0 +1,152 @@
+{
+  "metadata": {
+    "project": "FAST-NUCES Islamabad Campus — Phase 3 Architectural Feature Registry",
+    "coordinate_frame": "Campus (u, v, z) in meters; +u = +30 deg CCW from True East (toward Central Ave), +v = +120 deg CCW from True East (toward AK Brohi Rd), +z = vertical above 542.61 m ASL datum",
+    "purpose": "Persistent cross-view feature identities linking photographic evidence, geometric constraints, and Blender procedural builders."
+  },
+  "features": {
+    "A_Main_Shell": {
+      "category": "Building_Mass",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["GIS-01 (979951495)", "IMG-OFF-03 (campus-100)", "IMG-OFF-08 (campus-5)", "VID-07 (f_003)", "VID-08 (f_001)"],
+      "shape_proportions": "4-level (G, L1, L2, L3) elongated rectangular block with 21-bay East rhythm (7 S-wing + 7 Center Pavilion + 7 N-wing) plus 2 corner wrap volumes (total 23 structural modules along 75.6 m v-span).",
+      "neighbors": "Connected south via covered link corridor to Block B; faces FSM Courtyard east (+u); West service lane at u=-155.",
+      "estimated_dimensions_m": {"su": 31.47, "sv": 75.60, "wing_pitch_v": 3.28, "g_h": 4.25, "l1_h": 3.55, "l2_h": 3.75, "l3_h": 3.85, "cornice_h": 1.20, "wing_eave_h": 16.60},
+      "location_orientation": {"uc": -136.48, "vc": 18.08, "axis_deg": 30.0},
+      "evidence_quality": "Measured (OSM + 4K Axial + Bundle)",
+      "uncertainty_notes": "Wing eave +/- 0.4 m; West rear wall bays partially inferred where occluded."
+    },
+    "A_Center_Pavilion": {
+      "category": "Facade_Pavilion",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-04 (fsm-photo-3)", "IMG-OFF-03 (campus-100)", "VID-07 (f_003, f_022, 3am_end_09)", "VID-06 (tour_0w/f_024)"],
+      "shape_proportions": "7-bay proud central pavilion (23.15 m between outer tall cylindrical columns, ~24.3 m fascia width) projecting +0.50 m at G..L2 and cantilevered +0.85 m at L3 with 6 soffit corbels, 2 outer tall columns, 2 portal stub columns, and slightly raised cornice (+0.30 m).",
+      "neighbors": "Flanked by 7-bay South Wing and 7-bay North Wing; centered over East Landing Terrace and E-W Courtyard axis.",
+      "estimated_dimensions_m": {"width_v": 24.30, "col_span_v": 23.15, "l1_l2_proj_u": 0.45, "l3_proj_u": 0.85, "eave_h": 16.90},
+      "location_orientation": {"u_front": -120.0, "vc": 18.08, "facing": "+u"},
+      "evidence_quality": "Measured (4K Axial + Overhead f_024)",
+      "uncertainty_notes": "Projection depths +/- 0.15 m."
+    },
+    "A_Portal_East": {
+      "category": "Entrance_Portal",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-04 (fsm-photo-3)", "VID-07 (3am_end_08, 3am_end_09)", "VID-10 (walk_omh/f_008)"],
+      "shape_proportions": "Peach-brick portal surround (10.6 m outer width) spanning G..L2 with 2 flanking engaged turrets topped by turquoise domelets, 2 upper stub columns supporting L3 soffit, recessed cream 3x5 jali lattice frame, blue-turquoise geometric-tile arch surround, and 3-pane wide L3 window above.",
+      "neighbors": "Flanked by 1 narrow vertical sidelight + diamond tile inlay + 1 oriel bay on each side inside the tall outer columns.",
+      "estimated_dimensions_m": {"outer_w": 10.60, "open_w": 4.40, "depth_u": 1.15, "top_z_rel_g0": 11.10},
+      "location_orientation": {"u_front": -119.4, "vc": 18.08, "facing": "+u"},
+      "evidence_quality": "Measured (4K Axial + Close-up 3am_end_08/09)",
+      "uncertainty_notes": "High confidence (+/- 0.15 m)."
+    },
+    "A_Portal_North": {
+      "category": "Entrance_Portal",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-08 (campus-5)", "VID-08 (tour_px1/f_001, f_002)", "VID-01 (drone_wm8/frame_002)"],
+      "shape_proportions": "Peach-brick North portal (~9.6 m wide) spanning G..L2 with 2 stub columns to L3 soffit, glazed L1 arch over recessed G doorway, flanked by 1 bay on each side inside outer tall cylindrical columns, and 3 projecting L3 windows over the portal.",
+      "neighbors": "Opens onto raised 5-step white marble North terrace and North Driveway turning island.",
+      "estimated_dimensions_m": {"outer_w": 9.60, "open_w": 4.20, "terrace_depth_v": 4.20},
+      "location_orientation": {"uc": -136.48, "v_front": 55.90, "facing": "+v"},
+      "evidence_quality": "Measured (tour_px1/f_001, campus-5)",
+      "uncertainty_notes": "NW end cropped in px1/f_001; symmetry inferred from NE half and drone_wm8/frame_002."
+    },
+    "A_Arcade_S_vs_N_Ground": {
+      "category": "Ground_Arcade",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-04 (fsm-photo-3)", "IMG-OFF-03 (campus-100)", "VID-07 (3am_end_08)", "VID-10 (walk_omh/f_008)"],
+      "shape_proportions": "Intentional architectural asymmetry on G-floor East wings: South Wing (7 bays + 1 inner pav bay) has an open ~2.0 m deep shaded corridor arcade with segmental brick/stone arches; North Wing (7 bays + 1 inner pav bay) has matching segmental arch headers filled with recessed masonry and rectangular windows.",
+      "neighbors": "Directly behind West grass strips; teal horizontal stripe runs at arch springline across piers.",
+      "estimated_dimensions_m": {"arcade_depth_u": 2.0, "arch_h": 3.4, "bay_pitch_v": 3.28},
+      "location_orientation": {"u_front": -120.75, "facing": "+u"},
+      "evidence_quality": "Observed_High (4K Axial + Close-up)",
+      "uncertainty_notes": "Arcade depth estimated ~1.8-2.2 m from oblique shadows in 3am_end_08 and walk_omh/f_008."
+    },
+    "A_Oriels_L1_L2_and_Proj_L3": {
+      "category": "Window_Modules",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-04 (fsm-photo-3)", "VID-07 (3am_end_09)", "VID-10 (walk_omh/f_008, f_013)"],
+      "shape_proportions": "L1 & L2 windows are 3-facet trapezoidal bowed oriels (angled side jambs + flat central sash + projecting sill/head) with continuous wall-plane teal band stopping at bay frames. L3 windows are projecting rectangular 2-pane box bays (and 3-pane center) with molded sills/frames above an overhanging L3 soffit with pier corbels.",
+      "neighbors": "7 bays per wing + 2 flanking bays in Center Pavilion on L1/L2; 7+7+7 bays on L3.",
+      "estimated_dimensions_m": {"oriel_w": 1.85, "oriel_h": 1.55, "oriel_proj": 0.28, "l3_w": 2.00, "l3_h": 1.83, "l3_proj": 0.22},
+      "location_orientation": {"east_north_wings": true},
+      "evidence_quality": "Measured (4K Axial + 3am_end_09)",
+      "uncertainty_notes": "Projection depth +/- 0.06 m."
+    },
+    "A_Corner_Volumes_4": {
+      "category": "Corner_Curtain_Bay",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-03 (campus-100)", "IMG-OFF-08 (campus-5)", "VID-08 (tour_px1/f_001, crop_px1_a)", "VID-10 (walk_omh/f_013)", "VID-07 (crop_f003_ne)"],
+      "shape_proportions": "Crucial correction from Phase 2: 2-story dark-glass corner wrap spans L2 + L3 (NOT L1 + L2!), ~3.1 m wrap along both faces, topped by a projecting cornice and small turquoise roof domelet (SE & NE confirmed). L1 & G below are masonry with narrow vertical window slits on East and standard windows on North/South. Flanked on both faces by full-height cylindrical columns (G..L2 top) with teal capitals.",
+      "neighbors": "Terminates the 7-bay wings at SE, NE, SW, NW corners.",
+      "estimated_dimensions_m": {"wrap_du": 3.10, "wrap_dv": 3.10, "glass_z0_rel": 7.80, "glass_z1_rel": 15.40, "col_r": 0.42},
+      "location_orientation": {"corners": ["SE", "NE", "SW", "NW"]},
+      "evidence_quality": "High (SE, NE directly observed; NW partial; SW inferred by symmetry + solar_bq/f_008)",
+      "uncertainty_notes": "SW/NW lower rear corners partially inferred."
+    },
+    "A_Dome_Main": {
+      "category": "Roof_Dome",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-03 (campus-100)", "IMG-OFF-04 (fsm-photo-3)", "VID-07 (f_003, f_022)", "VID-08 (tour_px1/f_001)", "VID-04 (solar_bq/f_008)"],
+      "shape_proportions": "12-sided windowed drum with white vertical pilasters & arched teal trims, topped by ribbed turquoise cupola with white diamond lozenge inlays and central spire finial.",
+      "neighbors": "Centered over East Center Pavilion roof behind the L3 parapet, flanked by 2 pairs of blue water tanks (S & N).",
+      "estimated_dimensions_m": {"radius": 3.70, "drum_h": 2.45, "cap_h": 2.55, "apex_above_g0": 22.40},
+      "location_orientation": {"cu": -127.8, "cv": 18.08},
+      "evidence_quality": "Measured (Multi-view + 4K)",
+      "uncertainty_notes": "To be cross-checked with 0w SfM 3D cloud; +/- 0.6 m."
+    },
+    "A_Roof_Penthouse_SW_and_Solar": {
+      "category": "Roof_Structures",
+      "parent_zone": "Block_A_FSM",
+      "visible_in": ["IMG-OFF-03 (campus-100)", "VID-04 (solar_bq/f_008, f_009)", "VID-07 (f_003)"],
+      "shape_proportions": "Open-sided flat-roofed stairwell/equipment penthouse at SW roof corner, twin rows of AC condensers along East cornice, 4 blue cylindrical water tanks (2 South, 2 North of dome), and tilted PV solar rows across South and North roof decks.",
+      "neighbors": "Sits on Block A roof slab.",
+      "estimated_dimensions_m": {"pent_su": 6.5, "pent_sv": 7.5, "pent_h": 3.2},
+      "location_orientation": {"pent_cu": -146.0, "pent_cv": -14.5},
+      "evidence_quality": "Observed_High (campus-100, solar_bq/f_008, f_003)",
+      "uncertainty_notes": "Exact SW penthouse footprint +/- 1.0 m."
+    },
+    "FSM_Courtyard_Terrace_and_Paths": {
+      "category": "Courtyard_Hardscape",
+      "parent_zone": "FSM_Courtyard",
+      "visible_in": ["VID-06 (tour_0w/f_022, f_024, f_027)", "VID-02 (drone_l93/f_001, f_019)", "VID-07 (f_022, 3am_end_08)"],
+      "shape_proportions": "4-quadrant terraced courtyard extending from Block A East wall (u=-120.7) to Central Ave (u=-83.1), elevated +0.45 m above Central Ave via 3-step red-brick-cheeked entry stairs. Divided by N-S walkway (u=-109.75, w=2.3 m) and E-W axial walkway (v=18.08, w=3.0 m). Includes projecting white marble Block A entrance landing (u=[-120.7,-115.6], v=[11.5,24.7]) with 4 wrap-around steps and flanking hedged rosebeds.",
+      "neighbors": "Bounded North by Parking curb (v=54.5), South by Block A-B cross path (v=-22.6), East by Central Ave (u=-83.1).",
+      "estimated_dimensions_m": {"su": 37.6, "sv": 77.0, "terrace_step_z": 0.45, "landing_step_z": 0.60},
+      "location_orientation": {"u_range": [-120.7, -83.1], "v_range": [-22.6, 54.5]},
+      "evidence_quality": "Measured (Rectified Ortho tour_0w/f_022 + drone_l93/f_001)",
+      "uncertainty_notes": "High confidence (+/- 0.35 m)."
+    },
+    "FSM_Fountain_Plaza": {
+      "category": "Courtyard_Fountain",
+      "parent_zone": "FSM_Courtyard",
+      "visible_in": ["VID-02 (drone_l93/f_001)", "VID-06 (tour_0w/f_022)", "IMG-OFF-04 (fsm-photo-3)"],
+      "shape_proportions": "Stepped-corner paved plaza (9.4 x 9.4 m) bordered by boxwood hedges, centering a notched-corner square red-brick coping pool (4.8 x 4.8 m outer, 4.2 x 4.2 m blue-tiled basin, 0.6 m corner notches) with a 3-tier stone pedestal fountain.",
+      "neighbors": "Centered at intersection of E-W axial path inside East lawn half.",
+      "estimated_dimensions_m": {"plaza_w": 9.4, "pool_outer": 4.8, "pool_inner": 4.2, "notch": 0.6, "fountain_h": 2.4},
+      "location_orientation": {"cu": -97.8, "cv": 18.08},
+      "evidence_quality": "Measured (Top-down drone_l93/f_001 + rectified f_022)",
+      "uncertainty_notes": "High confidence (+/- 0.25 m)."
+    },
+    "FSM_Circular_Landmarks": {
+      "category": "Courtyard_Planters",
+      "parent_zone": "FSM_Courtyard",
+      "visible_in": ["VID-06 (tour_0w/f_022, f_027)", "VID-02 (drone_l93/f_019)", "VID-08 (tour_px1/f_001)", "VID-10 (walk_omh/f_013)"],
+      "shape_proportions": "Three circular courtyard elements: (1) NE circular stepped red-brick planter (r_outer=5.6 m) centering the iconic Araucaria pine; (2) SE circular stepped sunken red-brick amphitheater ring (r_outer~6.0 m) with concentric seating steps; (3) 3 white flagpoles just NW of SE circle + conifer in EE Lawn.",
+      "neighbors": "Positioned inside the NE and SE lawn quadrants of FSM Courtyard.",
+      "estimated_dimensions_m": {"ne_circle_r": 5.6, "se_circle_r": 6.0},
+      "location_orientation": {"ne_uv": [-96.5, 39.2], "se_uv": [-97.5, -3.5], "flagpoles_uv": [-101.5, 7.5]},
+      "evidence_quality": "Measured (Rectified f_022 + f_027)",
+      "uncertainty_notes": "SE circle exact UV +/- 0.8 m."
+    },
+    "BlockC_North_Cafeteria_Pergola": {
+      "category": "Outdoor_Cafeteria_Patio",
+      "parent_zone": "Block_C_Computing",
+      "visible_in": ["VID-09 (walk_6p8/f_021, f_024)", "VID-10 (walk_omh/f_015)", "VID-03 (tour_wk/f_023, f_024)", "VID-07 (promo_3am/f_004)", "IMG-OFF-INT (students-5)"],
+      "shape_proportions": "Steel pergola canopy frame + rows of green round picnic tables with attached curved benches sited directly on Block C's North red-brick plaza (in front of the 12-bay colonnade & 11 diagonal trusses, NOT between Blocks B and C). Includes painted badminton lines on East half.",
+      "neighbors": "Sits immediately north of Block C facade (v=[-54.8, -46.2]), south of CS Lawn retaining steps; green octagonal gazebo at NE edge (u=-6, v=-45).",
+      "estimated_dimensions_m": {"u_span": 48.0, "v_span": 8.4, "pergola_h": 5.2, "table_rows": 3},
+      "location_orientation": {"cu": -40.8, "cv": -50.4, "facing": "+v"},
+      "evidence_quality": "Observed_High (Multiple 2025-2026 walkthrough & aerial views)",
+      "uncertainty_notes": "Exact table count ~18-24 grouped in 3 longitudinal rows."
+    }
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "ho_campus5": {
+    "fit_rms_px": 15.19,
+    "fit_rms_pct_w": 1.484,
+    "eval_rms_px": 25.04,
+    "eval_rms_pct_w": 2.445,
+    "arch_masked_edges": {
+      "precision": 0.6333,
+      "recall": 0.3987,
+      "f1": 0.4893,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6333,
+      "recall": 0.3961,
+      "f1": 0.4874,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "A_NE_glass_wrap_bot",
+        "obs": [
+          824.0,
+          372.0
+        ],
+        "proj": [
+          836.44,
+          412.4
+        ],
+        "err_px": 42.27,
+        "err_pct_w": 4.128
+      },
+      {
+        "name": "A_Pav_L3_soffit_N",
+        "obs": [
+          552.0,
+          360.0
+        ],
+        "proj": [
+          570.5,
+          364.34
+        ],
+        "err_px": 19.0,
+        "err_pct_w": 1.856
+      },
+      {
+        "name": "A_Pav_L3_soffit_S",
+        "obs": [
+          432.0,
+          376.0
+        ],
+        "proj": [
+          430.0,
+          375.87
+        ],
+        "err_px": 2.0,
+        "err_pct_w": 0.195
+      },
+      {
+        "name": "A_Portal_S_cornice",
+        "obs": [
+          464.0,
+          392.0
+        ],
+        "proj": [
+          464.22,
+          373.15
+        ],
+        "err_px": 18.85,
+        "err_pct_w": 1.841
+      }
+    ]
+  },
+  "ho_drone_l93": {
+    "fit_rms_px": 61.48,
+    "fit_rms_pct_w": 4.803,
+    "eval_rms_px": 602.35,
+    "eval_rms_pct_w": 47.058,
+    "arch_masked_edges": {
+      "precision": 0.6823,
+      "recall": 0.3556,
+      "f1": 0.4676,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6767,
+      "recall": 0.3476,
+      "f1": 0.4593,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "A_Pav_L3_soffit_N",
+        "obs": [
+          894.0,
+          200.0
+        ],
+        "proj": [
+          882.53,
+          247.62
+        ],
+        "err_px": 48.98,
+        "err_pct_w": 3.826
+      },
+      {
+        "name": "A_Pav_L3_soffit_S",
+        "obs": [
+          758.0,
+          230.0
+        ],
+        "proj": [
+          750.99,
+          220.07
+        ],
+        "err_px": 12.16,
+        "err_pct_w": 0.95
+      },
+      {
+        "name": "Court_Fountain_Rim_NE",
+        "obs": [
+          494.0,
+          414.0
+        ],
+        "proj": [
+          362.19,
+          451.78
+        ],
+        "err_px": 137.12,
+        "err_pct_w": 10.712
+      },
+      {
+        "name": "Court_NE_Planter_E",
+        "obs": [
+          148.0,
+          560.0
+        ],
+        "proj": [
+          -386.8,
+          1629.55
+        ],
+        "err_px": 1195.8,
+        "err_pct_w": 93.422
+      }
+    ]
+  },
+  "ho_walk_omh_008": {
+    "fit_rms_px": 52.41,
+    "fit_rms_pct_w": 8.189,
+    "eval_rms_px": 50.44,
+    "eval_rms_pct_w": 7.881,
+    "arch_masked_edges": {
+      "precision": 0.5381,
+      "recall": 0.2905,
+      "f1": 0.3773,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5394,
+      "recall": 0.2893,
+      "f1": 0.3766,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "A_Wing_L3_soffit_mid_N",
+        "obs": [
+          424.0,
+          134.0
+        ],
+        "proj": [
+          418.34,
+          127.23
+        ],
+        "err_px": 8.82,
+        "err_pct_w": 1.379
+      },
+      {
+        "name": "A_NE_corner_base",
+        "obs": [
+          440.0,
+          286.0
+        ],
+        "proj": [
+          452.74,
+          225.88
+        ],
+        "err_px": 61.45,
+        "err_pct_w": 9.602
+      },
+      {
+        "name": "A_East_Landing_NE",
+        "obs": [
+          324.0,
+          314.0
+        ],
+        "proj": [
+          365.46,
+          359.37
+        ],
+        "err_px": 61.46,
+        "err_pct_w": 9.603
+      }
+    ]
+  },
+  "ho_tour_wk_023": {
+    "fit_rms_px": 93.12,
+    "fit_rms_pct_w": 10.904,
+    "eval_rms_px": 67.36,
+    "eval_rms_pct_w": 7.888,
+    "arch_masked_edges": {
+      "precision": 0.6252,
+      "recall": 0.1908,
+      "f1": 0.2923,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6256,
+      "recall": 0.1321,
+      "f1": 0.2181,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "C_Pergola_Mid_top",
+        "obs": [
+          438.0,
+          76.0
+        ],
+        "proj": [
+          482.04,
+          126.96
+        ],
+        "err_px": 67.36,
+        "err_pct_w": 7.887
+      }
+    ]
+  },
+  "ho_drone_wm8": {
+    "fit_rms_px": 20.51,
+    "fit_rms_pct_w": 1.602,
+    "eval_rms_px": 95.78,
+    "eval_rms_pct_w": 7.483,
+    "arch_masked_edges": {
+      "precision": 0.6884,
+      "recall": 0.3502,
+      "f1": 0.4642,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6834,
+      "recall": 0.305,
+      "f1": 0.4217,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "A_Pav_N_eave",
+        "obs": [
+          822.0,
+          256.0
+        ],
+        "proj": [
+          843.47,
+          248.42
+        ],
+        "err_px": 22.77,
+        "err_pct_w": 1.779
+      },
+      {
+        "name": "A_Pav_S_eave",
+        "obs": [
+          782.0,
+          260.0
+        ],
+        "proj": [
+          780.64,
+          240.11
+        ],
+        "err_px": 19.94,
+        "err_pct_w": 1.558
+      },
+      {
+        "name": "Court_NE_Planter_W",
+        "obs": [
+          520.0,
+          410.0
+        ],
+        "proj": [
+          682.0,
+          428.99
+        ],
+        "err_px": 163.11,
+        "err_pct_w": 12.743
+      }
+    ]
+  }
+}

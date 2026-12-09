@@ -398,3 +398,374 @@ def add_veranda_wing_local(bm, ou, ov, theta_rad, length_x, depth_veranda, z_g0,
         add_local_box(bm, ou, ov, theta_rad, bx, 0.28, (m_z0 + m_z1) * 0.5 - 0.03, (m_z0 + m_z1) * 0.5 + 0.03, mw + 0.06, 0.06, mat_idx=mat_frame)
     # Continuous projecting L2 roof eave overhang
     add_local_box(bm, ou, ov, theta_rad, 0.0, 0.25, z_l2 - 0.05, z_l2 + 0.65, length_x + 0.4, 1.45, mat_idx=mat_wall)
+
+
+def _uv_face_axes(face_dir):
+    """Return ((tu, tv), (nu, nv)) unit along-wall tangent and outward normal in campus UV space."""
+    axes = {
+        "+u": ((0.0, 1.0), (1.0, 0.0)),
+        "-u": ((0.0, -1.0), (-1.0, 0.0)),
+        "+v": ((-1.0, 0.0), (0.0, 1.0)),
+        "-v": ((1.0, 0.0), (0.0, -1.0)),
+    }
+    if face_dir not in axes:
+        raise ValueError(f"Unsupported face_dir: {face_dir}")
+    return axes[face_dir]
+
+
+def _uv_to_world_box_center(face_dir, u_base, v_base, along_off, out_off):
+    """Offset (u_base, v_base) along tangent and outward face normal."""
+    (tu, tv), (nu, nv) = _uv_face_axes(face_dir)
+    return (
+        u_base + along_off * tu + out_off * nu,
+        v_base + along_off * tv + out_off * nv,
+    )
+
+
+def _add_face_oriented_box(bm, face_dir, u_base, v_base, along_off, out_off,
+                           s_along, s_out, z0, z1, mat_idx=0):
+    """Add an axis-aligned UV box sized by (along-wall, outward-normal) regardless of face_dir."""
+    cu, cv = _uv_to_world_box_center(face_dir, u_base, v_base, along_off, out_off)
+    if face_dir in ("+u", "-u"):
+        su, sv = s_out, s_along
+    else:
+        su, sv = s_along, s_out
+    add_uv_box(bm, cu, cv, su, sv, z0, z1, mat_idx=mat_idx)
+
+
+def add_prism_uv(bm, uv_pts, z0, z1, mat_idx=0):
+    """Create a manifold extruded prism over clean 2D polygon uv_pts between z0 and z1."""
+    if z1 <= z0 + 1e-4 or len(uv_pts) < 3:
+        return
+    clean = []
+    for u, v in uv_pts:
+        if not clean or math.hypot(u - clean[-1][0], v - clean[-1][1]) > 1e-4:
+            clean.append((float(u), float(v)))
+    if len(clean) >= 2 and math.hypot(clean[0][0] - clean[-1][0], clean[0][1] - clean[-1][1]) <= 1e-4:
+        clean.pop()
+    if len(clean) < 3:
+        return
+    # Ensure CCW winding in UV space for consistent normals
+    area2 = sum(clean[i][0] * clean[(i + 1) % len(clean)][1] - clean[(i + 1) % len(clean)][0] * clean[i][1]
+                for i in range(len(clean)))
+    if abs(area2) < 1e-6:
+        return
+    if area2 < 0:
+        clean = list(reversed(clean))
+    n = len(clean)
+    bot_v = [bm.verts.new(uv_point_3d(u, v, z0)) for u, v in clean]
+    top_v = [bm.verts.new(uv_point_3d(u, v, z1)) for u, v in clean]
+    f_bot = bm.faces.new(list(reversed(bot_v)))
+    f_bot.material_index = mat_idx
+    f_top = bm.faces.new(top_v)
+    f_top.material_index = mat_idx
+    for i in range(n):
+        j = (i + 1) % n
+        f_side = bm.faces.new([bot_v[i], bot_v[j], top_v[j], top_v[i]])
+        f_side.material_index = mat_idx
+
+
+def _trap_uv_pts(face_dir, u_wall, v_wall, along_off, out_base, proj, w_base, angle_frac):
+    """Compute 4-corner trapezoid vertices extending from out_base by proj along face_dir."""
+    (tu, tv), (nu, nv) = _uv_face_axes(face_dir)
+    hw0 = 0.5 * w_base
+    hw1 = 0.5 * w_base * max(0.25, 1.0 - 2.0 * angle_frac)
+    cu = u_wall + along_off * tu + out_base * nu
+    cv = v_wall + along_off * tv + out_base * nv
+    return [
+        (cu - hw0 * tu, cv - hw0 * tv),
+        (cu + hw0 * tu, cv + hw0 * tv),
+        (cu + hw1 * tu + proj * nu, cv + hw1 * tv + proj * nv),
+        (cu - hw1 * tu + proj * nu, cv - hw1 * tv + proj * nv),
+    ]
+
+
+def add_trapezoidal_oriel_wall(bm, face_dir, u_wall, v_wall, bay_len, wall_thick, z0, z1,
+                               num_bays, win_w, win_h, win_sill,
+                               mat_wall, mat_frame, mat_glass,
+                               add_teal_band=False, mat_teal=0,
+                               oriel_proj=0.28, angle_frac=0.22,
+                               center_sash_splits=2):
+    """Block A 3-facet trapezoidal bowed oriel bays with real sill/head projections & recessed piers.
+
+    (u_wall, v_wall) lies on the outer masonry plane centered across num_bays * bay_len.
+    """
+    total_len = num_bays * bay_len
+    start = -0.5 * total_len + 0.5 * bay_len
+    wz0 = z0 + win_sill
+    wz1 = wz0 + win_h
+    pier_w = max(0.18, bay_len - win_w)
+
+    # Recessed solid backing behind the windows + end piers
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick,
+                           total_len, wall_thick, z0, wz0, mat_wall)
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick,
+                           total_len, wall_thick, wz1, z1, mat_wall)
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick - 0.06,
+                           total_len, wall_thick - 0.12, wz0, wz1, mat_wall)
+
+    if add_teal_band:
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, 0.02,
+                               total_len + 0.06, 0.08, z1 - 0.18, z1 - 0.02, mat_teal)
+
+    # Full-height piers between bays (recessed plane so bays pop cleanly)
+    for idx in range(num_bays + 1):
+        p_off = -0.5 * total_len + idx * bay_len
+        pw = pier_w * (0.5 if idx in (0, num_bays) else 1.0)
+        shift = (0.25 * pier_w if idx == 0 else (-0.25 * pier_w if idx == num_bays else 0.0))
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, p_off + shift, -0.5 * wall_thick,
+                               pw, wall_thick, wz0 - 0.01, wz1 + 0.01, mat_wall)
+
+    # Bowed 3-facet trapezoidal projecting oriel per bay
+    (tu, tv), (nu, nv) = _uv_face_axes(face_dir)
+    for i in range(num_bays):
+        off = start + i * bay_len
+        # Projecting stone sill apron & upper head cornice hood
+        sill_pts = _trap_uv_pts(face_dir, u_wall, v_wall, off, -0.02, oriel_proj + 0.05, win_w + 0.08, angle_frac)
+        add_prism_uv(bm, sill_pts, wz0 - 0.14, wz0, mat_wall)
+        hood_pts = _trap_uv_pts(face_dir, u_wall, v_wall, off, -0.02, oriel_proj + 0.06, win_w + 0.08, angle_frac)
+        add_prism_uv(bm, hood_pts, wz1, wz1 + 0.14, mat_wall)
+
+        # Dark glazed trapezoidal core slightly inset inside frame
+        glass_pts = _trap_uv_pts(face_dir, u_wall, v_wall, off, -0.04, oriel_proj - 0.02, win_w - 0.10, angle_frac)
+        add_prism_uv(bm, glass_pts, wz0 + 0.02, wz1 - 0.02, mat_glass)
+
+        # Horizontal transom bar & top/bottom frame rims (proud of glass by 0.03 m)
+        frame_pts = _trap_uv_pts(face_dir, u_wall, v_wall, off, -0.02, oriel_proj + 0.01, win_w - 0.02, angle_frac)
+        add_prism_uv(bm, frame_pts, wz0, wz0 + 0.06, mat_frame)
+        add_prism_uv(bm, frame_pts, wz1 - 0.06, wz1, mat_frame)
+        mid_z = wz0 + 0.62 * win_h
+        add_prism_uv(bm, frame_pts, mid_z - 0.03, mid_z + 0.03, mat_frame)
+
+        # Vertical mullions at trapezoid corners and central sash splits
+        p_bl, p_br, p_fr, p_fl = frame_pts
+        for pu, pv in (p_bl, p_br, p_fr, p_fl):
+            add_uv_box(bm, pu, pv, 0.065, 0.065, wz0, wz1, mat_idx=mat_frame)
+        front_w = win_w * max(0.25, 1.0 - 2.0 * angle_frac)
+        for s in range(1, center_sash_splits):
+            frac = s / float(center_sash_splits)
+            mu = p_fl[0] * (1.0 - frac) + p_fr[0] * frac
+            mv = p_fl[1] * (1.0 - frac) + p_fr[1] * frac
+            add_uv_box(bm, mu, mv, 0.055 if front_w > 1.2 else 0.045, 0.055 if front_w > 1.2 else 0.045,
+                       wz0, wz1, mat_idx=mat_frame)
+
+
+def add_projecting_box_window_wall(bm, face_dir, u_wall, v_wall, bay_len, wall_thick, z0, z1,
+                                   num_bays, win_w, win_h, win_sill,
+                                   mat_wall, mat_frame, mat_glass,
+                                   proj=0.22, bay_win_widths=None, panes_per_bay=None):
+    """Upper-floor rectangular projecting window bays (e.g. Block A L3 overhanging box bays)."""
+    total_len = num_bays * bay_len
+    start = -0.5 * total_len + 0.5 * bay_len
+    wz0 = z0 + win_sill
+    wz1 = wz0 + win_h
+
+    # Base continuous wall behind & around bays
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick,
+                           total_len, wall_thick, z0, wz0, mat_wall)
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick,
+                           total_len, wall_thick, wz1, z1, mat_wall)
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick - 0.04,
+                           total_len, wall_thick - 0.08, wz0, wz1, mat_wall)
+
+    for i in range(num_bays):
+        off = start + i * bay_len
+        ww = bay_win_widths[i] if (bay_win_widths and i < len(bay_win_widths)) else win_w
+        n_panes = panes_per_bay[i] if (panes_per_bay and i < len(panes_per_bay)) else (3 if ww >= 2.3 else 2)
+        pier_each = max(0.18, 0.5 * (bay_len - ww))
+        for side_s in (-1.0, 1.0):
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall,
+                                   off + side_s * (0.5 * ww + 0.5 * pier_each), -0.5 * wall_thick,
+                                   pier_each + 0.02, wall_thick, wz0, wz1, mat_wall)
+        # Projecting stone sill + head frame + recessed glass + mullions
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, 0.5 * (proj + 0.05) - 0.02,
+                               ww + 0.14, proj + 0.07, wz0 - 0.12, wz0, mat_wall)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, 0.5 * (proj + 0.04) - 0.02,
+                               ww + 0.12, proj + 0.06, wz1, wz1 + 0.12, mat_wall)
+        # Outer cheek jambs & frame surround
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off - 0.5 * ww + 0.03, 0.5 * proj - 0.02,
+                               0.08, proj + 0.02, wz0, wz1, mat_frame)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off + 0.5 * ww - 0.03, 0.5 * proj - 0.02,
+                               0.08, proj + 0.02, wz0, wz1, mat_frame)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, 0.5 * proj - 0.02,
+                               ww, proj + 0.02, wz0, wz0 + 0.06, mat_frame)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, 0.5 * proj - 0.02,
+                               ww, proj + 0.02, wz1 - 0.06, wz1, mat_frame)
+        # Glass pane & vertical/transom mullions
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, 0.5 * (proj - 0.05),
+                               ww - 0.12, proj - 0.03, wz0 + 0.04, wz1 - 0.04, mat_glass)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, proj - 0.01,
+                               ww - 0.06, 0.05, wz0 + 0.62 * win_h - 0.025, wz0 + 0.62 * win_h + 0.025, mat_frame)
+        for s in range(1, n_panes):
+            mx = -0.5 * ww + (s / float(n_panes)) * ww
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off + mx, proj - 0.01,
+                                   0.055, 0.055, wz0 + 0.03, wz1 - 0.03, mat_frame)
+
+
+def add_arched_arcade_wall(bm, face_dir, u_wall, v_wall, bay_len, wall_thick, corridor_depth,
+                           z0, z1, num_bays, arch_w, spring_h, crown_h,
+                           mat_wall, mat_brick, mat_frame, mat_glass,
+                           open_bays=None, seg_steps=8):
+    """Segmental-arch ground-floor arcade: open 2m shaded corridor on open_bays, recessed masonry + windows elsewhere."""
+    total_len = num_bays * bay_len
+    start = -0.5 * total_len + 0.5 * bay_len
+    open_set = set(open_bays) if open_bays is not None else set()
+    z_spring = z0 + spring_h
+    z_crown = z0 + crown_h
+    rise = max(0.08, crown_h - spring_h)
+    half_aw = 0.5 * arch_w
+    (tu, tv), (nu, nv) = _uv_face_axes(face_dir)
+
+    # Continuous spandrel beam above arch crown up to L1 slab
+    _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -0.5 * wall_thick,
+                           total_len, wall_thick, z_crown, z1, mat_wall)
+    # Continuous ceiling & walk floor inside open corridor if any bays are open
+    if open_set:
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -wall_thick - 0.5 * corridor_depth,
+                               total_len, corridor_depth + 0.1, z0, z0 + 0.14, mat_wall)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, 0.0, -wall_thick - 0.5 * corridor_depth,
+                               total_len, corridor_depth + 0.1, z1 - 0.18, z1, mat_wall)
+
+    for i in range(num_bays):
+        off = start + i * bay_len
+        pier_each = max(0.22, 0.5 * (bay_len - arch_w))
+        # Flanking full-height stone piers
+        for sgn in (-1.0, 1.0):
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall,
+                                   off + sgn * (half_aw + 0.5 * pier_each), -0.5 * wall_thick,
+                                   pier_each + 0.02, wall_thick, z0, z_crown + 0.02, mat_wall)
+        # Segmental arch spandrel segments from z_arch(x) up to z_crown
+        seg_w = arch_w / float(seg_steps)
+        for k in range(seg_steps):
+            t0 = -1.0 + 2.0 * (k / float(seg_steps))
+            t1 = -1.0 + 2.0 * ((k + 1) / float(seg_steps))
+            t_mid = 0.5 * (t0 + t1)
+            # Elliptical/parabolic arch profile matching Block A's shallow flat-segmental arches
+            z_low = z_spring + rise * max(0.0, 1.0 - t_mid * t_mid)
+            seg_off = off + t_mid * half_aw
+            if z_crown > z_low + 0.02:
+                _add_face_oriented_box(bm, face_dir, u_wall, v_wall, seg_off, -0.5 * wall_thick,
+                                       seg_w + 0.02, wall_thick, z_low, z_crown + 0.02, mat_wall)
+            # Brick header arch ring along underside of segmental curve
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, seg_off, -0.10,
+                                   seg_w + 0.02, 0.24, z_low - 0.02, min(z_crown, z_low + 0.16), mat_brick)
+
+        if i in open_set:
+            # Open corridor: inner back wall recessed by wall_thick + corridor_depth with dark classroom glazing
+            inner_out = -(wall_thick + corridor_depth)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, inner_out - 0.20,
+                                   bay_len + 0.02, 0.40, z0, z1, mat_wall)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, inner_out + 0.02,
+                                   1.85, 0.08, z0 + 0.90, z0 + 3.00, mat_glass)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, inner_out + 0.05,
+                                   1.95, 0.05, z0 + 0.88, z0 + 3.04, mat_frame)
+            # Low peach-brick dado step / base trim on pier plinths
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.5 * wall_thick,
+                                   bay_len, wall_thick + 0.06, z0, z0 + 0.18, mat_brick)
+        else:
+            # Enclosed North wing / bay: recessed masonry infill wall + dark rectangular multi-pane window
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.55,
+                                   arch_w + 0.06, 0.42, z0, z_crown + 0.02, mat_wall)
+            wz0, wz1 = z0 + 0.92, z0 + 3.02
+            ww = min(arch_w - 0.24, 2.05)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.28,
+                                   ww + 0.10, 0.10, wz0 - 0.10, wz0, mat_wall)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.32,
+                                   ww, 0.08, wz0, wz1, mat_glass)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.26,
+                                   ww + 0.06, 0.06, wz0, wz0 + 0.05, mat_frame)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.26,
+                                   ww + 0.06, 0.06, wz1 - 0.05, wz1, mat_frame)
+            for mx in (-0.5 * ww, 0.0, 0.5 * ww):
+                _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off + mx, -0.26,
+                                       0.055, 0.06, wz0, wz1, mat_frame)
+            _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, -0.26,
+                                   ww, 0.05, wz0 + 1.32, wz0 + 1.38, mat_frame)
+
+
+def add_corbel_brackets(bm, face_dir, u_wall, v_wall, along_offsets, out_base, out_proj, z_top, h_corbel, w_corbel, mat_idx=0):
+    """Add stepped stone corbel brackets under projecting L3 cornices / Pavilion overhang."""
+    for off in along_offsets:
+        # Upper wider half + lower narrower bracket tongue for realistic corbel silhouette
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, out_base + 0.5 * out_proj,
+                               w_corbel, out_proj, z_top - 0.5 * h_corbel, z_top, mat_idx)
+        _add_face_oriented_box(bm, face_dir, u_wall, v_wall, off, out_base + 0.30 * out_proj,
+                               w_corbel * 0.85, 0.60 * out_proj, z_top - h_corbel, z_top - 0.5 * h_corbel, mat_idx)
+
+
+def add_block_a_dome(bm, cu, cv, z_roof, radius=3.70, drum_h=2.45, cap_h=2.65,
+                     mat_drum=0, mat_dome=2, mat_glass=3, mat_trim=8):
+    """Calibrated Block A faceted 12-sided windowed drum + turquoise diamond-lozenge dome & spire."""
+    segs = 12
+    # Stepped square/octagonal base plinth & circular drum ring
+    add_uv_box(bm, cu, cv, radius * 2.18, radius * 2.18, z_roof - 0.15, z_roof + 0.38, mat_idx=mat_drum)
+    add_cylinder_uv(bm, cu, cv, radius + 0.24, z_roof + 0.35, z_roof + 0.62, segs=segs, mat_idx=mat_drum)
+    # 12-sided drum wall + projecting upper cornice ring
+    add_cylinder_uv(bm, cu, cv, radius, z_roof + 0.60, z_roof + drum_h, segs=segs, mat_idx=mat_drum)
+    add_cylinder_uv(bm, cu, cv, radius + 0.26, z_roof + drum_h - 0.24, z_roof + drum_h + 0.08, segs=segs, mat_idx=mat_drum)
+
+    # 12 dark-glazed vertical drum windows with white pier mullions between them (seated cleanly inside 12-gon apothem)
+    r_apothem = radius * math.cos(math.pi / float(segs))
+    wz0 = z_roof + 0.78
+    wz1 = z_roof + drum_h - 0.34
+    for i in range(segs):
+        ang = (i + 0.5) * (2.0 * math.pi / segs)
+        ang_next = (i + 1) * (2.0 * math.pi / segs)
+        wu = cu + (r_apothem - 0.02) * math.cos(ang)
+        wv = cv + (r_apothem - 0.02) * math.sin(ang)
+        add_local_box(bm, wu, wv, ang, 0.0, 0.0, wz0, wz1, 0.24, radius * 0.28, mat_idx=mat_glass)
+        pu = cu + (radius - 0.04) * math.cos(ang_next)
+        pv = cv + (radius - 0.04) * math.sin(ang_next)
+        add_local_box(bm, pu, pv, ang_next, 0.0, 0.0, z_roof + 0.58, z_roof + drum_h - 0.18, 0.24, 0.18, mat_idx=mat_drum)
+
+    # Turquoise cupola dome (smooth 24-gon lathe)
+    dome_segs = 24
+    rings = 10
+    z_base = z_roof + drum_h + 0.06
+    ring_verts = []
+    for r_i in range(rings + 1):
+        t = r_i / float(rings)
+        phi = t * (0.5 * math.pi)
+        rr = max(0.08, radius * 0.96 * math.cos(phi) * (1.0 - 0.04 * t))
+        zz = z_base + cap_h * math.sin(phi)
+        row = []
+        for s_i in range(dome_segs):
+            th = (s_i / float(dome_segs)) * 2.0 * math.pi
+            row.append(bm.verts.new(uv_point_3d(cu + rr * math.cos(th), cv + rr * math.sin(th), zz)))
+        ring_verts.append(row)
+    for r_i in range(rings):
+        for s_i in range(dome_segs):
+            s_n = (s_i + 1) % dome_segs
+            f = bm.faces.new([ring_verts[r_i][s_i], ring_verts[r_i][s_n],
+                              ring_verts[r_i + 1][s_n], ring_verts[r_i + 1][s_i]])
+            f.material_index = mat_dome
+    f_cap = bm.faces.new(ring_verts[-1])
+    f_cap.material_index = mat_dome
+
+    # White diamond lozenge / meridian rib pattern cues across lower/mid dome tiers
+    for k in range(12):
+        th = (k / 12.0) * 2.0 * math.pi
+        for tier_a, tier_b, dth in ((0.12, 0.36, 0.24), (0.36, 0.60, 0.22)):
+            p0 = uv_point_3d(
+                cu + (radius * 0.98 * math.cos(tier_a * 0.5 * math.pi)) * math.cos(th),
+                cv + (radius * 0.98 * math.cos(tier_a * 0.5 * math.pi)) * math.sin(th),
+                z_base + cap_h * math.sin(tier_a * 0.5 * math.pi),
+            )
+            p1 = uv_point_3d(
+                cu + (radius * 0.98 * math.cos(tier_b * 0.5 * math.pi)) * math.cos(th + dth),
+                cv + (radius * 0.98 * math.cos(tier_b * 0.5 * math.pi)) * math.sin(th + dth),
+                z_base + cap_h * math.sin(tier_b * 0.5 * math.pi),
+            )
+            add_oriented_strut(bm, p0, p1, 0.055, 0.055, mat_idx=mat_trim)
+            p2 = uv_point_3d(
+                cu + (radius * 0.98 * math.cos(tier_b * 0.5 * math.pi)) * math.cos(th - dth),
+                cv + (radius * 0.98 * math.cos(tier_b * 0.5 * math.pi)) * math.sin(th - dth),
+                z_base + cap_h * math.sin(tier_b * 0.5 * math.pi),
+            )
+            add_oriented_strut(bm, p0, p2, 0.055, 0.055, mat_idx=mat_trim)
+
+    # Top lantern boss & spire finial
+    z_apex = z_base + cap_h
+    add_cylinder_uv(bm, cu, cv, 0.34, z_apex - 0.12, z_apex + 0.18, segs=12, mat_idx=mat_trim)
+    add_cylinder_uv(bm, cu, cv, 0.05, z_apex + 0.16, z_apex + 1.05, segs=8, mat_idx=mat_trim)
+

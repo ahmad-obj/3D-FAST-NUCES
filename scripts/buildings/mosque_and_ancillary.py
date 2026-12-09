@@ -124,6 +124,20 @@ def build_gates_carports_and_gazebos(col, mats, terrain_plane):
         add_uv_box(bm, su_p, 57.6, 0.15, 0.15, bs_z, bs_z + 2.6, mat_idx=4)
         add_uv_box(bm, su_p, 62.4, 0.15, 0.15, bs_z, bs_z + 2.6, mat_idx=4)
 
+    # 4b. East Tuck-Shop Kiosks & Shaded Seating Plaza South of Basketball Court (S-06, walk_6p8/f_001)
+    tk_z = terrain_z(*uv_to_xy(24.0, 10.0), terrain_plane) + 0.10
+    add_uv_box(bm, 24.0, 9.5, 22.0, 10.0, tk_z - 0.3, tk_z + 0.08, mat_idx=7)
+    for ku, kv, ksu, ksv in ((17.5, 11.5, 5.2, 3.6), (24.5, 11.5, 5.2, 3.6), (31.5, 11.5, 5.2, 3.6), (24.5, 6.2, 7.2, 3.4)):
+        add_uv_box(bm, ku, kv, ksu, ksv, tk_z + 0.08, tk_z + 2.75, mat_idx=0)
+        add_uv_box(bm, ku, kv, ksu + 0.6, ksv + 0.6, tk_z + 2.75, tk_z + 2.95, mat_idx=1)
+
+    # 4c. Block A North-East Motorcycle Shelter Shed (crop_f003_ne.png, u=[-121,-112], v=[58,64])
+    ms_z = terrain_z(*uv_to_xy(-116.5, 61.0), terrain_plane)
+    add_uv_box(bm, -116.5, 61.0, 8.8, 4.8, ms_z + 2.35, ms_z + 2.55, mat_idx=7)
+    for mu in (-120.5, -116.5, -112.5):
+        add_uv_box(bm, mu, 58.8, 0.14, 0.14, ms_z - 0.1, ms_z + 2.35, mat_idx=4)
+        add_uv_box(bm, mu, 63.2, 0.14, 0.14, ms_z - 0.1, ms_z + 2.35, mat_idx=4)
+
     # 5. Three Octagonal Green-Roofed Gazebos
     for gu, gv in ((-6.0, -45.0), (14.0, -34.0), (0.0, 74.0)):
         gx, gy = uv_to_xy(gu, gv)
@@ -220,23 +234,7 @@ def build_sports_courts_and_fountain(col, mats, terrain_plane, osm_features):
     cr_z = terrain_z(*uv_to_xy(cr_u, cr_v), terrain_plane) + 0.12
     add_uv_box(bm, cr_u, cr_v, 22.0, 3.2, cr_z, cr_z + 0.05, mat_idx=5)
 
-    # 5. FSM Lawn Square-Chamfered Blue-Tiled Fountain Plaza + 3-Tier Fountain (non-overlapping Z to prevent Z-fighting!)
-    f_u, f_v = -99.0, 17.5
-    fz = terrain_z(*uv_to_xy(f_u, f_v), terrain_plane) + 0.55
-    # Walkways at fz+0.05, central plaza slightly proud at fz+0.08 (eliminates Cycles coplanar black squares)
-    add_uv_box(bm, f_u, f_v, 21.0, 3.6, fz - 0.45, fz + 0.04, mat_idx=0)
-    add_uv_box(bm, f_u, f_v, 3.6, 75.0, fz - 0.45, fz + 0.06, mat_idx=0)
-    add_uv_box(bm, f_u, f_v, 12.0, 12.0, fz - 0.45, fz + 0.09, mat_idx=0)
-    # Red brick outer pool rim & turquoise inner basin + water
-    add_uv_box(bm, f_u, f_v, 6.4, 6.4, fz + 0.08, fz + 0.52, mat_idx=9)
-    add_uv_box(bm, f_u, f_v, 5.6, 5.6, fz + 0.10, fz + 0.44, mat_idx=11)
-    add_uv_box(bm, f_u, f_v, 5.4, 5.4, fz + 0.12, fz + 0.40, mat_idx=8)
-    # 3-Tier Central Fountain Pedestal & Bowls (fsm-photo-3.webp)
-    add_cylinder_uv(bm, f_u, f_v, 0.35, fz + 0.12, fz + 2.45, segs=12, mat_idx=10)
-    add_cylinder_uv(bm, f_u, f_v, 1.35, fz + 1.05, fz + 1.25, segs=16, mat_idx=10)
-    add_cylinder_uv(bm, f_u, f_v, 0.95, fz + 1.65, fz + 1.82, segs=16, mat_idx=10)
-    add_cylinder_uv(bm, f_u, f_v, 0.55, fz + 2.20, fz + 2.34, segs=16, mat_idx=10)
-
+    # (FSM Courtyard & Fountain moved to dedicated Phase 3.4 module `environment.fsm_courtyard`)
     return finalize_bmesh_object(
         bm, "Site_Sports_Courts_And_Fountain", col, mat_list,
         confidence="Verified",

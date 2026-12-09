@@ -1,0 +1,1365 @@
+{
+  "landmarks": {
+    "A_SE_corner_roof": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -93.6018,
+        -77.5969,
+        18.7453
+      ],
+      "uvz": [
+        -119.86,
+        -20.4,
+        18.7453
+      ],
+      "query_offset_m": 1.2744
+    },
+    "A_SE_corner_base": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -94.1829,
+        -77.4705,
+        3.0753
+      ],
+      "uvz": [
+        -120.3,
+        -20.0,
+        3.0753
+      ],
+      "query_offset_m": 0.6252
+    },
+    "A_SE_glass_wrap_bot": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -95.6543,
+        -75.722,
+        10.4253
+      ],
+      "uvz": [
+        -120.7,
+        -17.75,
+        10.4253
+      ],
+      "query_offset_m": 0.503
+    },
+    "A_NE_corner_roof": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -132.1018,
+        -10.913,
+        18.7453
+      ],
+      "uvz": [
+        -119.86,
+        56.6,
+        18.7453
+      ],
+      "query_offset_m": 1.2744
+    },
+    "A_NE_corner_base": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -132.2829,
+        -11.4794,
+        3.0753
+      ],
+      "uvz": [
+        -120.3,
+        56.2,
+        3.0753
+      ],
+      "query_offset_m": 0.6252
+    },
+    "A_NE_glass_wrap_bot": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -131.5043,
+        -13.6279,
+        10.4253
+      ],
+      "uvz": [
+        -120.7,
+        53.95,
+        10.4253
+      ],
+      "query_offset_m": 0.3361
+    },
+    "A_Pav_S_eave": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -106.1333,
+        -55.2717,
+        18.6453
+      ],
+      "uvz": [
+        -119.55,
+        5.2,
+        18.6453
+      ],
+      "query_offset_m": 1.3133
+    },
+    "A_Pav_N_eave": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -119.0333,
+        -32.9282,
+        18.6453
+      ],
+      "uvz": [
+        -119.55,
+        31.0,
+        18.6453
+      ],
+      "query_offset_m": 1.3692
+    },
+    "A_Pav_S_base": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -107.5013,
+        -54.5622,
+        3.0753
+      ],
+      "uvz": [
+        -120.38,
+        6.4984,
+        3.0753
+      ],
+      "query_offset_m": 0.3838
+    },
+    "A_Pav_N_base": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -119.103,
+        -34.4676,
+        3.0753
+      ],
+      "uvz": [
+        -120.38,
+        29.7016,
+        3.0753
+      ],
+      "query_offset_m": 0.3838
+    },
+    "A_Pav_L3_soffit_S": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -106.9581,
+        -54.5931,
+        14.7753
+      ],
+      "uvz": [
+        -119.925,
+        6.2,
+        14.7753
+      ],
+      "query_offset_m": 0.0794
+    },
+    "A_Pav_L3_soffit_N": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -118.8581,
+        -33.9817,
+        14.7753
+      ],
+      "uvz": [
+        -119.925,
+        30.0,
+        14.7753
+      ],
+      "query_offset_m": 0.0794
+    },
+    "A_Portal_S_cornice": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -110.4598,
+        -48.682,
+        14.7753
+      ],
+      "uvz": [
+        -120.002,
+        13.07,
+        14.7753
+      ],
+      "query_offset_m": 0.4414
+    },
+    "A_Portal_N_cornice": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -115.4898,
+        -39.9698,
+        14.7753
+      ],
+      "uvz": [
+        -120.002,
+        23.13,
+        14.7753
+      ],
+      "query_offset_m": 0.4414
+    },
+    "A_Portal_open_top_S": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -112.0841,
+        -46.7446,
+        12.5253
+      ],
+      "uvz": [
+        -120.44,
+        15.56,
+        12.5253
+      ],
+      "query_offset_m": 0.775
+    },
+    "A_Portal_open_top_N": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -114.6241,
+        -42.3452,
+        12.5253
+      ],
+      "uvz": [
+        -120.44,
+        20.64,
+        12.5253
+      ],
+      "query_offset_m": 0.775
+    },
+    "A_Wing_L3_soffit_mid_S": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -101.5184,
+        -65.7189,
+        14.7753
+      ],
+      "uvz": [
+        -120.777,
+        -6.155,
+        14.7753
+      ],
+      "query_offset_m": 0.5166
+    },
+    "A_Wing_L3_soffit_mid_N": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -125.7735,
+        -23.708,
+        14.7753
+      ],
+      "uvz": [
+        -120.777,
+        42.355,
+        14.7753
+      ],
+      "query_offset_m": 0.5166
+    },
+    "A_NW_corner_roof": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -160.594,
+        -27.363,
+        18.7453
+      ],
+      "uvz": [
+        -152.76,
+        56.6,
+        18.7453
+      ],
+      "query_offset_m": 1.11
+    },
+    "A_SW_corner_roof": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -122.3365,
+        -94.1869,
+        18.7453
+      ],
+      "uvz": [
+        -153.04,
+        -20.4,
+        18.7453
+      ],
+      "query_offset_m": 1.2744
+    },
+    "A_N_Portal_W_top": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -149.9545,
+        -21.5112,
+        14.7753
+      ],
+      "uvz": [
+        -140.62,
+        56.348,
+        14.7753
+      ],
+      "query_offset_m": 0.4798
+    },
+    "A_N_Portal_E_top": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -140.9257,
+        -16.2095,
+        14.7753
+      ],
+      "uvz": [
+        -130.15,
+        56.425,
+        14.7753
+      ],
+      "query_offset_m": 0.4887
+    },
+    "A_N_Pav_eave_W": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -151.8376,
+        -22.5095,
+        17.6753
+      ],
+      "uvz": [
+        -142.75,
+        56.425,
+        17.6753
+      ],
+      "query_offset_m": 2.2951
+    },
+    "A_N_Pav_eave_E": {
+      "object": "Block_A_FSM",
+      "world_xyz": [
+        -136.8893,
+        -14.6008,
+        17.6753
+      ],
+      "uvz": [
+        -125.85,
+        55.8,
+        17.6753
+      ],
+      "query_offset_m": 2.2286
+    },
+    "A_Dome_apex": {
+      "object": "Block_A_Dome",
+      "world_xyz": [
+        -120.2443,
+        -48.5749,
+        24.9003
+      ],
+      "uvz": [
+        -128.4221,
+        18.055,
+        24.9003
+      ],
+      "query_offset_m": 0.7347
+    },
+    "A_Dome_S_drum_top": {
+      "object": "Block_A_Dome",
+      "world_xyz": [
+        -118.328,
+        -51.9099,
+        21.6402
+      ],
+      "uvz": [
+        -128.43,
+        14.2087,
+        21.6402
+      ],
+      "query_offset_m": 0.497
+    },
+    "A_Dome_N_drum_top": {
+      "object": "Block_A_Dome",
+      "world_xyz": [
+        -122.2193,
+        -45.17,
+        21.6402
+      ],
+      "uvz": [
+        -128.43,
+        21.9913,
+        21.6402
+      ],
+      "query_offset_m": 0.497
+    },
+    "A_Roof_SW_penthouse": {
+      "object": "Block_A_Roof_Structures",
+      "world_xyz": [
+        -117.92,
+        -81.9865,
+        19.5496
+      ],
+      "uvz": [
+        -143.115,
+        -12.0424,
+        19.5496
+      ],
+      "query_offset_m": 2.6612
+    },
+    "A_East_Landing_SE": {
+      "object": "Block_A_East_Landing",
+      "world_xyz": [
+        -107.9796,
+        -48.0238,
+        2.3753
+      ],
+      "uvz": [
+        -117.525,
+        12.4,
+        2.3753
+      ],
+      "query_offset_m": 2.1368
+    },
+    "A_East_Landing_NE": {
+      "object": "Block_A_East_Landing",
+      "world_xyz": [
+        -113.6796,
+        -38.1511,
+        2.3753
+      ],
+      "uvz": [
+        -117.525,
+        23.8,
+        2.3753
+      ],
+      "query_offset_m": 2.1368
+    },
+    "Court_Fountain_apex": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -94.1365,
+        -34.3446,
+        4.3307
+      ],
+      "uvz": [
+        -98.6969,
+        17.325,
+        4.3307
+      ],
+      "query_offset_m": 1.1974
+    },
+    "Court_Fountain_Rim_SE": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -90.6616,
+        -35.3694,
+        2.3207
+      ],
+      "uvz": [
+        -96.2,
+        14.7,
+        2.3207
+      ],
+      "query_offset_m": 1.3107
+    },
+    "Court_Fountain_Rim_NE": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -93.3152,
+        -29.9733,
+        2.4007
+      ],
+      "uvz": [
+        -95.8,
+        20.7,
+        2.4007
+      ],
+      "query_offset_m": 0.4896
+    },
+    "Court_Fountain_Rim_NW": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -98.1748,
+        -33.3563,
+        2.2807
+      ],
+      "uvz": [
+        -101.7,
+        20.2,
+        2.2807
+      ],
+      "query_offset_m": 1.5627
+    },
+    "Court_Steps_Ave_S": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -84.4932,
+        -30.6534,
+        1.4307
+      ],
+      "uvz": [
+        -88.5,
+        15.7,
+        1.4307
+      ],
+      "query_offset_m": 5.5001
+    },
+    "Court_Steps_Ave_N": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -86.2933,
+        -27.5357,
+        1.4307
+      ],
+      "uvz": [
+        -88.5,
+        19.3,
+        1.4307
+      ],
+      "query_offset_m": 5.6295
+    },
+    "Court_NE_Planter_S": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -92.2904,
+        -26.1484,
+        1.9707
+      ],
+      "uvz": [
+        -93.0,
+        23.5,
+        1.9707
+      ],
+      "query_offset_m": 12.857
+    },
+    "Court_NE_Planter_E": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -111.6777,
+        -0.9686,
+        1.9407
+      ],
+      "uvz": [
+        -97.2,
+        55.0,
+        1.9407
+      ],
+      "query_offset_m": 14.9435
+    },
+    "Court_NE_Planter_N": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -111.6777,
+        -0.9686,
+        1.9407
+      ],
+      "uvz": [
+        -97.2,
+        55.0,
+        1.9407
+      ],
+      "query_offset_m": 7.5011
+    },
+    "Court_NE_Planter_W": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -114.7954,
+        -2.7686,
+        1.9407
+      ],
+      "uvz": [
+        -100.8,
+        55.0,
+        1.9407
+      ],
+      "query_offset_m": 13.2404
+    },
+    "Court_SE_Amphi_N": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -86.2904,
+        -36.5407,
+        1.9707
+      ],
+      "uvz": [
+        -93.0,
+        11.5,
+        1.9707
+      ],
+      "query_offset_m": 10.0649
+    },
+    "Court_Flagpole_top": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -77.2954,
+        -67.7205,
+        1.9407
+      ],
+      "uvz": [
+        -100.8,
+        -20.0,
+        1.9407
+      ],
+      "query_offset_m": 8.7243
+    },
+    "Court_Fountain_Plaza_SE": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -86.2904,
+        -36.5407,
+        1.9707
+      ],
+      "uvz": [
+        -93.0,
+        11.5,
+        1.9707
+      ],
+      "query_offset_m": 1.9029
+    },
+    "Court_Fountain_Plaza_NE": {
+      "object": "FSM_Courtyard",
+      "world_xyz": [
+        -92.2904,
+        -26.1484,
+        1.9707
+      ],
+      "uvz": [
+        -93.0,
+        23.5,
+        1.9707
+      ],
+      "query_offset_m": 0.7077
+    },
+    "B_N_corner_roof": {
+      "object": "Block_B_FSE",
+      "world_xyz": [
+        -89.8392,
+        -84.9999,
+        15.7209
+      ],
+      "uvz": [
+        -120.303,
+        -28.6925,
+        15.7209
+      ],
+      "query_offset_m": 17.5118
+    },
+    "C_NW_roof": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -29.482,
+        -82.4756,
+        21.52
+      ],
+      "uvz": [
+        -66.77,
+        -56.685,
+        21.52
+      ],
+      "query_offset_m": 3.5758
+    },
+    "C_NE_roof": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        15.4647,
+        -56.5257,
+        21.52
+      ],
+      "uvz": [
+        -14.87,
+        -56.685,
+        21.52
+      ],
+      "query_offset_m": 3.4886
+    },
+    "C_plaque_center": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -28.0037,
+        -79.6361,
+        1.67
+      ],
+      "uvz": [
+        -64.07,
+        -54.965,
+        1.67
+      ],
+      "query_offset_m": 2.485
+    },
+    "C_NW_tower_base": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -28.0037,
+        -79.6361,
+        1.67
+      ],
+      "uvz": [
+        -64.07,
+        -54.965,
+        1.67
+      ],
+      "query_offset_m": 0.5339
+    },
+    "C_NW_col_top": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -27.7463,
+        -79.622,
+        6.7974
+      ],
+      "uvz": [
+        -63.84,
+        -55.0815,
+        6.7974
+      ],
+      "query_offset_m": 1.0633
+    },
+    "C_NE_col_top": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        12.6451,
+        -56.302,
+        6.7974
+      ],
+      "uvz": [
+        -17.2,
+        -55.0815,
+        6.7974
+      ],
+      "query_offset_m": 0.8573
+    },
+    "C_Pergola_NW_top": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -29.8305,
+        -76.072,
+        6.97
+      ],
+      "uvz": [
+        -63.87,
+        -50.965,
+        6.97
+      ],
+      "query_offset_m": 4.8529
+    },
+    "C_Pergola_Mid_top": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -9.6955,
+        -64.447,
+        6.97
+      ],
+      "uvz": [
+        -40.62,
+        -50.965,
+        6.97
+      ],
+      "query_offset_m": 4.8152
+    },
+    "C_Pergola_NE_top": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        10.6128,
+        -52.722,
+        6.97
+      ],
+      "uvz": [
+        -17.17,
+        -50.965,
+        6.97
+      ],
+      "query_offset_m": 4.8149
+    },
+    "C_Plaza_NW_curb": {
+      "object": "Block_C_Computing",
+      "world_xyz": [
+        -29.8305,
+        -76.072,
+        1.22
+      ],
+      "uvz": [
+        -63.87,
+        -50.965,
+        1.22
+      ],
+      "query_offset_m": 5.7028
+    },
+    "D_NW_roof": {
+      "object": "Block_D_Computing",
+      "world_xyz": [
+        26.9085,
+        -47.1069,
+        20.05
+      ],
+      "uvz": [
+        -0.25,
+        -54.25,
+        20.05
+      ],
+      "query_offset_m": 4.2576
+    },
+    "D_NE_roof": {
+      "object": "Block_D_Computing",
+      "world_xyz": [
+        62.0227,
+        -29.1431,
+        20.62
+      ],
+      "uvz": [
+        39.1417,
+        -56.25,
+        20.62
+      ],
+      "query_offset_m": 2.3004
+    }
+  },
+  "bounds": {
+    "Block_A_FSM": {
+      "u_range": [
+        -155.375,
+        -117.525
+      ],
+      "v_range": [
+        -20.5,
+        58.975
+      ],
+      "z_range": [
+        0.025,
+        24.9
+      ]
+    },
+    "Block_B_FSE": {
+      "u_range": [
+        -149.425,
+        -78.975
+      ],
+      "v_range": [
+        -87.025,
+        -15.95
+      ],
+      "z_range": [
+        0.321,
+        21.854
+      ]
+    },
+    "Block_C_Computing": {
+      "u_range": [
+        -80.17,
+        -7.47
+      ],
+      "v_range": [
+        -83.085,
+        -44.0
+      ],
+      "z_range": [
+        -2.98,
+        36.536
+      ]
+    },
+    "Block_D_Computing": {
+      "u_range": [
+        -9.67,
+        64.15
+      ],
+      "v_range": [
+        -84.85,
+        -54.25
+      ],
+      "z_range": [
+        -2.0,
+        36.07
+      ]
+    },
+    "Campus_Perimeter_Wall": {
+      "u_range": [
+        -165.346,
+        166.014
+      ],
+      "v_range": [
+        -95.021,
+        96.484
+      ],
+      "z_range": [
+        -3.336,
+        5.166
+      ]
+    },
+    "Court_Cricket_Nets": {
+      "u_range": [
+        135.052,
+        161.831
+      ],
+      "v_range": [
+        52.317,
+        90.274
+      ],
+      "z_range": [
+        -2.848,
+        -2.528
+      ]
+    },
+    "Court_Volleyball": {
+      "u_range": [
+        54.419,
+        92.238
+      ],
+      "v_range": [
+        70.551,
+        88.797
+      ],
+      "z_range": [
+        -1.777,
+        -1.477
+      ]
+    },
+    "East_Campus_Graded_Plaza": {
+      "u_range": [
+        -74.0,
+        66.0
+      ],
+      "v_range": [
+        -86.0,
+        -45.0
+      ],
+      "z_range": [
+        -2.5,
+        1.22
+      ]
+    },
+    "East_Parking_Lot": {
+      "u_range": [
+        90.523,
+        163.727
+      ],
+      "v_range": [
+        -90.967,
+        -53.092
+      ],
+      "z_range": [
+        -1.786,
+        -1.186
+      ]
+    },
+    "FAST_Mosque_Relocated": {
+      "u_range": [
+        12.3,
+        47.57
+      ],
+      "v_range": [
+        51.0,
+        68.4
+      ],
+      "z_range": [
+        -1.493,
+        5.957
+      ]
+    },
+    "Lawn_CS": {
+      "u_range": [
+        -78.0,
+        -8.8
+      ],
+      "v_range": [
+        -43.0,
+        42.0
+      ],
+      "z_range": [
+        0.439,
+        0.739
+      ]
+    },
+    "Lawn_EE": {
+      "u_range": [
+        -108.288,
+        -84.491
+      ],
+      "v_range": [
+        -44.603,
+        -24.139
+      ],
+      "z_range": [
+        1.512,
+        1.992
+      ]
+    },
+    "Lawn_FSM": {
+      "u_range": [
+        -108.896,
+        -88.64
+      ],
+      "v_range": [
+        -21.128,
+        54.806
+      ],
+      "z_range": [
+        1.216,
+        1.696
+      ]
+    },
+    "North_Parking_Lot": {
+      "u_range": [
+        -121.0,
+        -9.0
+      ],
+      "v_range": [
+        57.0,
+        81.0
+      ],
+      "z_range": [
+        0.014,
+        0.494
+      ]
+    },
+    "Path_1213959847": {
+      "u_range": [
+        -84.5,
+        -77.022
+      ],
+      "v_range": [
+        -90.375,
+        69.848
+      ],
+      "z_range": [
+        0.796,
+        1.85
+      ]
+    },
+    "Path_1213959848": {
+      "u_range": [
+        -103.721,
+        -81.676
+      ],
+      "v_range": [
+        15.532,
+        25.569
+      ],
+      "z_range": [
+        1.124,
+        1.456
+      ]
+    },
+    "Path_1213959849": {
+      "u_range": [
+        -116.737,
+        -102.468
+      ],
+      "v_range": [
+        18.964,
+        21.562
+      ],
+      "z_range": [
+        1.433,
+        1.641
+      ]
+    },
+    "Path_1213959850": {
+      "u_range": [
+        -113.443,
+        -81.004
+      ],
+      "v_range": [
+        -47.881,
+        66.16
+      ],
+      "z_range": [
+        1.261,
+        1.983
+      ]
+    },
+    "Path_1213959853": {
+      "u_range": [
+        -81.051,
+        -4.932
+      ],
+      "v_range": [
+        -47.209,
+        -43.837
+      ],
+      "z_range": [
+        0.451,
+        1.572
+      ]
+    },
+    "Path_1213959865": {
+      "u_range": [
+        -118.213,
+        -81.26
+      ],
+      "v_range": [
+        -23.992,
+        -21.276
+      ],
+      "z_range": [
+        1.416,
+        1.957
+      ]
+    },
+    "Pitch_Cricket_Ground": {
+      "u_range": [
+        50.183,
+        156.512
+      ],
+      "v_range": [
+        -45.492,
+        63.65
+      ],
+      "z_range": [
+        -1.69,
+        -1.4
+      ]
+    },
+    "Road_1008652413": {
+      "u_range": [
+        184.545,
+        195.546
+      ],
+      "v_range": [
+        -116.392,
+        130.443
+      ],
+      "z_range": [
+        -3.46,
+        -1.966
+      ]
+    },
+    "Road_1008706698": {
+      "u_range": [
+        167.823,
+        178.999
+      ],
+      "v_range": [
+        110.237,
+        132.076
+      ],
+      "z_range": [
+        -3.421,
+        -3.239
+      ]
+    },
+    "Road_23049022": {
+      "u_range": [
+        -168.024,
+        409.332
+      ],
+      "v_range": [
+        37.812,
+        117.307
+      ],
+      "z_range": [
+        -3.46,
+        1.749
+      ]
+    },
+    "Road_364743105": {
+      "u_range": [
+        184.968,
+        195.368
+      ],
+      "v_range": [
+        129.859,
+        248.042
+      ],
+      "z_range": [
+        -3.46,
+        -3.46
+      ]
+    },
+    "Road_453650168": {
+      "u_range": [
+        -271.183,
+        191.531
+      ],
+      "v_range": [
+        119.737,
+        135.767
+      ],
+      "z_range": [
+        -3.46,
+        3.164
+      ]
+    },
+    "Road_453651185": {
+      "u_range": [
+        167.787,
+        181.865
+      ],
+      "v_range": [
+        -299.926,
+        110.846
+      ],
+      "z_range": [
+        -3.239,
+        -0.51
+      ]
+    },
+    "Road_690008724": {
+      "u_range": [
+        190.216,
+        395.064
+      ],
+      "v_range": [
+        59.519,
+        134.081
+      ],
+      "z_range": [
+        -3.46,
+        -3.46
+      ]
+    },
+    "Service_1213959851": {
+      "u_range": [
+        -8.267,
+        -2.008
+      ],
+      "v_range": [
+        -99.914,
+        70.861
+      ],
+      "z_range": [
+        -0.352,
+        0.801
+      ]
+    },
+    "Service_1213959852": {
+      "u_range": [
+        -129.661,
+        -92.213
+      ],
+      "v_range": [
+        63.496,
+        80.42
+      ],
+      "z_range": [
+        0.906,
+        1.474
+      ]
+    },
+    "Service_1213959854": {
+      "u_range": [
+        -4.918,
+        174.015
+      ],
+      "v_range": [
+        -51.771,
+        -46.017
+      ],
+      "z_range": [
+        -2.165,
+        0.459
+      ]
+    },
+    "Service_1214367104": {
+      "u_range": [
+        -94.841,
+        -82.173
+      ],
+      "v_range": [
+        67.225,
+        72.559
+      ],
+      "z_range": [
+        0.776,
+        0.96
+      ]
+    },
+    "Service_1214367105": {
+      "u_range": [
+        -85.536,
+        -79.601
+      ],
+      "v_range": [
+        69.778,
+        111.575
+      ],
+      "z_range": [
+        0.502,
+        0.776
+      ]
+    },
+    "Service_364740976": {
+      "u_range": [
+        -170.538,
+        -162.521
+      ],
+      "v_range": [
+        -304.003,
+        109.852
+      ],
+      "z_range": [
+        1.759,
+        4.55
+      ]
+    },
+    "Service_364741340": {
+      "u_range": [
+        -165.563,
+        174.544
+      ],
+      "v_range": [
+        -105.498,
+        -93.965
+      ],
+      "z_range": [
+        -1.846,
+        3.18
+      ]
+    },
+    "Service_703501343": {
+      "u_range": [
+        -82.235,
+        -5.632
+      ],
+      "v_range": [
+        67.225,
+        73.445
+      ],
+      "z_range": [
+        -0.352,
+        0.776
+      ]
+    },
+    "Service_703501344": {
+      "u_range": [
+        -9.079,
+        -3.067
+      ],
+      "v_range": [
+        70.796,
+        113.107
+      ],
+      "z_range": [
+        -0.629,
+        -0.352
+      ]
+    },
+    "Site_Gates_Carports_Gazebos": {
+      "u_range": [
+        -94.1,
+        160.1
+      ],
+      "v_range": [
+        -48.2,
+        94.7
+      ],
+      "z_range": [
+        -2.498,
+        4.676
+      ]
+    },
+    "Site_Sports_Courts_And_Fountain": {
+      "u_range": [
+        -109.5,
+        132.8
+      ],
+      "v_range": [
+        -20.0,
+        89.1
+      ],
+      "z_range": [
+        -2.377,
+        8.481
+      ]
+    },
+    "Terrain_Campus": {
+      "u_range": [
+        -1800.0,
+        1800.0
+      ],
+      "v_range": [
+        -1500.0,
+        2200.0
+      ],
+      "z_range": [
+        -3.5,
+        4.5
+      ]
+    }
+  },
+  "missing": []
+}
