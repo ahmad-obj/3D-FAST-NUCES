@@ -1,0 +1,21 @@
+{
+  "h_g1": 3.8,
+  "h_l1": 3.712,
+  "h_l2": 4.259,
+  "u_wing": -124.11,
+  "v_wing": -64.991,
+  "d_ch": 9.36,
+  "wing_len": 16.0,
+  "stair_w": 6.714,
+  "stair_proj": 2.986,
+  "stair_h_extra": -0.35,
+  "dome_u": -122.527,
+  "dome_v": -63.5,
+  "dome_r": 2.5,
+  "dome_drum_h": 3.3,
+  "dome_cap_h": 3.1,
+  "fount_u": -106.28,
+  "fount_v": -44.815,
+  "planter_u": -90.955,
+  "planter_v": -38.445
+}

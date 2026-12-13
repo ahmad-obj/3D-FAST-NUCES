@@ -29,9 +29,26 @@
       "landing_east_v_range": [11.5, 24.7],
       "ne_pine_circle": {"cu": -96.0, "cv": 41.8, "r_outer": 5.8, "r_inner": 4.7},
       "se_amphitheater_circle": {"cu": -97.5, "cv": -3.5, "r_outer": 6.0, "r_inner": 4.4},
-      "ee_pine_circle": {"cu": -96.0, "cv": -32.0, "r_outer": 2.4},
+      "ee_pine_circle": {"cu": -93.5, "cv": -34.0, "r_outer": 6.0, "r_inner": 4.2},
       "flagpoles_uv": [-101.5, -19.2],
       "north_turning_island": {"cu": -135.5, "cv": 66.8, "r_u": 4.8, "r_v": 3.5}
+    },
+    "ee_courtyard": {
+      "u_range": [-124.0, -83.1],
+      "v_range": [-65.2, -22.5],
+      "fountain_center_uv": [-107.2, -49.2],
+      "fountain_plaza_w": 9.20,
+      "fountain_pool_outer_w": 4.80,
+      "fountain_pool_inner_w": 4.20,
+      "fountain_notch_w": 0.60,
+      "ew_walkway_v": -49.2,
+      "ew_walkway_w": 2.20,
+      "ns_walkway_u": -107.2,
+      "ns_walkway_w": 2.20,
+      "east_stair_walkway_u": -93.0,
+      "north_stair_walkway_v": -34.0,
+      "circular_planter": {"cu": -94.0, "cv": -34.5, "r_outer": 5.6, "r_mid": 4.9, "r_inner": 4.2},
+      "ab_canopy_uv": {"cu": -121.6, "cv": -21.0, "su": 4.4, "sv": 5.2}
     },
     "solar_carports": [
       {"cu": -48.0, "cv": 74.0, "length_u": 56.0, "width_v": 5.4, "height_m": 2.95},
@@ -90,43 +107,53 @@
     },
     "Block_B_FSE": {
       "confidence": "Measured",
-      "sources": ["GIS-01 (979951496)", "IMG-OFF-05", "VID-01", "VID-08 (f_005)", "VID-09 (f_017)", "VID-10 (f_010, f_013)"],
+      "sources": ["GIS-01 (979951496)", "IMG-OFF-05 (fse-photo-2 4K)", "IMG-OFF-03", "VID-01 (drone_wm8)", "VID-04 (solar_bq)", "VID-06 (tour_0w)", "VID-07 (promo_3am)", "VID-08 (tour_px1/f_005)", "VID-09 (walk_6p8)", "VID-10 (walk_omh)"],
       "outer_bounds_uv": {
         "west_u_min": -149.4,
         "east_u_max": -79.0,
         "south_v_min": -87.0,
-        "north_v_max": -21.5
+        "north_v_max": -22.5
       },
+      "plinth_offset_m": 0.58,
       "courtyard_geometry": {
-        "chamfer_portal_center_uv": [-119.2, -60.8],
+        "u_wing_front": -124.0,
+        "v_wing_front": -65.2,
+        "chamfer_leg_m": 9.8,
+        "chamfer_portal_center_uv": [-119.1, -60.3],
         "chamfer_angle_deg": 45.0,
-        "chamfer_width_m": 13.6,
-        "portal_brick_width_m": 10.2,
-        "portal_opening_width_m": 4.2,
+        "chamfer_width_m": 13.86,
+        "portal_brick_width_m": 9.8,
+        "portal_opening_width_m": 3.7,
         "wing_arch_bays_each": 4,
-        "wing_length_m": 19.6,
+        "wing_bay_widths_m": [3.95, 5.40, 3.95, 4.30],
+        "wing_length_m": 17.6,
         "veranda_recess_depth_m": 2.35,
-        "stair_tower_north_uv": [-124.5, -32.4],
-        "stair_tower_east_uv": [-90.8, -66.2],
-        "stair_tower_size_m": 7.4
+        "stair_tower_w_m": 7.6,
+        "stair_tower_proj_m": 3.6,
+        "stair_tower_north_uv": [-122.2, -34.0],
+        "stair_tower_east_uv": [-92.8, -63.4],
+        "north_end_bays": 1,
+        "east_end_bays": 2,
+        "corner_wrap_width_m": 3.10
       },
       "heights_above_plinth_m": {
-        "plinth_h": 0.60,
-        "g_h": 3.80,
-        "l1_h": 3.70,
-        "l2_h": 3.80,
-        "cornice_h": 0.65,
-        "total_eave_h": 12.55,
-        "eave_uncertainty_m": 1.2
+        "plinth_h": 0.55,
+        "g_h": 3.95,
+        "l1_h": 3.80,
+        "l2_h": 3.70,
+        "cornice_h": 1.15,
+        "total_eave_h": 12.60,
+        "eave_uncertainty_m": 0.45
       },
       "dome": {
-        "center_u": -124.5,
-        "center_v": -66.0,
-        "radius_m": 3.35,
-        "drum_h_m": 2.85,
-        "cap_h_m": 2.35,
-        "apex_above_plinth_m": 18.28,
-        "uncertainty_m": 1.0
+        "center_u": -124.2,
+        "center_v": -65.4,
+        "radius_m": 3.25,
+        "podium_h_m": 1.45,
+        "drum_h_m": 3.10,
+        "cap_h_m": 3.00,
+        "apex_above_plinth_m": 20.40,
+        "uncertainty_m": 0.40
       }
     },
     "Block_C_Computing": {

@@ -21,7 +21,7 @@ _MASK_EXCLUDE_PREFIXES = (
     "Terrain_Master", "Ground_Master", "Lawn_", "Pitch_", "Court_",
     "Road_", "Service_", "Path_", "North_Parking", "East_Parking",
     "BlockA_North_Driveway", "Campus_Perimeter_Wall", "FSM_Courtyard_Foliage",
-    "Campus_Vegetation",
+    "Block_B_Courtyard_Foliage", "Campus_Vegetation",
 )
 
 
@@ -284,6 +284,13 @@ def _compose_region_sheet(cname, ref_bgr, mod_bgr, out_path):
             ("2. Center Pavilion / Portal", (0.45, 0.30, 0.85, 0.85)),
             ("3. SE Corner Wrap (L2+L3)", (0.18, 0.25, 0.55, 0.85)),
             ("4. Courtyard & Foreground", (0.05, 0.58, 0.95, 0.98)),
+        ]
+    elif "cam_b_" in cname or "ho_b_" in cname:
+        crops = [
+            ("1. Dome, Crown & Roof Canopy", (0.20, 0.04, 0.80, 0.45)),
+            ("2. Chamfer Portal & Veranda", (0.18, 0.25, 0.82, 0.78)),
+            ("3. Helical Stair & Wing Bays", (0.04, 0.22, 0.46, 0.82)),
+            ("4. Front Garden, Fountain & Paths", (0.12, 0.55, 0.90, 0.98)),
         ]
     elif "0w" in cname or "courtyard_f022" in cname:
         crops = [

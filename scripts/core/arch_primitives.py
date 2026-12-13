@@ -183,11 +183,11 @@ def add_recessed_window_wall(bm, face_dir, u_center, v_center, bay_len, wall_thi
             # Recessed glass & frame
             glass_v = bv + sign * (wall_thick * 0.5 - recess)
             add_uv_box(bm, bu, glass_v, win_w, 0.06, z0 + win_sill, z0 + win_sill + win_h, mat_idx=mat_glass)
-            # Mullion frame border + center mullion
+            # Mullion frame border + center mullion (shortened between sill/head frames -> 0 z-fighting)
             frame_v = bv + sign * (wall_thick * 0.5 - recess * 0.65)
             add_uv_box(bm, bu, frame_v, win_w, 0.08, z0 + win_sill, z0 + win_sill + 0.07, mat_idx=mat_frame)
             add_uv_box(bm, bu, frame_v, win_w, 0.08, z0 + win_sill + win_h - 0.07, z0 + win_sill + win_h, mat_idx=mat_frame)
-            add_uv_box(bm, bu, frame_v, 0.06, 0.08, z0 + win_sill, z0 + win_sill + win_h, mat_idx=mat_frame)
+            add_uv_box(bm, bu, frame_v, 0.06, 0.08, z0 + win_sill + 0.07, z0 + win_sill + win_h - 0.07, mat_idx=mat_frame)
             if add_teal_band and pier_w > 0.02:
                 zt = z0 + win_sill + win_h * 0.45
                 add_uv_box(bm, bu - (win_w + pier_w) * 0.5, bv + sign * (wall_thick * 0.5 + 0.015), pier_w, 0.03, zt, zt + 0.22, mat_idx=mat_teal)
@@ -206,7 +206,7 @@ def add_recessed_window_wall(bm, face_dir, u_center, v_center, bay_len, wall_thi
             frame_u = bu + sign * (wall_thick * 0.5 - recess * 0.65)
             add_uv_box(bm, frame_u, bv, 0.08, win_w, z0 + win_sill, z0 + win_sill + 0.07, mat_idx=mat_frame)
             add_uv_box(bm, frame_u, bv, 0.08, win_w, z0 + win_sill + win_h - 0.07, z0 + win_sill + win_h, mat_idx=mat_frame)
-            add_uv_box(bm, frame_u, bv, 0.08, 0.06, z0 + win_sill, z0 + win_sill + win_h, mat_idx=mat_frame)
+            add_uv_box(bm, frame_u, bv, 0.08, 0.06, z0 + win_sill + 0.07, z0 + win_sill + win_h - 0.07, mat_idx=mat_frame)
             if add_teal_band and pier_w > 0.02:
                 zt = z0 + win_sill + win_h * 0.45
                 add_uv_box(bm, bu + sign * (wall_thick * 0.5 + 0.015), bv - (win_w + pier_w) * 0.5, 0.03, pier_w, zt, zt + 0.22, mat_idx=mat_teal)
@@ -768,4 +768,365 @@ def add_block_a_dome(bm, cu, cv, z_roof, radius=3.70, drum_h=2.45, cap_h=2.65,
     z_apex = z_base + cap_h
     add_cylinder_uv(bm, cu, cv, 0.34, z_apex - 0.12, z_apex + 0.18, segs=12, mat_idx=mat_trim)
     add_cylinder_uv(bm, cu, cv, 0.05, z_apex + 0.16, z_apex + 1.05, segs=8, mat_idx=mat_trim)
+
+
+def _local_uv_pt(ou, ov, theta_rad, lu, lv, z):
+    """Transform local (lu, lv, z) around (ou, ov, theta_rad) into world 3D Vector."""
+    c, s = math.cos(theta_rad), math.sin(theta_rad)
+    return uv_point_3d(ou + lu * c - lv * s, ov + lu * s + lv * c, z)
+
+
+def _sweep_quad_ribbon(bm, sections, mat_idx=0):
+    """Create a watertight closed manifold swept beam/slab from consecutive 4-point cross sections."""
+    if len(sections) < 2:
+        return
+    rings = [[bm.verts.new(p) for p in sec] for sec in sections]
+    # End caps
+    f_start = bm.faces.new(list(reversed(rings[0])))
+    f_start.material_index = mat_idx
+    f_end = bm.faces.new(rings[-1])
+    f_end.material_index = mat_idx
+    for i in range(len(rings) - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for k in range(4):
+            kn = (k + 1) % 4
+            f = bm.faces.new([r0[k], r0[kn], r1[kn], r1[k]])
+            f.material_index = mat_idx
+
+
+def add_helical_stair_ribbon(bm, ou, ov, theta_rad, z0, z1, r_in, r_out,
+                             ang_start, ang_end, steps=20, slab_t=0.34,
+                             mat_conc=0, mat_tread=8, mat_rail=4):
+    """Build a continuous smooth-soffit cantilevered helical stair flight with integrated steps and balusters.
+
+    Every tread and baluster overlaps cleanly into the swept helical slab so zero floating parts occur.
+    """
+    sections = []
+    outer_rail_pts = []
+    inner_rail_pts = []
+    for i in range(steps + 1):
+        t = i / float(steps)
+        ang = ang_start + t * (ang_end - ang_start)
+        zz = z0 + t * (z1 - z0)
+        ca, sa = math.cos(ang), math.sin(ang)
+        # 4 corners of radial cross section (CCW looking forward along flight)
+        p_in_b = _local_uv_pt(ou, ov, theta_rad, r_in * ca, r_in * sa, zz - slab_t)
+        p_out_b = _local_uv_pt(ou, ov, theta_rad, r_out * ca, r_out * sa, zz - slab_t)
+        p_out_t = _local_uv_pt(ou, ov, theta_rad, r_out * ca, r_out * sa, zz)
+        p_in_t = _local_uv_pt(ou, ov, theta_rad, r_in * ca, r_in * sa, zz)
+        sections.append([p_in_b, p_out_b, p_out_t, p_in_t])
+
+        # Handrail curve samples (outer & inner edges on concrete slab rim, clear of step treads)
+        r_or = r_out - 0.03
+        r_ir = r_in + 0.03
+        outer_rail_pts.append(_local_uv_pt(ou, ov, theta_rad, r_or * ca, r_or * sa, zz + 0.96))
+        inner_rail_pts.append(_local_uv_pt(ou, ov, theta_rad, r_ir * ca, r_ir * sa, zz + 0.96))
+
+    _sweep_quad_ribbon(bm, sections, mat_idx=mat_conc)
+
+    # Marble step treads & vertical balusters anchored directly into the continuous slab
+    d_ang = (ang_end - ang_start) / float(steps)
+    dz_step = (z1 - z0) / float(steps)
+    for i in range(steps):
+        ang_mid = ang_start + (i + 0.5) * d_ang
+        zz_top = z0 + (i + 1) * dz_step
+        r_mid = 0.5 * (r_in + r_out)
+        rad_w = (r_out - r_in) - 0.14
+        tread_d = max(0.28, r_mid * abs(d_ang) * 1.12)
+        lu_m = r_mid * math.cos(ang_mid)
+        lv_m = r_mid * math.sin(ang_mid)
+        # Orient step box radially via combined angle
+        c_t, s_t = math.cos(theta_rad), math.sin(theta_rad)
+        cu_s = ou + lu_m * c_t - lv_m * s_t
+        cv_s = ov + lu_m * s_t + lv_m * c_t
+        add_local_box(bm, cu_s, cv_s, theta_rad + ang_mid, 0.0, 0.0,
+                      zz_top - dz_step - 0.18, zz_top + 0.02, rad_w, tread_d, mat_idx=mat_tread)
+
+        # Vertical balusters on outer & inner slab rims (clear of treads -> 0 z-fighting)
+        ca_m, sa_m = math.cos(ang_mid), math.sin(ang_mid)
+        for rr_b in (r_out - 0.03, r_in + 0.03):
+            bu = rr_b * ca_m
+            bv = rr_b * sa_m
+            add_local_box(bm, ou, ov, theta_rad, bu, bv,
+                          zz_top - dz_step - 0.16, zz_top + 0.96, 0.05, 0.05, mat_idx=mat_rail)
+
+    # Continuous swept handrails (inner & outer)
+    for pts_rail in (outer_rail_pts, inner_rail_pts):
+        rail_secs = []
+        hw, hh = 0.055, 0.045
+        for idx, p in enumerate(pts_rail):
+            p_prev = pts_rail[max(0, idx - 1)]
+            p_next = pts_rail[min(len(pts_rail) - 1, idx + 1)]
+            tang = p_next - p_prev
+            if tang.length < 1e-4:
+                tang = Vector((1.0, 0.0, 0.0))
+            else:
+                tang.normalize()
+            side = tang.cross(Vector((0.0, 0.0, 1.0)))
+            if side.length < 1e-4:
+                side = Vector((1.0, 0.0, 0.0))
+            else:
+                side.normalize()
+            up_v = side.cross(tang).normalized()
+            rail_secs.append([
+                p - side * hw - up_v * hh,
+                p + side * hw - up_v * hh,
+                p + side * hw + up_v * hh,
+                p - side * hw + up_v * hh,
+            ])
+        _sweep_quad_ribbon(bm, rail_secs, mat_idx=mat_rail)
+
+
+def add_segmental_arch_veranda_bay(bm, ou, ov, theta_rad, bx, bay_w, depth_veranda,
+                                    z_g0, g_h, l1_h, l2_h, is_wide_center=False,
+                                    mat_wall=0, mat_brick=1, mat_teal=2, mat_glass=3, mat_frame=4,
+                                    add_left_pier=False, seg_steps=16):
+    """Build one clean Block B courtyard veranda bay (G + L1 smooth segmental arches, L1 jali, L2 mashrabiya).
+
+    Uses continuous polygonal arch spandrels & inset joints so adjacent bays never coplanar z-fight.
+    """
+    z_g1 = z_g0 + g_h
+    z_l1 = z_g1 + l1_h
+    z_l2 = z_l1 + l2_h
+    pier_w = 0.78
+    arch_w = bay_w - pier_w
+    half_aw = 0.5 * arch_w
+    wall_t = 0.68
+    g = 0.008  # 8mm expansion gap between adjacent bay slabs/walls prevents z-fighting & back-to-back
+
+    # Inner back classroom wall & recessed corridor glazing (embedded 5cm into wall -> 0 floating islands)
+    add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda - 0.36, z_g0 + 0.02, z_l2 - 0.04, bay_w - g, 0.70, mat_idx=mat_wall)
+    if is_wide_center:
+        add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda - 0.02, z_g0 + 0.06, z_g1 - 0.65, bay_w * 0.56, 0.12, mat_idx=mat_glass)
+        add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda + 0.02, z_g0 + 0.06, z_g1 - 0.62, bay_w * 0.58, 0.06, mat_idx=mat_frame)
+        add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda - 0.02, z_g1 + 0.06, z_l1 - 0.55, bay_w * 0.56, 0.12, mat_idx=mat_glass)
+        add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda + 0.02, z_g1 + 0.06, z_l1 - 0.52, bay_w * 0.58, 0.06, mat_idx=mat_frame)
+    else:
+        add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda - 0.02, z_g0 + 0.90, z_g1 - 0.85, min(2.0, bay_w * 0.45), 0.12, mat_idx=mat_glass)
+        add_local_box(bm, ou, ov, theta_rad, bx, -depth_veranda - 0.02, z_g1 + 0.95, z_l1 - 0.80, min(2.0, bay_w * 0.45), 0.12, mat_idx=mat_glass)
+
+    # Corridor floor/ceiling slabs clear of front wall & back wall (non-overlapping)
+    add_local_box(bm, ou, ov, theta_rad, bx, -0.5 * depth_veranda + 0.18, z_g1 - 0.24, z_g1 + 0.04, bay_w - g, depth_veranda - 0.38, mat_idx=mat_wall)
+    add_local_box(bm, ou, ov, theta_rad, bx, -0.5 * depth_veranda + 0.18, z_l1 - 0.24, z_l1 + 0.04, bay_w - g, depth_veranda - 0.38, mat_idx=mat_wall)
+    # Molded projecting L1-to-L2 horizontal cornice ledge proud of front wall
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.42, z_l1 - 0.14, z_l1 + 0.04, bay_w - g, 0.16, mat_idx=mat_wall)
+
+    # Full-height front piers (only left edge on bay 0, right edge on every bay -> zero overlap!)
+    pier_xs = [bx + 0.5 * bay_w]
+    if add_left_pier:
+        pier_xs.insert(0, bx - 0.5 * bay_w)
+    for px in pier_xs:
+        add_local_box(bm, ou, ov, theta_rad, px, 0.0, z_g0 - 0.04, z_l2 - 0.04, pier_w, wall_t, mat_idx=mat_wall)
+        add_local_box(bm, ou, ov, theta_rad, px, 0.05, z_g0 - 0.02, z_g0 + 0.48, pier_w + 0.08, wall_t + 0.04, mat_idx=mat_wall)
+        add_local_box(bm, ou, ov, theta_rad, px, 0.02, z_g0 + 1.85, z_g0 + 2.02, pier_w + 0.05, wall_t + 0.05, mat_idx=mat_teal)
+        add_local_box(bm, ou, ov, theta_rad, px, 0.02, z_g1 + 2.05, z_g1 + 2.22, pier_w + 0.05, wall_t + 0.05, mat_idx=mat_teal)
+
+    # True Smooth Polygonal Segmental Arch Spandrel + Raised Archivolt Header (zero voxel stairs!)
+    for z_fl, fl_h in ((z_g0, g_h), (z_g1, l1_h)):
+        z_spring = z_fl + fl_h - 1.15
+        z_crown = z_fl + fl_h - 0.54
+        z_top = (z_fl + fl_h - 0.03) if z_fl > z_g0 + 1.0 else (z_fl + fl_h - 0.25)
+        rise = z_crown - z_spring
+        hy = 0.5 * wall_t - 0.02
+        lx0 = bx - half_aw + g
+        lx1 = bx + half_aw - g
+        # Build front & back smooth curved arch profile extruded across wall_t - 0.04
+        curve_bot = []
+        for k in range(seg_steps + 1):
+            tk = -1.0 + 2.0 * (k / float(seg_steps))
+            xk = bx + tk * (half_aw - g)
+            zk = z_spring + rise * (1.0 - tk * tk)
+            curve_bot.append((xk, zk))
+        pts_front = [_local_uv_pt(ou, ov, theta_rad, lx0, hy, z_top),
+                     _local_uv_pt(ou, ov, theta_rad, lx1, hy, z_top)] + [
+            _local_uv_pt(ou, ov, theta_rad, xk, hy, zk) for xk, zk in reversed(curve_bot)
+        ]
+        pts_back = [_local_uv_pt(ou, ov, theta_rad, lx0, -hy, z_top),
+                    _local_uv_pt(ou, ov, theta_rad, lx1, -hy, z_top)] + [
+            _local_uv_pt(ou, ov, theta_rad, xk, -hy, zk) for xk, zk in reversed(curve_bot)
+        ]
+        vf = [bm.verts.new(p) for p in pts_front]
+        vb = [bm.verts.new(p) for p in pts_back]
+        bm.faces.new(vf).material_index = mat_wall
+        bm.faces.new(list(reversed(vb))).material_index = mat_wall
+        m_n = len(vf)
+        for k in range(m_n):
+            kn = (k + 1) % m_n
+            bm.faces.new([vf[kn], vf[k], vb[k], vb[kn]]).material_index = mat_wall
+        # Smooth continuous stone/brick archivolt header band proud of front arch curve
+        band_secs = []
+        for xk, zk in curve_bot:
+            band_secs.append([
+                _local_uv_pt(ou, ov, theta_rad, xk, hy, zk - 0.01),
+                _local_uv_pt(ou, ov, theta_rad, xk, hy + 0.07, zk - 0.01),
+                _local_uv_pt(ou, ov, theta_rad, xk, hy + 0.07, zk + 0.14),
+                _local_uv_pt(ou, ov, theta_rad, xk, hy, zk + 0.14),
+            ])
+        _sweep_quad_ribbon(bm, band_secs, mat_idx=mat_brick)
+
+    # L1 Stone Jali Balustrade (base rail + perforated frame stiles + jali infill + top coping, staggered Z -> 0 zfighting)
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.12, z_g1 + 0.04, z_g1 + 0.18, arch_w, 0.22, mat_idx=mat_wall)
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.12, z_g1 + 0.96, z_g1 + 1.08, arch_w + 0.02, 0.26, mat_idx=mat_wall)
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.12, z_g1 + 0.16, z_g1 + 0.98, arch_w - 0.12, 0.12, mat_idx=mat_brick)
+    for st_f in (-0.34, 0.0, 0.34):
+        add_local_box(bm, ou, ov, theta_rad, bx + st_f * arch_w, 0.12, z_g1 + 0.14, z_g1 + 1.00, 0.12, 0.18, mat_idx=mat_wall)
+
+    # L2 Solid wall spandrel + recessed/projecting Mashrabiya lattice window box on stone sill
+    wz0 = z_l1 + 0.78
+    wz1 = z_l2 - 0.62
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.0, z_l1 + 0.04, wz0, arch_w, wall_t, mat_idx=mat_wall)
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.0, wz1, z_l2 - 0.02, arch_w, wall_t, mat_idx=mat_wall)
+    ww = arch_w * (0.86 if is_wide_center else 0.74)
+    side_p = max(0.12, 0.5 * (arch_w - ww))
+    for sgn in (-1.0, 1.0):
+        add_local_box(bm, ou, ov, theta_rad, bx + sgn * (0.5 * ww + 0.5 * side_p), 0.0, wz0, wz1, side_p, wall_t, mat_idx=mat_wall)
+    # Recessed dark backing + glass
+    add_local_box(bm, ou, ov, theta_rad, bx, -0.18, wz0, wz1, ww, 0.12, mat_idx=mat_glass)
+    # Projecting stone sill shelf & head hood + dark charcoal lattice mashrabiya frame
+    proj = 0.24
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.5 * wall_t + 0.5 * proj, wz0 - 0.10, wz0, ww + 0.16, proj + 0.06, mat_idx=mat_wall)
+    add_local_box(bm, ou, ov, theta_rad, bx, 0.5 * wall_t + 0.45 * proj, wz1, wz1 + 0.08, ww + 0.12, proj + 0.04, mat_idx=mat_wall)
+    # Perimeter frame + lattice bars proud of glass
+    f_y = 0.5 * wall_t + 0.5 * proj
+    add_local_box(bm, ou, ov, theta_rad, bx, f_y, wz0, wz0 + 0.06, ww, proj, mat_idx=mat_frame)
+    add_local_box(bm, ou, ov, theta_rad, bx, f_y, wz1 - 0.06, wz1, ww, proj, mat_idx=mat_frame)
+    n_v_mull = 5 if is_wide_center else 4
+    for m_i in range(n_v_mull):
+        mx = -0.5 * ww + (m_i / float(n_v_mull - 1)) * ww
+        add_local_box(bm, ou, ov, theta_rad, bx + mx, f_y, wz0 + 0.06, wz1 - 0.06, 0.055, proj, mat_idx=mat_frame)
+    for hz in (wz0 + 0.35 * (wz1 - wz0), wz0 + 0.68 * (wz1 - wz0)):
+        add_local_box(bm, ou, ov, theta_rad, bx, 0.5 * wall_t + proj - 0.03, hz - 0.025, hz + 0.025, ww - 0.06, 0.05, mat_idx=mat_frame)
+
+
+def add_block_b_dome(bm, cu, cv, z_roof, radius=3.25, podium_h=1.45, drum_h=3.10, cap_h=3.00,
+                     mat_drum=0, mat_dome=2, mat_glass=3, mat_trim=8):
+    """Build Block B's signature clerestory podium + turquoise 12-sided windowed drum + diamond cupola."""
+    segs = 12
+    # Stepped atrium clerestory podium above main roof deck (aligns drum base cleanly above portal cornice)
+    add_uv_box(bm, cu, cv, radius * 2.25, radius * 2.25, z_roof - 0.05, z_roof + podium_h, mat_idx=mat_drum)
+    add_uv_box(bm, cu, cv, radius * 2.34, radius * 2.34, z_roof + podium_h - 0.22, z_roof + podium_h + 0.06, mat_idx=mat_dome)
+    z_d0 = z_roof + podium_h
+    add_cylinder_uv(bm, cu, cv, radius + 0.20, z_d0 + 0.04, z_d0 + 0.32, segs=segs, mat_idx=mat_dome)
+    # 12-sided turquoise-painted drum + projecting cornice ring
+    add_cylinder_uv(bm, cu, cv, radius, z_d0 + 0.30, z_d0 + drum_h, segs=segs, mat_idx=mat_dome)
+    add_cylinder_uv(bm, cu, cv, radius + 0.28, z_d0 + drum_h - 0.22, z_d0 + drum_h + 0.10, segs=segs, mat_idx=mat_dome)
+
+    # 12 bright blue-glazed drum windows framed by white/turquoise pilasters (clear radial offset)
+    r_apothem = radius * math.cos(math.pi / float(segs))
+    wz0 = z_d0 + 0.52
+    wz1 = z_d0 + drum_h - 0.34
+    for i in range(segs):
+        ang = (i + 0.5) * (2.0 * math.pi / segs)
+        ang_next = (i + 1) * (2.0 * math.pi / segs)
+        wu = cu + (r_apothem - 0.01) * math.cos(ang)
+        wv = cv + (r_apothem - 0.01) * math.sin(ang)
+        add_local_box(bm, wu, wv, ang, 0.0, 0.0, wz0, wz1, 0.16, radius * 0.28, mat_idx=mat_glass)
+        add_local_box(bm, wu, wv, ang, 0.0, 0.0, wz1 + 0.01, wz1 + 0.09, 0.18, radius * 0.32, mat_idx=mat_trim)
+        pu = cu + (radius + 0.01) * math.cos(ang_next)
+        pv = cv + (radius + 0.01) * math.sin(ang_next)
+        add_local_box(bm, pu, pv, ang_next, 0.0, 0.0, z_d0 + 0.32, z_d0 + drum_h - 0.23, 0.18, 0.16, mat_idx=mat_trim)
+
+    # Smooth 24-gon ribbed turquoise cupola dome
+    dome_segs = 24
+    rings = 10
+    z_base = z_d0 + drum_h + 0.08
+    ring_verts = []
+    for r_i in range(rings + 1):
+        t = r_i / float(rings)
+        phi = t * (0.5 * math.pi)
+        rr = max(0.08, radius * 0.95 * math.cos(phi) * (1.0 - 0.04 * t))
+        zz = z_base + cap_h * math.sin(phi)
+        row = []
+        for s_i in range(dome_segs):
+            th = (s_i / float(dome_segs)) * 2.0 * math.pi
+            row.append(bm.verts.new(uv_point_3d(cu + rr * math.cos(th), cv + rr * math.sin(th), zz)))
+        ring_verts.append(row)
+    for r_i in range(rings):
+        for s_i in range(dome_segs):
+            s_n = (s_i + 1) % dome_segs
+            f = bm.faces.new([ring_verts[r_i][s_i], ring_verts[r_i][s_n],
+                              ring_verts[r_i + 1][s_n], ring_verts[r_i + 1][s_i]])
+            f.material_index = mat_dome
+    f_cap = bm.faces.new(ring_verts[-1])
+    f_cap.material_index = mat_dome
+
+    # Meridian white rib lines + diamond lozenge pattern (embedded into cupola shell)
+    for k in range(12):
+        th = (k / 12.0) * 2.0 * math.pi
+        for r_i in range(rings - 1):
+            t0, t1 = r_i / float(rings), (r_i + 1) / float(rings)
+            r0 = radius * 0.945 * math.cos(t0 * 0.5 * math.pi) * (1.0 - 0.04 * t0)
+            r1 = radius * 0.945 * math.cos(t1 * 0.5 * math.pi) * (1.0 - 0.04 * t1)
+            p_m0 = uv_point_3d(cu + r0 * math.cos(th), cv + r0 * math.sin(th), z_base + cap_h * math.sin(t0 * 0.5 * math.pi))
+            p_m1 = uv_point_3d(cu + r1 * math.cos(th), cv + r1 * math.sin(th), z_base + cap_h * math.sin(t1 * 0.5 * math.pi))
+            add_oriented_strut(bm, p_m0, p_m1, 0.075, 0.055, mat_idx=mat_trim)
+        for tier_a, tier_b, dth in ((0.14, 0.40, 0.22), (0.40, 0.66, 0.20)):
+            ra = radius * 0.945 * math.cos(tier_a * 0.5 * math.pi) * (1.0 - 0.04 * tier_a)
+            rb = radius * 0.945 * math.cos(tier_b * 0.5 * math.pi) * (1.0 - 0.04 * tier_b)
+            p0 = uv_point_3d(cu + ra * math.cos(th), cv + ra * math.sin(th), z_base + cap_h * math.sin(tier_a * 0.5 * math.pi))
+            for sgn_d in (-1.0, 1.0):
+                p1 = uv_point_3d(cu + rb * math.cos(th + sgn_d * dth), cv + rb * math.sin(th + sgn_d * dth), z_base + cap_h * math.sin(tier_b * 0.5 * math.pi))
+                add_oriented_strut(bm, p0, p1, 0.075, 0.055, mat_idx=mat_trim)
+
+    z_apex = z_base + cap_h
+    add_cylinder_uv(bm, cu, cv, 0.30, z_apex - 0.10, z_apex + 0.16, segs=12, mat_idx=mat_trim)
+    add_cylinder_uv(bm, cu, cv, 0.05, z_apex + 0.14, z_apex + 0.95, segs=8, mat_idx=mat_trim)
+
+
+def add_elevated_solar_canopy(bm, u0, u1, v0, v1, z_deck, canopy_h=1.95,
+                              row_spacing=3.4, panel_depth=2.6, tilt_deg=20,
+                              mat_pv=5, mat_steel=6, along_u=True):
+    """Build Block B's elevated steel portal-frame solar PV canopies (~2.0 m above roof deck)."""
+    tilt = math.radians(tilt_deg)
+    dz = panel_depth * math.sin(tilt)
+    dh = panel_depth * math.cos(tilt)
+    if along_u:
+        n_rows = max(1, int((v1 - v0) / row_spacing))
+        n_cols = max(2, int((u1 - u0) / 5.5) + 1)
+        for r in range(n_rows):
+            vc = v0 + (r + 0.5) * (v1 - v0) / n_rows
+            z_low = z_deck + canopy_h - 0.25 * dz
+            z_hi = z_low + dz
+            p_low_l = uv_point_3d(u0, vc - 0.5 * dh, z_low)
+            p_low_r = uv_point_3d(u1, vc - 0.5 * dh, z_low)
+            p_hi_r = uv_point_3d(u1, vc + 0.5 * dh, z_hi)
+            p_hi_l = uv_point_3d(u0, vc + 0.5 * dh, z_hi)
+            pts_t = [bm.verts.new(p) for p in (p_low_l, p_low_r, p_hi_r, p_hi_l)]
+            pts_b = [bm.verts.new((p.x, p.y, p.z - 0.07)) for p in (p_low_l, p_low_r, p_hi_r, p_hi_l)]
+            bm.faces.new(pts_t).material_index = mat_pv
+            bm.faces.new(list(reversed(pts_b))).material_index = mat_steel
+            for k in range(4):
+                kn = (k + 1) % 4
+                bm.faces.new([pts_b[k], pts_b[kn], pts_t[kn], pts_t[k]]).material_index = mat_steel
+            for k in range(n_cols):
+                uk = u0 + 0.35 + (u1 - u0 - 0.70) * k / float(max(1, n_cols - 1))
+                add_uv_box(bm, uk, vc - 0.32 * dh, 0.12, 0.12, z_deck - 0.04, z_low + 0.15 * dz, mat_idx=mat_steel)
+                add_uv_box(bm, uk, vc + 0.32 * dh, 0.12, 0.12, z_deck - 0.04, z_hi - 0.15 * dz, mat_idx=mat_steel)
+                add_oriented_strut(bm, uv_point_3d(uk, vc - 0.32 * dh, z_deck + 0.4),
+                                   uv_point_3d(uk, vc + 0.32 * dh, z_hi - 0.3), 0.07, 0.07, mat_idx=mat_steel)
+    else:
+        n_rows = max(1, int((u1 - u0) / row_spacing))
+        n_cols = max(2, int((v1 - v0) / 5.5) + 1)
+        for r in range(n_rows):
+            uc = u0 + (r + 0.5) * (u1 - u0) / n_rows
+            z_low = z_deck + canopy_h - 0.25 * dz
+            z_hi = z_low + dz
+            p_low_l = uv_point_3d(uc - 0.5 * dh, v0, z_low)
+            p_low_r = uv_point_3d(uc - 0.5 * dh, v1, z_low)
+            p_hi_r = uv_point_3d(uc + 0.5 * dh, v1, z_hi)
+            p_hi_l = uv_point_3d(uc + 0.5 * dh, v0, z_hi)
+            pts_t = [bm.verts.new(p) for p in (p_low_l, p_low_r, p_hi_r, p_hi_l)]
+            pts_b = [bm.verts.new((p.x, p.y, p.z - 0.07)) for p in (p_low_l, p_low_r, p_hi_r, p_hi_l)]
+            bm.faces.new(pts_t).material_index = mat_pv
+            bm.faces.new(list(reversed(pts_b))).material_index = mat_steel
+            for k in range(4):
+                kn = (k + 1) % 4
+                bm.faces.new([pts_b[k], pts_b[kn], pts_t[kn], pts_t[k]]).material_index = mat_steel
+            for k in range(n_cols):
+                vk = v0 + 0.35 + (v1 - v0 - 0.70) * k / float(max(1, n_cols - 1))
+                add_uv_box(bm, uc - 0.32 * dh, vk, 0.12, 0.12, z_deck - 0.04, z_low + 0.15 * dz, mat_idx=mat_steel)
+                add_uv_box(bm, uc + 0.32 * dh, vk, 0.12, 0.12, z_deck - 0.04, z_hi - 0.15 * dz, mat_idx=mat_steel)
+                add_oriented_strut(bm, uv_point_3d(uc - 0.32 * dh, vk, z_deck + 0.4),
+                                   uv_point_3d(uc + 0.32 * dh, vk, z_hi - 0.3), 0.07, 0.07, mat_idx=mat_steel)
+
 

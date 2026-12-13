@@ -257,11 +257,26 @@ def build_block_c(col, mats, terrain_plane, params=None):
     add_uv_box(bm, alley_u, -45.6, 6.8, 0.08, z_plaza + 1.05, z_plaza + 1.15, mat_idx=4)
     for step_i in range(6):
         add_uv_box(bm, alley_u + 1.8, -46.2 - step_i * 0.45, 2.2, 0.45, z_alley, z_plaza + 0.18 - step_i * 0.22, mat_idx=9)
-    # Overhead covered L1/L2 connector bridge between Block B East tip (u=-79.0) and Block C West (u=-72.17)
-    add_uv_box(bm, alley_u, -71.5, 7.2, 4.6, z_g2 - 0.35, z_g2, mat_idx=0)
-    add_uv_box(bm, alley_u, -71.5, 7.2, 4.6, z_l2_top - 0.30, z_l2_top, mat_idx=0)
-    add_uv_box(bm, alley_u, -69.3, 7.2, 0.08, z_g2 + 0.90, z_g2 + 1.00, mat_idx=4)
-    add_uv_box(bm, alley_u, -73.7, 7.2, 0.08, z_g2 + 0.90, z_g2 + 1.00, mat_idx=4)
+    # Overhead covered L1/L2 enclosed/canopied connector bridge between Block B East (u=-79.0) and Block C West (u=-72.17)
+    # Verified in drone_l93/frame_003.jpg & 6p8_west_04_t425.0.jpg: aligned to Block B L1/L2 (v=-74.6, span=7.0m, width=5.6m)
+    br_v = -74.6
+    br_w = 5.6
+    br_span = 7.05
+    # L1 deck & ceiling/L2 deck matching Block B/C floor levels
+    add_uv_box(bm, alley_u, br_v, br_span, br_w, z_g2 - 0.32, z_g2 + 0.04, mat_idx=0)
+    add_uv_box(bm, alley_u, br_v, br_span, br_w, z_l2_top - 0.32, z_l2_top + 0.04, mat_idx=0)
+    # L1 & L2 solid parapet lower spandrels + glazed horizontal gallery ribbons on N/S bridge sides
+    for sgn_b in (-1.0, 1.0):
+        sv = br_v + sgn_b * (0.5 * br_w - 0.16)
+        add_uv_box(bm, alley_u, sv, br_span, 0.28, z_g2 + 0.04, z_g2 + 1.05, mat_idx=0)
+        add_uv_box(bm, alley_u, sv, br_span - 0.20, 0.12, z_g2 + 1.05, z_g2 + 2.75, mat_idx=3)
+        add_uv_box(bm, alley_u, sv, br_span, 0.28, z_g2 + 2.75, z_l2_top - 0.32, mat_idx=0)
+        add_uv_box(bm, alley_u, sv, br_span, 0.28, z_l2_top + 0.04, z_l2_top + 1.10, mat_idx=0)
+        add_uv_box(bm, alley_u, sv, br_span - 0.20, 0.12, z_l2_top + 1.10, z_l2_top + 2.85, mat_idx=3)
+    # Upper roof beam & pitched white corrugated canopy roof over L2 walkway (6p8_west_04_t425.0)
+    z_br_roof = z_l2_top + 3.20
+    add_uv_box(bm, alley_u, br_v, br_span + 0.20, br_w + 0.30, z_br_roof - 0.20, z_br_roof, mat_idx=0)
+    add_uv_box(bm, alley_u, br_v, br_span + 0.40, br_w + 0.60, z_br_roof, z_br_roof + 0.38, mat_idx=8)
 
     return finalize_bmesh_object(
         bm, "Block_C_Computing", col, mat_list,

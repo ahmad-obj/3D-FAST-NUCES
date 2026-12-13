@@ -147,6 +147,83 @@
       "location_orientation": {"cu": -40.8, "cv": -50.4, "facing": "+v"},
       "evidence_quality": "Observed_High (Multiple 2025-2026 walkthrough & aerial views)",
       "uncertainty_notes": "Exact table count ~18-24 grouped in 3 longitudinal rows."
+    },
+    "B_Main_Shell": {
+      "category": "Building_Mass",
+      "parent_zone": "Block_B_FSE",
+      "visible_in": ["GIS-01 (979951496)", "IMG-OFF-05 (fse-photo-2)", "VID-07 (promo_3am/f_010)", "VID-08 (tour_px1/f_005)", "VID-09 (walk_6p8/f_000, f_009)"],
+      "shape_proportions": "3-level (G, L1, L2) L-shaped building with 45-deg chamfered courtyard inner corner. North Wing spans u=[-149.4,-124.0], v=[-55.4,-22.5]; South/East Wing spans u=[-114.2,-79.0], v=[-87.0,-65.2]; corner junction spans u=[-149.4,-114.2], v=[-87.0,-55.4] with 45-deg chamfer cut.",
+      "neighbors": "Connected north via curved teal canopy to Block A SE corner; connected east via 2-level covered bridge to Block C West; bounded west & south by service lanes.",
+      "estimated_dimensions_m": {"u_min": -149.4, "u_max": -79.0, "v_min": -87.0, "v_max": -22.5, "g_h": 3.95, "l1_h": 3.80, "l2_h": 3.70, "cornice_h": 1.15, "total_eave_h": 12.60},
+      "location_orientation": {"u_wing_front": -124.0, "v_wing_front": -65.2, "axis_deg": 30.0},
+      "evidence_quality": "Measured (OSM + 4K fse-photo-2 + Multi-view Bundle)",
+      "uncertainty_notes": "Eave +/- 0.45 m; West/South ground windows partially inferred where occluded."
+    },
+    "B_Chamfer_Portal": {
+      "category": "Entrance_Portal",
+      "parent_zone": "Block_B_FSE",
+      "visible_in": ["IMG-OFF-05 (fse-photo-2)", "VID-08 (tour_px1/f_005)", "VID-07 (promo_3am/f_010)", "VID-10 (walk_omh/f_011)"],
+      "shape_proportions": "45-deg chamfered center bay (13.86 m between bend columns) featuring 9.8 m peach-brick portal frame with 2 horizontal turquoise mosaic bands, 'B' plaque, engaged flanking cylindrical columns with turquoise domelets, recessed cream 3-tier jali screens flanking a turquoise-tiled arched vestibule doorway, 6-bay L2 clerestory glazing with 2 upper stub columns, and 4-step wrap-around white marble podium with 8-pointed star inlay.",
+      "neighbors": "Bridges North and East Veranda Wings cleanly across the 45-deg elbow.",
+      "estimated_dimensions_m": {"chamfer_w": 13.86, "brick_w": 9.80, "open_w": 3.70, "podium_depth": 4.20},
+      "location_orientation": {"cu": -119.1, "vc_approx": -60.3, "facing_deg": 45.0},
+      "evidence_quality": "Measured (4K fse-photo-2 + axial tour_px1/f_005 + walk_omh/f_011)",
+      "uncertainty_notes": "High confidence (+/- 0.20 m)."
+    },
+    "B_Veranda_Wings": {
+      "category": "Courtyard_Verandas",
+      "parent_zone": "Block_B_FSE",
+      "visible_in": ["IMG-OFF-05 (fse-photo-2)", "VID-08 (tour_px1/f_005)", "VID-04 (solar_bq/f_007)", "VID-10 (walk_omh/f_010)"],
+      "shape_proportions": "Mirror-symmetric 4-bay recessed arched veranda wings (2.35 m deep) arranged as [3.95, 5.40, 3.95] + tall cylindrical column + [4.30]. Smooth segmental stone arches with raised archivolts on G & L1, perforated cream stone jali balustrades on L1, wide double-door classroom bay in bay 2, and projecting dark charcoal mashrabiya lattice boxes on L2 under corbel-supported roof overhang.",
+      "neighbors": "Connects Chamfer Portal to North and East Spiral Stair Porticos.",
+      "estimated_dimensions_m": {"wing_len": 17.60, "bays": [3.95, 5.40, 3.95, 4.30], "recess_depth": 2.35},
+      "location_orientation": {"north_wing_v": [-55.4, -37.8], "east_wing_u": [-114.2, -96.6]},
+      "evidence_quality": "Measured (4K fse-photo-2 + axial tour_px1/f_005)",
+      "uncertainty_notes": "High confidence (+/- 0.15 m)."
+    },
+    "B_Helical_Stairs_Dual": {
+      "category": "Spiral_Staircase",
+      "parent_zone": "Block_B_FSE",
+      "visible_in": ["IMG-OFF-05 (fse-photo-2)", "VID-06 (tour_0w/f_011, f_028)", "VID-04 (solar_bq/f_007)", "VID-10 (walk_omh/f_012)"],
+      "shape_proportions": "Dual monumental open 3-story portico frames (7.6 m wide, projecting +3.6 m into courtyard) with rusticated stone plinths, 2 turquoise bands, turquoise cornice dentil frieze (no roof domelets), housing cantilevered smooth-soffit helical concrete stairs with open central void, inner & outer baluster railings, and full G/L1/L2 landings.",
+      "neighbors": "Anchored at North end (v=-37.8..-30.2) and East end (u=-96.6..-89.0) of the veranda wings.",
+      "estimated_dimensions_m": {"portico_w": 7.60, "portico_proj": 3.60, "stair_outer_r": 3.15, "stair_inner_r": 1.05},
+      "location_orientation": {"north_stair_uv": [-122.2, -34.0], "east_stair_uv": [-92.8, -63.4]},
+      "evidence_quality": "Measured (4K fse-photo-2 + tour_0w/f_011 + walk_omh/f_012)",
+      "uncertainty_notes": "Smooth-soffit helical sweep inferred continuously between visible G/L1/L2 landings."
+    },
+    "B_End_Bays_And_Corners": {
+      "category": "Corner_Curtain_Bay",
+      "parent_zone": "Block_B_FSE",
+      "visible_in": ["VID-06 (tour_0w/f_011)", "VID-09 (walk_6p8/f_009, f_017)", "p4_extract/0w_b_15", "p4_extract/6p8_west_04"],
+      "shape_proportions": "Past the stair porticos: North wing has 1 recessed masonry bay + tall column + 2-story (L1+L2) dark-glass NE corner wrap + turquoise domelet; East wing has 2 recessed masonry bays + tall column + 2-story dark-glass NE corner wrap + turquoise domelet; SE corner has dark-glass wrap + turquoise domelet; SW & NW corners have dark-glass wraps + flanking columns.",
+      "neighbors": "Terminates Block B wings adjacent to Block A-B canopy and Block B-C bridge.",
+      "estimated_dimensions_m": {"corner_wrap": 3.10, "north_end_bay": 4.60, "east_end_bay": 3.45},
+      "location_orientation": {"corners": ["NE_north", "NE_east", "SE", "SW", "NW"]},
+      "evidence_quality": "Observed_High (0w_b_15, walk_6p8/f_009, 6p8_west_04, solar_bq/f_008)",
+      "uncertainty_notes": "SW/NW lower corners partially estimated from solar_bq/f_008."
+    },
+    "B_Dome_And_Roof": {
+      "category": "Roof_Dome_And_PV",
+      "parent_zone": "Block_B_FSE",
+      "visible_in": ["IMG-OFF-05 (fse-photo-2)", "VID-08 (tour_px1/f_005)", "VID-04 (solar_bq/f_008)", "VID-01 (drone_wm8/frame_018)", "6p8_west_04"],
+      "shape_proportions": "12-sided turquoise-painted windowed drum with arched blue glass & vertical ribs, diamond-lozenge ribbed cupola + spire behind chamfer portal; elevated steel portal-frame solar PV canopies (~2.2 m above roof deck) on both wings; SW octagonal open roof stairwell pavilion; green equipment shed behind dome; 5 blue water tanks; perimeter AC condenser rows.",
+      "neighbors": "Crowned atop Block B roof slab (z_roof ~ 15.35 m).",
+      "estimated_dimensions_m": {"dome_r": 3.15, "drum_h": 2.55, "cap_h": 2.65, "solar_canopy_h": 2.20},
+      "location_orientation": {"dome_uv": [-125.0, -66.2], "oct_pav_uv": [-141.0, -76.5]},
+      "evidence_quality": "Measured / Observed_High",
+      "uncertainty_notes": "Exact SW octagonal pavilion dimensions +/- 0.8 m."
+    },
+    "B_Courtyard_Garden_And_Planter": {
+      "category": "Courtyard_Garden",
+      "parent_zone": "Block_B_Courtyard",
+      "visible_in": ["VID-07 (promo_3am/f_010, f_017)", "VID-06 (tour_0w/f_028)", "VID-09 (walk_6p8/f_000, f_009)", "VID-10 (walk_omh/f_010)"],
+      "shape_proportions": "Full courtyard & front garden spanning u=[-124.0,-83.1], v=[-65.2,-22.5]: 2 triangular hedged islands fronting chamfer landing, axis-aligned notched-corner blue-tiled fountain pool (4.8x4.8 m, 0.6 m notches) at (-107.2, -49.2) with 3-tier pedestal, N-S walkway from East stair (u=-93.8) and E-W walkway (v=-46.5) to Central Ave, red-brick-bordered lawn quadrants, and 3-ring concentric stepped red-brick circular planter (r_outer=6.0 m) centering an Araucaria pine at (-93.5, -34.0).",
+      "neighbors": "Bounded west/south by Block B, north by Block A-B cross path, east by Central Ave.",
+      "estimated_dimensions_m": {"fountain_pool": 4.80, "planter_r": 6.00, "path_w": 2.20},
+      "location_orientation": {"fountain_uv": [-107.2, -49.2], "planter_uv": [-93.5, -34.0]},
+      "evidence_quality": "Measured (3D-projected ortho_block_b_0w28_uv + ortho_block_b_garden_uv)",
+      "uncertainty_notes": "High confidence (+/- 0.35 m)."
     }
   }
 }

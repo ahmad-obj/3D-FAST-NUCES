@@ -215,18 +215,8 @@ def build_fsm_courtyard(col_arch, col_land, mats, terrain_plane, site_params, bl
     for du_f in (-1.15, 0.0, 1.15):
         add_cylinder_uv(bm, fp_u + du_f, fp_v, 0.055, z_fp + 0.40, z_fp + 8.60, segs=8, mat_idx=6)
 
-    # Teal barrel-vault / pitched walkway canopy linking Block A SE open colonnade to Block B North Stair (`campus-100`, `f_013`)
-    z_can_bot = terrain_z(*uv_to_xy(-122.0, -21.0), terrain_plane) + 0.12
-    add_uv_box(bm, -122.2, -21.2, 4.20, 4.40, z_can_bot + 3.05, z_can_bot + 3.30, mat_idx=3)
-    for cu_c in (-123.9, -120.5):
-        for cv_c in (-22.8, -19.8):
-            add_cylinder_uv(bm, cu_c, cv_c, 0.075, z_can_bot - 0.15, z_can_bot + 3.08, segs=8, mat_idx=6)
-
-    # 8. EE Lawn Circular Planter Ring (`-96.0, -32.0`) & Block A North Teardrop Turning Island (`-125.0, 66.5`)
-    ee_c = fc_cfg["ee_pine_circle"]
-    z_ee = terrain_z(*uv_to_xy(ee_c["cu"], ee_c["cv"]), terrain_plane) + 0.25
-    _add_ring_step(bm, ee_c["cu"], ee_c["cv"], ee_c["r_outer"], ee_c["r_outer"] - 0.42, z_ee - 0.25, z_ee + 0.32, segs=18, mat_idx=2)
-    add_cylinder_uv(bm, ee_c["cu"], ee_c["cv"], ee_c["r_outer"] - 0.40, z_ee - 0.20, z_ee + 0.22, segs=16, mat_idx=1)
+    # Note: Block A-B curved teal canopy & EE circular planter are now built in ee_courtyard.py (Block_B_Courtyard)
+    # 8. Block A North Teardrop Turning Island (`-125.0, 66.5`) & NE Pine Circle (`-96.0, 41.8`)
 
     isl = fc_cfg["north_turning_island"]
     z_isl = terrain_z(*uv_to_xy(isl["cu"], isl["cv"]), terrain_plane) + 0.10
@@ -261,7 +251,6 @@ def build_fsm_courtyard(col_arch, col_land, mats, terrain_plane, site_params, bl
         add_uv_box(bm_fol, -113.0, 0.5 * (rv0 + rv1), 1.6, rv1 - rv0 - 1.2, z_rose + 0.48, z_rose + 0.58, mat_idx=2)
 
     _add_conifer(bm_fol, ne_c["cu"], ne_c["cv"], z_ne + 0.34, 2.65, 9.2, 0, 1)
-    _add_conifer(bm_fol, ee_c["cu"], ee_c["cv"], z_ee + 0.18, 2.25, 8.6, 0, 1)
     _add_conifer(bm_fol, -114.5, 42.0, cz(-114.5), 1.65, 5.8, 0, 1)
 
     bmesh.ops.recalc_face_normals(bm_fol, faces=bm_fol.faces)
