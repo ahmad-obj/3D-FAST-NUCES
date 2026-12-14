@@ -61,40 +61,40 @@ def _add_chamfer_steps_and_star(bm, b_cfg, terrain_plane):
     z_g0 = _tz(-122.0, -56.0, terrain_plane) + float(b_cfg.get("plinth_offset_m", 0.58))
     z_courtyard = _tz(ou + 3.5, ov + 3.5, terrain_plane) + 0.12
 
-    # Main upper marble landing slab projecting lv in [0.0, 4.4] from portal
+    # Main upper white marble landing slab projecting lv in [0.0, 2.35] from brick portal
     drop_total = max(0.45, z_g0 - z_courtyard)
     n_steps = 4
     step_dz = drop_total / float(n_steps)
     portal_w = float(bay["portal_brick_width_m"])
-    # Upper landing platform (under portico + chamfer threshold)
-    add_local_box(bm, ou, ov, theta, 0.0, 2.00, z_courtyard - 0.18, z_g0, portal_w + 1.60, 4.10, mat_idx=0)
-    # Central octagonal star inlay on upper landing
-    c_u = ou - 2.35 * math.sin(theta)
-    c_v = ov + 2.35 * math.cos(theta)
-    add_cylinder_uv(bm, c_u, c_v, 1.38, z_g0 - 0.04, z_g0 + 0.015, segs=8, mat_idx=1)
-    add_cylinder_uv(bm, c_u, c_v, 1.05, z_g0 - 0.02, z_g0 + 0.025, segs=8, mat_idx=7)
-    add_cylinder_uv(bm, c_u, c_v, 0.55, z_g0, z_g0 + 0.032, segs=8, mat_idx=3)
+    # Upper white marble landing platform wrapping across chamfer portal & corner shafts
+    add_local_box(bm, ou, ov, theta, 0.0, 1.15, z_courtyard - 0.18, z_g0, portal_w + 3.40, 2.50, mat_idx=7)
+    # Central octagonal star inlay on upper landing (embedded -1cm into landing -> 0 coplanar faces!)
+    c_u = ou - 1.75 * math.sin(theta)
+    c_v = ov + 1.75 * math.cos(theta)
+    add_cylinder_uv(bm, c_u, c_v, 1.12, z_g0 - 0.04, z_g0 + 0.015, segs=8, mat_idx=1)
+    add_cylinder_uv(bm, c_u, c_v, 0.85, z_g0 - 0.03, z_g0 + 0.025, segs=8, mat_idx=7)
+    add_cylinder_uv(bm, c_u, c_v, 0.45, z_g0 - 0.02, z_g0 + 0.032, segs=8, mat_idx=3)
 
-    # 3 descending wide stepped treads wrapping outward into courtyard (staggered back edge & bottom Z -> 0 coplanar!)
+    # 3 crisp descending wide white marble wrap-around steps (staggered bottom Z & widths -> 0 coplanar!)
     for s_i in range(1, n_steps):
         z_top = z_g0 - s_i * step_dz
-        lv_f = 4.05 + s_i * 0.62
-        lv_b = 4.045 - s_i * 0.05
-        add_local_box(bm, ou, ov, theta, 0.0, 0.5 * (lv_f + lv_b), z_courtyard - 0.28 + s_i * 0.03, z_top,
-                      portal_w + 1.60 + s_i * 1.15, lv_f - lv_b, mat_idx=7)
+        lv_f = 2.40 + s_i * 0.44
+        lv_b = 2.38 - s_i * 0.04
+        add_local_box(bm, ou, ov, theta, 0.0, 0.5 * (lv_f + lv_b), z_courtyard - 0.22 + s_i * 0.04, z_top,
+                      portal_w + 3.40 + s_i * 0.90, lv_f - lv_b, mat_idx=7)
 
     # Diagonal paved approach apron linking chamfer steps to fountain plaza (single swept ribbon!)
     diag_secs = []
     for k in range(6):
         t = k / 5.0
-        uc = -115.2 + t * 4.2
-        vc = -56.4 + t * 4.2
+        uc = -115.8 + t * 4.8
+        vc = -57.0 + t * 4.8
         za = _tz(uc, vc, terrain_plane) + 0.10
         diag_secs.append([
-            uv_point_3d(uc - 1.25, vc + 1.25, za - 0.24),
-            uv_point_3d(uc + 1.25, vc - 1.25, za - 0.24),
-            uv_point_3d(uc + 1.25, vc - 1.25, za),
-            uv_point_3d(uc - 1.25, vc + 1.25, za),
+            uv_point_3d(uc - 1.35, vc + 1.35, za - 0.24),
+            uv_point_3d(uc + 1.35, vc - 1.35, za - 0.24),
+            uv_point_3d(uc + 1.35, vc - 1.35, za),
+            uv_point_3d(uc - 1.35, vc + 1.35, za),
         ])
     _sweep_quad_ribbon(bm, diag_secs, mat_idx=2)
 
@@ -150,20 +150,22 @@ def _add_notched_fountain_plaza(bm, ee_cfg, terrain_plane):
     pts_in = _notched_square_pts(0.5 * in_w, notch * 0.85)
     pts_cop_out = _notched_square_pts(0.5 * out_w + 0.06, notch)
     pts_cop_in = _notched_square_pts(0.5 * in_w - 0.04, notch * 0.85)
-    _notched_wall_ring(bm, pts_out, pts_in, z0 + 0.03, z0 + 0.36, mat_idx=3)
+    _notched_wall_ring(bm, pts_out, pts_in, z0 - 0.12, z0 + 0.36, mat_idx=3)
     _notched_wall_ring(bm, pts_cop_out, pts_cop_in, z0 + 0.37, z0 + 0.48, mat_idx=1)
-    # Recessed pool floor & water surface strictly inside inner wall ring (0.04m clear)
+    # Recessed pool floor & water surface strictly inside inner wall ring (embedded into plaza -> 0 floating!)
     pts_water = _notched_square_pts(0.5 * in_w - 0.06, notch * 0.82)
-    add_prism_uv(bm, pts_water, z0 + 0.04, z0 + 0.24, mat_idx=3)
+    add_prism_uv(bm, pts_water, z0 - 0.12, z0 + 0.24, mat_idx=3)
     add_prism_uv(bm, pts_water, z0 + 0.26, z0 + 0.38, mat_idx=4)
 
-    # Central 3-Tier Sleek Sandstone & Turquoise Fountain Pedestal (each tier overlaps 0.03m cleanly)
-    add_cylinder_uv(bm, cu, cv, 0.56, z0 + 0.20, z0 + 0.62, segs=12, mat_idx=0)
-    add_cylinder_uv(bm, cu, cv, 0.22, z0 + 0.60, z0 + 1.32, segs=12, mat_idx=0)
-    add_cylinder_uv(bm, cu, cv, 0.78, z0 + 1.30, z0 + 1.48, segs=16, mat_idx=3)
-    add_cylinder_uv(bm, cu, cv, 0.16, z0 + 1.46, z0 + 2.02, segs=12, mat_idx=0)
-    add_cylinder_uv(bm, cu, cv, 0.46, z0 + 2.00, z0 + 2.16, segs=14, mat_idx=7)
-    add_cylinder_uv(bm, cu, cv, 0.10, z0 + 2.14, z0 + 2.52, segs=10, mat_idx=7)
+    # Central 3-Tier Sleek Carved Sandstone Fountain Pedestal (matching omh_010 silhouette)
+    add_cylinder_uv(bm, cu, cv, 0.44, z0 + 0.18, z0 + 0.52, segs=12, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.16, z0 + 0.50, z0 + 1.08, segs=12, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.88, z0 + 1.06, z0 + 1.16, segs=16, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.13, z0 + 1.14, z0 + 1.62, segs=12, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.54, z0 + 1.60, z0 + 1.69, segs=14, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.10, z0 + 1.67, z0 + 2.04, segs=10, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.28, z0 + 2.02, z0 + 2.10, segs=12, mat_idx=0)
+    add_cylinder_uv(bm, cu, cv, 0.06, z0 + 2.08, z0 + 2.34, segs=8, mat_idx=7)
 
 
 def _add_brick_ring(bm, cu, cv, r_out, r_in, z_bot, z_top, segs=24, mat_idx=1):
@@ -244,11 +246,12 @@ def _add_park_bench(bm, cu, cv, theta, terrain_plane):
 
 
 def _add_lamp_post(bm, cu, cv, terrain_plane):
-    """Slender black garden lamp post with white luminaire globe."""
+    """Authentic 2.25m Victorian tapered black garden lamppost with hex lantern (omh_010 & omh_011)."""
     zz = _tz(cu, cv, terrain_plane) + 0.06
-    add_cylinder_uv(bm, cu, cv, 0.16, zz - 0.15, zz + 0.25, segs=8, mat_idx=5)
-    add_cylinder_uv(bm, cu, cv, 0.06, zz + 0.25, zz + 3.20, segs=8, mat_idx=5)
-    add_cylinder_uv(bm, cu, cv, 0.20, zz + 3.20, zz + 3.55, segs=10, mat_idx=7)
+    add_cylinder_uv(bm, cu, cv, 0.12, zz - 0.15, zz + 0.22, segs=8, mat_idx=5)
+    add_cylinder_uv(bm, cu, cv, 0.042, zz + 0.20, zz + 1.92, segs=8, mat_idx=5)
+    add_cylinder_uv(bm, cu, cv, 0.13, zz + 1.90, zz + 2.16, segs=6, mat_idx=7)
+    add_cylinder_uv(bm, cu, cv, 0.15, zz + 2.14, zz + 2.25, segs=6, mat_idx=5)
 
 
 def _add_ab_curved_canopy(bm, ab_cfg, terrain_plane):
@@ -304,51 +307,51 @@ def _add_ab_curved_canopy(bm, ab_cfg, terrain_plane):
 
 
 def _add_boxwood_hedge_run(bm, u0, u1, v0, v1, terrain_plane, h=0.58, w=0.50):
-    """Add single smooth swept clipped boxwood hedge strip following terrain (zero segment z-fighting)."""
+    """Add single smooth swept clipped boxwood hedge strip with softly tapered top following terrain."""
     along_u = abs(u1 - u0) >= abs(v1 - v0)
     steps = max(2, int(max(abs(u1 - u0), abs(v1 - v0)) / 4.0))
     secs = []
+    hw = 0.5 * w
+    hw_top = 0.36 * w
     if along_u:
         vc = 0.5 * (v0 + v1)
-        hw = 0.5 * w
         for i in range(steps + 1):
             uu = u0 + (u1 - u0) * (i / float(steps))
             zz = _tz(uu, vc, terrain_plane) + 0.04
             secs.append([
                 uv_point_3d(uu, vc - hw, zz - 0.07), uv_point_3d(uu, vc + hw, zz - 0.07),
-                uv_point_3d(uu, vc + hw, zz + h), uv_point_3d(uu, vc - hw, zz + h),
+                uv_point_3d(uu, vc + hw_top, zz + h), uv_point_3d(uu, vc - hw_top, zz + h),
             ])
     else:
         uc = 0.5 * (u0 + u1)
-        hw = 0.5 * w
         for i in range(steps + 1):
             vv = v0 + (v1 - v0) * (i / float(steps))
             zz = _tz(uc, vv, terrain_plane) + 0.04
             secs.append([
                 uv_point_3d(uc + hw, vv, zz - 0.07), uv_point_3d(uc - hw, vv, zz - 0.07),
-                uv_point_3d(uc - hw, vv, zz + h), uv_point_3d(uc + hw, vv, zz + h),
+                uv_point_3d(uc - hw_top, vv, zz + h), uv_point_3d(uc + hw_top, vv, zz + h),
             ])
     _sweep_quad_ribbon(bm, secs, mat_idx=1)
 
 
 def _add_shrub_cluster(bm, cu, cv, r, terrain_plane, mat_idx=1):
-    """Clean octagonal sculpted topiary shrub with guaranteed material index."""
+    """Clean octagonal sculpted topiary shrub rooted cleanly below lawn plane."""
     zz = _tz(cu, cv, terrain_plane) + 0.06
-    add_cylinder_uv(bm, cu, cv, r * 0.72, zz - 0.08, zz + 0.35 * r, segs=10, mat_idx=mat_idx)
+    add_cylinder_uv(bm, cu, cv, r * 0.72, zz - 0.28, zz + 0.35 * r, segs=10, mat_idx=mat_idx)
     add_cylinder_uv(bm, cu, cv, r, zz + 0.30 * r, zz + 1.05 * r, segs=12, mat_idx=mat_idx)
     add_cylinder_uv(bm, cu, cv, r * 0.65, zz + 1.00 * r, zz + 1.48 * r, segs=10, mat_idx=mat_idx)
 
 
 def _add_araucaria_pine(bm, cu, cv, r_base, h_tree, terrain_plane):
-    """Build signature slender tiered Araucaria conifer matching promo_3am & walk_6p8."""
+    """Build signature slender 12-tier Araucaria conifer matching promo_3am & walk_6p8."""
     zz = _tz(cu, cv, terrain_plane) + 0.54
-    add_cylinder_uv(bm, cu, cv, 0.20, zz - 0.30, zz + h_tree * 0.92, segs=10, mat_idx=0)
-    tiers = 10
+    add_cylinder_uv(bm, cu, cv, 0.18, zz - 0.30, zz + h_tree * 0.94, segs=10, mat_idx=0)
+    tiers = 12
     for t_i in range(tiers):
         frac = t_i / float(tiers)
-        z0 = zz + 0.95 + frac * (h_tree - 1.25)
-        z1 = z0 + 0.42
-        rr = max(0.22, r_base * (1.0 - 0.84 * frac))
+        z0 = zz + 0.85 + frac * (h_tree - 1.10)
+        z1 = z0 + 0.32
+        rr = max(0.16, r_base * (1.0 - 0.88 * frac))
         add_cylinder_uv(bm, cu, cv, rr, z0, z1, segs=12, mat_idx=1)
 
 
@@ -360,21 +363,23 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
     u0, u1 = ee_cfg["u_range"]   # [-124.0, -83.1]
     v0, v1 = ee_cfg["v_range"]   # [-65.2, -22.5]
 
-    # 1. Lawn_EE (Terrain-graded sloped grass quad grid across full EE courtyard & front garden)
+    # 1. Lawn_EE (Closed 0.46m terrain-graded turf prism -> clear of all -0.24/-0.30m hardscape footings!)
     bm_lawn = bmesh.new()
     nu, nv = 24, 24
-    du = (u1 - u0) / float(nu)
+    du = (u1 + 0.04 - u0) / float(nu)
     dv = (v1 - v0) / float(nv)
-    grid_v = []
+    grid_top, grid_bot = [], []
     for i in range(nu + 1):
-        row = []
+        row_t, row_b = [], []
         uu = u0 + i * du
         for j in range(nv + 1):
             vv = v0 + j * dv
-            # Slope smoothly with terrain (-1cm below walkway surface -> 0 coplanar z-fighting)
-            zz = _tz(uu, vv, terrain_plane) - 0.01
-            row.append(bm_lawn.verts.new(uv_point_3d(uu, vv, zz)))
-        grid_v.append(row)
+            zz = _tz(uu, vv, terrain_plane) - 0.025
+            row_t.append(bm_lawn.verts.new(uv_point_3d(uu, vv, zz)))
+            row_b.append(bm_lawn.verts.new(uv_point_3d(uu, vv, zz - 0.48)))
+        grid_top.append(row_t)
+        grid_bot.append(row_b)
+    active = set()
     for i in range(nu):
         for j in range(nv):
             # Exclude triangles deep under Block B's 45-deg chamfer footprint (-u - v > 179.4)
@@ -382,15 +387,21 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
             vc = v0 + (j + 0.5) * dv
             if (-uc - vc) > 179.4:
                 continue
-            f = bm_lawn.faces.new([
-                grid_v[i][j], grid_v[i + 1][j], grid_v[i + 1][j + 1], grid_v[i][j + 1]
-            ])
-            f.material_index = 0
-    # Clean unused isolated verts near chamfer cut
+            active.add((i, j))
+            bm_lawn.faces.new([grid_top[i][j], grid_top[i + 1][j], grid_top[i + 1][j + 1], grid_top[i][j + 1]]).material_index = 0
+            bm_lawn.faces.new([grid_bot[i][j + 1], grid_bot[i + 1][j + 1], grid_bot[i + 1][j], grid_bot[i][j]]).material_index = 0
+    for i, j in active:
+        if (i - 1, j) not in active:
+            bm_lawn.faces.new([grid_bot[i][j + 1], grid_bot[i][j], grid_top[i][j], grid_top[i][j + 1]]).material_index = 0
+        if (i + 1, j) not in active:
+            bm_lawn.faces.new([grid_bot[i + 1][j], grid_bot[i + 1][j + 1], grid_top[i + 1][j + 1], grid_top[i + 1][j]]).material_index = 0
+        if (i, j - 1) not in active:
+            bm_lawn.faces.new([grid_bot[i][j], grid_bot[i + 1][j], grid_top[i + 1][j], grid_top[i][j]]).material_index = 0
+        if (i, j + 1) not in active:
+            bm_lawn.faces.new([grid_bot[i + 1][j + 1], grid_bot[i][j + 1], grid_top[i][j + 1], grid_top[i + 1][j + 1]]).material_index = 0
     for v in list(bm_lawn.verts):
         if not v.link_faces:
             bm_lawn.verts.remove(v)
-    bmesh.ops.recalc_face_normals(bm_lawn, faces=bm_lawn.faces)
     lawn_obj = finalize_bmesh_object(
         bm_lawn, "Lawn_EE", col_land, [mats["grass"]],
         confidence="Measured",
@@ -410,7 +421,7 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
     _add_walkway_segment(bm_c, -123.6, -120.4, -30.2, -26.5, terrain_plane, w_steps=2, with_curbs=False)
     _add_walkway_segment(bm_c, -114.2, -96.6, -64.8, -61.8, terrain_plane, w_steps=4, with_curbs=False)
     _add_walkway_segment(bm_c, -96.6, -89.0, -61.8, -58.6, terrain_plane, w_steps=2, with_curbs=False)
-    _add_walkway_segment(bm_c, -89.0, -83.1, -64.8, -61.8, terrain_plane, w_steps=2, with_curbs=False)
+    _add_walkway_segment(bm_c, -89.0, -83.12, -64.8, -61.8, terrain_plane, w_steps=2, with_curbs=False)
 
     # Notched-Corner Square Fountain Plaza (-107.2, -49.2)
     _add_notched_fountain_plaza(bm_c, ee_cfg, terrain_plane)
@@ -429,10 +440,10 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
     _add_walkway_segment(bm_c, ns_u - ns_hw, ns_u + ns_hw, -61.8, f_cv - f_hp, terrain_plane, w_steps=3)
     _add_walkway_segment(bm_c, ns_u - ns_hw, ns_u + ns_hw, f_cv + f_hp, ns_v - ew_hw, terrain_plane, w_steps=3)
     _add_walkway_segment(bm_c, ns_u - ns_hw, ns_u + ns_hw, ns_v + ew_hw, -26.5, terrain_plane, w_steps=2)
-    # Fountain Axial E-W Path (v=-49.2): North Wing apron -> Fountain West; Fountain East -> East-Stair N-S; -> Central Ave
+    # Fountain Axial E-W Path (v=-49.2): North Wing apron -> Fountain West; Fountain East -> East-Stair N-S; -> Central Ave curb
     _add_walkway_segment(bm_c, -120.4, f_cu - f_hp, ew_v - ew_hw, ew_v + ew_hw, terrain_plane, w_steps=3)
     _add_walkway_segment(bm_c, f_cu + f_hp, es_u - ns_hw, ew_v - ew_hw, ew_v + ew_hw, terrain_plane, w_steps=3)
-    _add_walkway_segment(bm_c, es_u + ns_hw, u1, ew_v - ew_hw, ew_v + ew_hw, terrain_plane, w_steps=3)
+    _add_walkway_segment(bm_c, es_u + ns_hw, -83.82, ew_v - ew_hw, ew_v + ew_hw, terrain_plane, w_steps=3)
     # Intersection pad at (es_u, ew_v) & (ns_u, ns_v)
     for ix_u, ix_v in ((es_u, ew_v), (ns_u, ns_v)):
         z_ix = _tz(ix_u, ix_v, terrain_plane) + 0.09
@@ -444,19 +455,19 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
     _add_walkway_segment(bm_c, -117.2, ns_u - ns_hw, ns_v - ew_hw, ns_v + ew_hw, terrain_plane, w_steps=2)
     _add_walkway_segment(bm_c, ns_u + ns_hw, -100.4, ns_v - ew_hw, ns_v + ew_hw, terrain_plane, w_steps=2)
     # Perimeter North Edge Path & Central Ave Western Curb Border (-83.1)
-    _add_walkway_segment(bm_c, -120.4, u1, -26.5, -24.5, terrain_plane, w_steps=6, with_curbs=False)
-    _add_walkway_segment(bm_c, -83.8, -83.1, -61.8, -50.3, terrain_plane, w_steps=3, with_curbs=False)
-    _add_walkway_segment(bm_c, -83.8, -83.1, -48.1, -26.5, terrain_plane, w_steps=5, with_curbs=False)
+    _add_walkway_segment(bm_c, -120.4, u1 - 0.02, -26.5, -24.5, terrain_plane, w_steps=6, with_curbs=False)
+    _add_walkway_segment(bm_c, -83.8, -83.12, -61.8, -50.3, terrain_plane, w_steps=3, with_curbs=False)
+    _add_walkway_segment(bm_c, -83.8, -83.12, -48.1, -26.5, terrain_plane, w_steps=5, with_curbs=False)
 
     # 3-Ring Stepped Circular Red-Brick Planter (-94.0, -34.5) (calibrated on promo_3am/walk_6p8)
     cp = ee_cfg["circular_planter"]
     cp_u, cp_v = float(cp["cu"]), float(cp["cv"])
     z_cp = _tz(cp_u, cp_v, terrain_plane) + 0.06
-    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_outer"], cp["r_mid"] - 0.1, z_cp - 0.20, z_cp + 0.16, segs=28, mat_idx=1)
-    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_mid"], cp["r_inner"] - 0.1, z_cp - 0.15, z_cp + 0.36, segs=28, mat_idx=1)
-    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_inner"], cp["r_inner"] - 0.45, z_cp - 0.10, z_cp + 0.58, segs=24, mat_idx=1)
+    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_outer"], cp["r_mid"] - 0.1, z_cp - 0.30, z_cp + 0.16, segs=28, mat_idx=1)
+    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_mid"], cp["r_inner"] - 0.1, z_cp - 0.26, z_cp + 0.36, segs=28, mat_idx=1)
+    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_inner"], cp["r_inner"] - 0.45, z_cp - 0.22, z_cp + 0.58, segs=24, mat_idx=1)
     add_cylinder_uv(bm_c, cp_u, cp_v, cp["r_inner"] - 0.42, z_cp, z_cp + 0.54, segs=24, mat_idx=8)
-    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_outer"] + 1.15, cp["r_outer"], z_cp - 0.18, z_cp + 0.04, segs=28, mat_idx=2)
+    _add_brick_ring(bm_c, cp_u, cp_v, cp["r_outer"] + 1.15, cp["r_outer"], z_cp - 0.32, z_cp + 0.04, segs=28, mat_idx=2)
 
     # 2 Triangular Hedged Planter Curbs flanking Chamfer Steps (ortho_block_b_0w28_uv)
     tri_n = [(-119.2, -51.8), (-113.5, -51.8), (-118.2, -47.2)]
@@ -465,7 +476,7 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
         zc = _tz(tri[0][0], tri[0][1], terrain_plane) + 0.06
         add_prism_uv(bm_c, tri, zc - 0.18, zc + 0.24, mat_idx=1)
 
-    # Park Benches (seated neatly in path-side alcoves) & Ornate Lamp Posts
+    # Park Benches (seated neatly in path-side alcoves) & Sleek 2.25m Victorian Lamp Posts
     for bu, bv, bth in (
         (-100.2, -47.3, 0.0),
         (-97.5, -51.1, math.pi),
@@ -476,15 +487,29 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
     ):
         _add_park_bench(bm_c, bu, bv, bth, terrain_plane)
     for lu, lv in (
-        (-101.8, -50.8), (-88.5, -50.8), (-94.8, -55.5),
+        (-103.5, -52.8), (-88.5, -50.8), (-94.8, -55.5),
         (-105.4, -36.5), (-87.2, -34.5), (-115.5, -47.6),
     ):
         _add_lamp_post(bm_c, lu, lv, terrain_plane)
 
-    # Terracotta red planter pots flanking Chamfer & Stair entrances
-    for pu, pv in ((-117.5, -55.0), (-114.0, -58.5), (-119.5, -38.5), (-97.2, -60.8)):
-        zp = _tz(pu, pv, terrain_plane) + 0.08
-        add_cylinder_uv(bm_c, pu, pv, 0.36, zp - 0.05, zp + 0.52, segs=10, mat_idx=1)
+    # Terracotta flowerpot rows flanking glass doorway atop marble chamfer landing (omh_011) + corner stair pots
+    bay_b = block_b_cfg["courtyard_geometry"]
+    ch_ou, ch_ov = bay_b["chamfer_portal_center_uv"]
+    z_land_top = _tz(-122.0, -56.0, terrain_plane) + float(block_b_cfg.get("plinth_offset_m", 0.58))
+    th_c = math.radians(-45.0)
+    pot_uvs = []
+    for sgn_p in (-1.0, 1.0):
+        for p_k in range(4):
+            lx_p = sgn_p * (2.35 + p_k * 0.52)
+            ly_p = 1.25
+            pu_p = ch_ou + lx_p * math.cos(th_c) - ly_p * math.sin(th_c)
+            pv_p = ch_ov + lx_p * math.sin(th_c) + ly_p * math.cos(th_c)
+            pot_uvs.append((pu_p, pv_p, z_land_top, p_k))
+            add_cylinder_uv(bm_c, pu_p, pv_p, 0.19, z_land_top - 0.03, z_land_top + 0.36, segs=8, mat_idx=1)
+    for pu, pv in ((-119.5, -38.5), (-97.2, -60.5)):
+        zp = _tz(pu, pv, terrain_plane) + 0.10
+        pot_uvs.append((pu, pv, zp, 0))
+        add_cylinder_uv(bm_c, pu, pv, 0.26, zp - 0.04, zp + 0.42, segs=8, mat_idx=1)
 
     # Block A-B Curved Barrel-Vaulted Teal Walkway Canopy
     _add_ab_curved_canopy(bm_c, ee_cfg["ab_canopy_uv"], terrain_plane)
@@ -534,24 +559,28 @@ def build_ee_courtyard(col_arch, col_land, mats, terrain_plane, ee_cfg, block_b_
         _add_boxwood_hedge_run(bm_fol, hu0, hu1, hv0, hv1, terrain_plane, h=0.58, w=0.50)
 
     # Tall slender tiered Araucaria pine in center of 3-ring brick planter
-    _add_araucaria_pine(bm_fol, cp_u, cp_v, r_base=1.35, h_tree=5.6, terrain_plane=terrain_plane)
+    _add_araucaria_pine(bm_fol, cp_u, cp_v, r_base=1.18, h_tree=5.4, terrain_plane=terrain_plane)
 
-    # Flower rings inside circular planter + terracotta pot shrub tops
+    # Flower rings inside circular planter + rose bushes atop triangular beds + terracotta pot foliage
     n_fl = 16
     for k in range(n_fl):
         ang = 2.0 * math.pi * k / float(n_fl)
         fu = cp_u + 3.2 * math.cos(ang)
         fv = cp_v + 3.2 * math.sin(ang)
-        add_cylinder_uv(bm_fol, fu, fv, 0.32, z_cp + 0.45, z_cp + 0.78, segs=6, mat_idx=2)
-    for pu, pv in ((-117.5, -55.0), (-114.0, -58.5), (-119.5, -38.5), (-97.2, -60.8)):
-        zp = _tz(pu, pv, terrain_plane) + 0.56
-        add_cylinder_uv(bm_fol, pu, pv, 0.44, zp - 0.10, zp + 0.55, segs=8, mat_idx=1)
+        add_cylinder_uv(bm_fol, fu, fv, 0.30, z_cp + 0.45, z_cp + 0.76, segs=6, mat_idx=2)
+    for pu, pv, z_p_base, pk_i in pot_uvs:
+        add_cylinder_uv(bm_fol, pu, pv, 0.21, z_p_base + 0.28, z_p_base + 0.72 + 0.03 * (pk_i % 2), segs=8, mat_idx=1)
+    for tri in (tri_n, tri_e):
+        cx_t = sum(p[0] for p in tri) / 3.0
+        cy_t = sum(p[1] for p in tri) / 3.0
+        zf = _tz(cx_t, cy_t, terrain_plane) + 0.80
+        add_cylinder_uv(bm_fol, cx_t, cy_t, 0.45, zf - 0.06, zf + 0.36, segs=7, mat_idx=2)
 
-    # Ornamental spherical topiary shrubs in lawn panels
+    # Ornamental spherical topiary shrubs strictly centered in lawn beds (clear of hedges, paths & benches!)
     for su, sv, sr in (
-        (-88.0, -54.0, 0.92), (-88.0, -40.5, 0.85), (-103.5, -31.5, 0.90),
-        (-103.5, -38.5, 0.85), (-114.5, -30.0, 0.88), (-102.0, -57.5, 0.80),
-        (-86.5, -50.5, 0.75), (-86.5, -30.5, 0.80),
+        (-88.0, -55.5, 0.88), (-88.0, -40.5, 0.85), (-103.5, -31.5, 0.85),
+        (-114.5, -30.5, 0.85), (-98.0, -56.0, 0.78), (-86.8, -32.0, 0.78),
+        (-114.5, -41.5, 0.78),
     ):
         _add_shrub_cluster(bm_fol, su, sv, sr, terrain_plane, mat_idx=1)
 

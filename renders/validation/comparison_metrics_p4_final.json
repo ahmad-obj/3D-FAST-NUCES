@@ -1,0 +1,656 @@
+{
+  "cam_b_fse2": {
+    "fit_rms_px": 80.5,
+    "fit_rms_pct_w": 2.096,
+    "eval_rms_px": 218.05,
+    "eval_rms_pct_w": 5.678,
+    "arch_masked_edges": {
+      "precision": 0.4836,
+      "recall": 0.3509,
+      "f1": 0.4067,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.4819,
+      "recall": 0.2859,
+      "f1": 0.3589,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Dome_drum_NE",
+        "obs": [
+          2050.0,
+          825.0
+        ],
+        "proj": [
+          1912.85,
+          918.57
+        ],
+        "err_px": 166.03,
+        "err_pct_w": 4.324
+      },
+      {
+        "name": "B_NStair_N_cornice",
+        "obs": [
+          3120.0,
+          1030.0
+        ],
+        "proj": [
+          2902.51,
+          887.79
+        ],
+        "err_px": 259.86,
+        "err_pct_w": 6.767
+      }
+    ],
+    "baseline_arch_f1": 0.3999,
+    "delta_arch_f1": 0.0068
+  },
+  "cam_b_px1_005": {
+    "fit_rms_px": 20.93,
+    "fit_rms_pct_w": 1.635,
+    "eval_rms_px": 27.03,
+    "eval_rms_pct_w": 2.112,
+    "arch_masked_edges": {
+      "precision": 0.4371,
+      "recall": 0.372,
+      "f1": 0.4019,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.4371,
+      "recall": 0.3495,
+      "f1": 0.3884,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Dome_apex",
+        "obs": [
+          645.0,
+          36.0
+        ],
+        "proj": [
+          637.79,
+          0.98
+        ],
+        "err_px": 35.76,
+        "err_pct_w": 2.793
+      },
+      {
+        "name": "B_Fount_Rim_NE",
+        "obs": [
+          645.0,
+          710.0
+        ],
+        "proj": [
+          668.28,
+          716.35
+        ],
+        "err_px": 24.13,
+        "err_pct_w": 1.885
+      },
+      {
+        "name": "B_Fount_Rim_SW",
+        "obs": [
+          645.0,
+          646.0
+        ],
+        "proj": [
+          627.81,
+          652.0
+        ],
+        "err_px": 18.2,
+        "err_pct_w": 1.422
+      }
+    ],
+    "baseline_arch_f1": 0.373,
+    "delta_arch_f1": 0.0289
+  },
+  "cam_b_3am_010": {
+    "fit_rms_px": 14.28,
+    "fit_rms_pct_w": 1.116,
+    "eval_rms_px": 26.7,
+    "eval_rms_pct_w": 2.086,
+    "arch_masked_edges": {
+      "precision": 0.6103,
+      "recall": 0.406,
+      "f1": 0.4876,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6103,
+      "recall": 0.382,
+      "f1": 0.4699,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Dome_apex",
+        "obs": [
+          606.0,
+          114.0
+        ],
+        "proj": [
+          622.64,
+          142.02
+        ],
+        "err_px": 32.59,
+        "err_pct_w": 2.546
+      },
+      {
+        "name": "B_NStair_S_base",
+        "obs": [
+          890.0,
+          495.0
+        ],
+        "proj": [
+          887.88,
+          521.38
+        ],
+        "err_px": 26.47,
+        "err_pct_w": 2.068
+      },
+      {
+        "name": "B_EStair_W_base",
+        "obs": [
+          215.0,
+          475.0
+        ],
+        "proj": [
+          231.42,
+          497.57
+        ],
+        "err_px": 27.91,
+        "err_pct_w": 2.18
+      },
+      {
+        "name": "B_Ch_Portal_base_N",
+        "obs": [
+          694.0,
+          464.0
+        ],
+        "proj": [
+          678.13,
+          456.45
+        ],
+        "err_px": 17.58,
+        "err_pct_w": 1.373
+      }
+    ],
+    "baseline_arch_f1": 0.4705,
+    "delta_arch_f1": 0.0171
+  },
+  "cam_b_6p8_009": {
+    "fit_rms_px": 12.72,
+    "fit_rms_pct_w": 1.489,
+    "eval_rms_px": 21.48,
+    "eval_rms_pct_w": 2.515,
+    "arch_masked_edges": {
+      "precision": 0.6824,
+      "recall": 0.3971,
+      "f1": 0.502,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6824,
+      "recall": 0.3898,
+      "f1": 0.4962,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Dome_apex",
+        "obs": [
+          434.0,
+          108.0
+        ],
+        "proj": [
+          435.96,
+          96.55
+        ],
+        "err_px": 11.62,
+        "err_pct_w": 1.36
+      },
+      {
+        "name": "B_Ch_Portal_N_cornice",
+        "obs": [
+          492.0,
+          162.0
+        ],
+        "proj": [
+          482.84,
+          143.96
+        ],
+        "err_px": 20.23,
+        "err_pct_w": 2.369
+      },
+      {
+        "name": "B_Ch_Portal_E_cornice",
+        "obs": [
+          378.0,
+          162.0
+        ],
+        "proj": [
+          388.64,
+          144.55
+        ],
+        "err_px": 20.44,
+        "err_pct_w": 2.393
+      },
+      {
+        "name": "B_Fount_apex",
+        "obs": [
+          424.0,
+          276.0
+        ],
+        "proj": [
+          425.81,
+          246.32
+        ],
+        "err_px": 29.73,
+        "err_pct_w": 3.481
+      }
+    ],
+    "baseline_arch_f1": 0.5147,
+    "delta_arch_f1": -0.0127
+  },
+  "cam_b_0w_028": {
+    "fit_rms_px": 28.14,
+    "fit_rms_pct_w": 4.397,
+    "eval_rms_px": 67.11,
+    "eval_rms_pct_w": 10.486,
+    "arch_masked_edges": {
+      "precision": 0.5381,
+      "recall": 0.5219,
+      "f1": 0.5299,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5395,
+      "recall": 0.5169,
+      "f1": 0.528,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Ch_Portal_Crown_E",
+        "obs": [
+          448.0,
+          66.0
+        ],
+        "proj": [
+          452.69,
+          60.4
+        ],
+        "err_px": 7.31,
+        "err_pct_w": 1.141
+      },
+      {
+        "name": "B_Fount_Rim_NE",
+        "obs": [
+          352.0,
+          342.0
+        ],
+        "proj": [
+          306.88,
+          256.35
+        ],
+        "err_px": 96.81,
+        "err_pct_w": 15.126
+      },
+      {
+        "name": "B_Fount_Rim_SW",
+        "obs": [
+          315.0,
+          276.0
+        ],
+        "proj": [
+          362.21,
+          232.91
+        ],
+        "err_px": 63.92,
+        "err_pct_w": 9.988
+      }
+    ],
+    "baseline_arch_f1": 0.5528,
+    "delta_arch_f1": -0.0229
+  },
+  "cam_b_west_04": {
+    "fit_rms_px": 26.6,
+    "fit_rms_pct_w": 3.115,
+    "eval_rms_px": 12.34,
+    "eval_rms_pct_w": 1.445,
+    "arch_masked_edges": {
+      "precision": 0.4806,
+      "recall": 0.0774,
+      "f1": 0.1334,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.4806,
+      "recall": 0.0774,
+      "f1": 0.1334,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Ch_Portal_N_cornice",
+        "obs": [
+          526.0,
+          232.0
+        ],
+        "proj": [
+          511.28,
+          222.94
+        ],
+        "err_px": 17.28,
+        "err_pct_w": 2.024
+      },
+      {
+        "name": "B_BC_Bridge_roof_W",
+        "obs": [
+          392.0,
+          415.0
+        ],
+        "proj": [
+          394.48,
+          414.93
+        ],
+        "err_px": 2.48,
+        "err_pct_w": 0.291
+      }
+    ],
+    "baseline_arch_f1": 0.0891,
+    "delta_arch_f1": 0.0443
+  },
+  "cam_b_solar_008": {
+    "fit_rms_px": 10.84,
+    "fit_rms_pct_w": 1.693,
+    "eval_rms_px": 118.47,
+    "eval_rms_pct_w": 18.51,
+    "arch_masked_edges": {
+      "precision": 0.7772,
+      "recall": 0.4031,
+      "f1": 0.5308,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.7772,
+      "recall": 0.4031,
+      "f1": 0.5308,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Fount_apex",
+        "obs": [
+          390.0,
+          128.0
+        ],
+        "proj": [
+          359.72,
+          248.47
+        ],
+        "err_px": 124.22,
+        "err_pct_w": 19.41
+      },
+      {
+        "name": "B_Domelet_North_apex",
+        "obs": [
+          278.0,
+          125.0
+        ],
+        "proj": [
+          280.89,
+          146.24
+        ],
+        "err_px": 21.44,
+        "err_pct_w": 3.35
+      },
+      {
+        "name": "B_Planter_E",
+        "obs": [
+          398.0,
+          74.0
+        ],
+        "proj": [
+          446.52,
+          228.46
+        ],
+        "err_px": 161.9,
+        "err_pct_w": 25.298
+      }
+    ],
+    "baseline_arch_f1": 0.5054,
+    "delta_arch_f1": 0.0254
+  },
+  "cam_b_0w_b15": {
+    "fit_rms_px": 40.62,
+    "fit_rms_pct_w": 6.347,
+    "eval_rms_px": 52.08,
+    "eval_rms_pct_w": 8.137,
+    "arch_masked_edges": {
+      "precision": 0.3991,
+      "recall": 0.5392,
+      "f1": 0.4587,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.3991,
+      "recall": 0.3553,
+      "f1": 0.3759,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_NStair_N_L1",
+        "obs": [
+          215.0,
+          292.0
+        ],
+        "proj": [
+          279.43,
+          301.45
+        ],
+        "err_px": 65.12,
+        "err_pct_w": 10.175
+      },
+      {
+        "name": "B_Corner_NE_North_L1",
+        "obs": [
+          320.0,
+          240.0
+        ],
+        "proj": [
+          354.25,
+          243.25
+        ],
+        "err_px": 34.4,
+        "err_pct_w": 5.376
+      }
+    ],
+    "baseline_arch_f1": 0.4541,
+    "delta_arch_f1": 0.0046
+  },
+  "cam_b_omh_010": {
+    "fit_rms_px": 9.4,
+    "fit_rms_pct_w": 1.469,
+    "eval_rms_px": 16.07,
+    "eval_rms_pct_w": 2.51,
+    "arch_masked_edges": {
+      "precision": 0.713,
+      "recall": 0.4115,
+      "f1": 0.5219,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.7079,
+      "recall": 0.4123,
+      "f1": 0.5211,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Fount_Rim_NE",
+        "obs": [
+          380.0,
+          222.0
+        ],
+        "proj": [
+          374.49,
+          216.03
+        ],
+        "err_px": 8.12,
+        "err_pct_w": 1.269
+      },
+      {
+        "name": "B_Fount_Rim_SW",
+        "obs": [
+          490.0,
+          222.0
+        ],
+        "proj": [
+          488.85,
+          200.82
+        ],
+        "err_px": 21.22,
+        "err_pct_w": 3.315
+      }
+    ],
+    "baseline_arch_f1": 0.5325,
+    "delta_arch_f1": -0.0106
+  },
+  "cam_b_p2_omh_011": {
+    "fit_rms_px": 12.75,
+    "fit_rms_pct_w": 1.992,
+    "eval_rms_px": 12.11,
+    "eval_rms_pct_w": 1.892,
+    "arch_masked_edges": {
+      "precision": 0.5256,
+      "recall": 0.195,
+      "f1": 0.2845,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5221,
+      "recall": 0.1967,
+      "f1": 0.2857,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Ch_Portal_L1_E",
+        "obs": [
+          278.0,
+          86.0
+        ],
+        "proj": [
+          283.52,
+          89.17
+        ],
+        "err_px": 6.36,
+        "err_pct_w": 0.994
+      },
+      {
+        "name": "B_Ch_Portal_L1_N",
+        "obs": [
+          555.0,
+          58.0
+        ],
+        "proj": [
+          539.75,
+          62.49
+        ],
+        "err_px": 15.9,
+        "err_pct_w": 2.484
+      }
+    ],
+    "baseline_arch_f1": 0.3028,
+    "delta_arch_f1": -0.0183
+  },
+  "cam_b_p2_0w_011": {
+    "fit_rms_px": 32.67,
+    "fit_rms_pct_w": 5.104,
+    "eval_rms_px": 74.77,
+    "eval_rms_pct_w": 11.683,
+    "arch_masked_edges": {
+      "precision": 0.4005,
+      "recall": 0.4329,
+      "f1": 0.416,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.3949,
+      "recall": 0.4047,
+      "f1": 0.3997,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Domelet_North_apex",
+        "obs": [
+          418.0,
+          16.0
+        ],
+        "proj": [
+          413.8,
+          19.57
+        ],
+        "err_px": 5.52,
+        "err_pct_w": 0.862
+      },
+      {
+        "name": "A_SE_corner_roof",
+        "obs": [
+          465.0,
+          62.0
+        ],
+        "proj": [
+          431.58,
+          -38.18
+        ],
+        "err_px": 105.6,
+        "err_pct_w": 16.501
+      }
+    ],
+    "baseline_arch_f1": 0.434,
+    "delta_arch_f1": -0.018
+  },
+  "cam_b_p2_solar_007": {
+    "fit_rms_px": 34.92,
+    "fit_rms_pct_w": 5.456,
+    "eval_rms_px": 23.97,
+    "eval_rms_pct_w": 3.745,
+    "arch_masked_edges": {
+      "precision": 0.4411,
+      "recall": 0.5143,
+      "f1": 0.4749,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.4334,
+      "recall": 0.4963,
+      "f1": 0.4627,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "A_SE_glass_wrap_bot",
+        "obs": [
+          472.0,
+          148.0
+        ],
+        "proj": [
+          476.97,
+          171.45
+        ],
+        "err_px": 23.97,
+        "err_pct_w": 3.745
+      }
+    ],
+    "baseline_arch_f1": 0.4341,
+    "delta_arch_f1": 0.0408
+  }
+}

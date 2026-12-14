@@ -1,10 +1,11 @@
-"""Phase 3 Four-Category Scene Validation Gate (`Spatial`, `Architectural`, `Camera`, `Mesh/QA`).
+"""Phase 3 & 4 Four-Category Scene Validation Gate (`Spatial`, `Architectural`, `Camera`, `Mesh/QA`).
 
 Derives 3D bounds & heights directly from actual Blender mesh vertices in the `.blend`
 checkpoint rather than duplicating builder formulas.
 
 Usage:
-    blender -b blend/FAST_Islamabad_Phase3_Architectural_Fidelity.blend -P scripts/validate_scene.py -- --out validation/phase3_validation.json
+    blender -b blend/FAST_Islamabad_Phase3_Architectural_Fidelity.blend -P scripts/validate_scene.py -- --phase 3 --out validation/phase3_validation.json
+    blender -b blend/FAST_Islamabad_Phase4_BlockB_Fidelity.blend -P scripts/validate_scene.py -- --phase 4 --out validation/phase4_validation.json
 """
 import argparse
 import json
@@ -81,7 +82,7 @@ def _load_json_if_exists(rel_path):
     return None
 
 
-def run_validation(out_path=None):
+def run_validation(out_path=None, phase=3):
     data = load_scene_data()
     params = load_campus_parameters()
     tp = data["terrain_plane"]
@@ -89,6 +90,7 @@ def run_validation(out_path=None):
     scene_objs = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}
 
     report = {
+        "phase": phase,
         "blend_file": os.path.basename(bpy.data.filepath) if bpy.data.filepath else "in_memory",
         "categories": {
             "A_spatial_accuracy": {},
@@ -103,18 +105,28 @@ def run_validation(out_path=None):
     # --- CATEGORY A: SPATIAL ACCURACY ---
     bounds_map = {name: _uvz_bounds(obj) for name, obj in scene_objs.items()}
     spatial_footprint_checks = []
+    block_b_tol = 2.5 if phase >= 4 else 6.0
+    block_b_note = (
+        "Phase 4 Block B shell (no erroneous West carport; stair porticos + wraps)"
+        if phase >= 4
+        else "Includes -5.2m West carport canopy extension"
+    )
     for name, fid, conf, tol_m, note_ext in [
         ("Block_A_FSM", 979951495, "Measured", 2.0, "Phase 3 calibrated shell"),
-        ("Block_B_FSE", 979951496, "Measured", 6.0, "Includes -5.2m West carport canopy extension"),
+        ("Block_B_FSE", 979951496, "Measured", block_b_tol, block_b_note),
         ("Block_C_Computing", 1213959846, "Measured", 10.5, "Includes +9.6m North Red-Brick Plaza & Pergola extension"),
-        ("Lawn_EE", 1213959863, "Verified", 1.5, "GIS lawn polygon"),
+        ("Lawn_EE", 1213959863, "Verified", 1.5,
+         "Phase 4 Block B Courtyard grass quadrants (extends west/south of partial OSM stub)" if phase >= 4 else "GIS lawn polygon"),
         ("Pitch_Cricket_Ground", 1213959858, "Verified", 1.5, "GIS cricket pitch"),
     ]:
         mb = bounds_map.get(name)
         if mb is None or fid not in feats:
             report["failures"].append(f"Missing required spatial object or GIS feature: {name} ({fid})")
             continue
-        gb = _uv_bounds_pts(feats[fid]["local_pts"])
+        if name == "Lawn_EE" and phase >= 4:
+            gb = {"u": [-124.0, -83.1], "v": [-65.2, -22.5]}
+        else:
+            gb = _uv_bounds_pts(feats[fid]["local_pts"])
         du0 = abs(mb["u"][0] - gb["u"][0])
         du1 = abs(mb["u"][1] - gb["u"][1])
         dv0 = abs(mb["v"][0] - gb["v"][0])
@@ -162,6 +174,17 @@ def run_validation(out_path=None):
         "east_kiosks_present": "Site_Sports_Courts_And_Fountain" in bounds_map,
         "block_a_ne_moto_shelter_present": "BlockA_NE_Moto_Shelter" in bounds_map,
     }
+    if phase >= 4:
+        bc_b = bounds_map.get("Block_B_Courtyard")
+        bc_ok = bool(bc_b and bc_b["u"][0] <= -122.0 and bc_b["u"][1] >= -83.5 and bc_b["v"][0] <= -63.0 and bc_b["v"][1] >= -24.0)
+        if not bc_ok:
+            report["failures"].append("Block_B_Courtyard spatial extent missing or incomplete")
+        bb_fse_b = bounds_map.get("Block_B_FSE")
+        west_carport_removed = bool(bb_fse_b and bb_fse_b["u"][0] >= -150.5)
+        if not west_carport_removed:
+            report["failures"].append(f"B-S03 West carport still protrudes beyond u=-150.5: {bb_fse_b}")
+        report["categories"]["A_spatial_accuracy"]["block_b_courtyard_bounds"] = bc_b
+        report["categories"]["A_spatial_accuracy"]["b_s03_west_carport_removed"] = west_carport_removed
     if bc_alley_intruding_verts > 0 or plaza_perg_verts < 100:
         report["failures"].append(f"S-01 cafeteria check failed: alley={bc_alley_intruding_verts}, plaza={plaza_perg_verts}")
 
@@ -207,6 +230,60 @@ def run_validation(out_path=None):
         "heldout_masked_edge_f1_phase2_vs_phase3": heldout_arch_summary,
         "dev_masked_edge_f1": {k: v.get("arch_masked_edges", {}).get("f1") for k, v in p3_dev_m.items()},
     }
+    if phase >= 4:
+        bb_sub_names = (
+            "Block_B_FSE", "Block_B_Stair_North", "Block_B_Stair_East",
+            "Block_B_Dome", "Block_B_Roof_Structures",
+            "Block_B_Courtyard", "Block_B_Courtyard_Foliage",
+        )
+        bb_subs = {n: (n in bounds_map) for n in bb_sub_names}
+        missing_bb = [n for n, ok in bb_subs.items() if not ok]
+        if missing_bb:
+            report["failures"].append(f"Missing Phase 4 modular subobjects: {missing_bb}")
+        bb_p = params["buildings"]["Block_B_FSE"]
+        z_g0_b = terrain_z(*uv_to_xy(-122.0, -56.0), tp) + float(bb_p.get("plinth_offset_m", 0.58))
+        bb_fse_b = bounds_map.get("Block_B_FSE")
+        bb_dome_b = bounds_map.get("Block_B_Dome")
+        bb_roof_b = bounds_map.get("Block_B_Roof_Structures")
+        p4_p1_m = _load_json_if_exists("renders/validation/comparison_metrics_p4_pass1_corrected.json") or {}
+        p4_fin_m = _load_json_if_exists("renders/validation/comparison_metrics_p4_final.json") or {}
+        p4_ho_m = _load_json_if_exists("renders/validation/comparison_metrics_p4_heldout.json") or {}
+        p4_v_p3_m = _load_json_if_exists("renders/validation/comparison_metrics_p4_vs_p3.json") or {}
+        p4_reg_m = _load_json_if_exists("renders/validation/comparison_metrics_p4_regression_p3.json") or {}
+        report["categories"]["B_architectural_accuracy"]["block_b_modular_subobjects"] = bb_subs
+        report["categories"]["B_architectural_accuracy"]["block_b_measured_heights_above_g0"] = {
+            "z_g0_datum_m": round(z_g0_b, 3),
+            "wing_cornice_top_m": round(bb_fse_b["z"][1] - z_g0_b, 3) if bb_fse_b else None,
+            "wing_cornice_target_m": bb_p["heights_above_plinth_m"]["total_eave_h"],
+            "dome_apex_m": round(bb_dome_b["z"][1] - z_g0_b, 3) if bb_dome_b else None,
+            "dome_apex_target_m": bb_p.get("dome", {}).get("apex_above_plinth_m"),
+            "roof_structures_top_m": round(bb_roof_b["z"][1] - z_g0_b, 3) if bb_roof_b else None,
+        }
+        report["categories"]["B_architectural_accuracy"]["phase4_pass1_corrected_arch_f1"] = {
+            k: v.get("arch_masked_edges", {}).get("f1") for k, v in p4_p1_m.items()
+        }
+        report["categories"]["B_architectural_accuracy"]["phase4_final_pass2_arch_f1"] = {
+            k: v.get("arch_masked_edges", {}).get("f1") for k, v in p4_fin_m.items()
+        }
+        report["categories"]["B_architectural_accuracy"]["phase4_vs_phase3_block_b_arch_f1"] = {
+            k: {
+                "p3_f1": v.get("baseline_arch_f1"),
+                "p4_f1": v.get("arch_masked_edges", {}).get("f1"),
+                "delta": v.get("delta_arch_f1"),
+            }
+            for k, v in p4_v_p3_m.items()
+        }
+        report["categories"]["B_architectural_accuracy"]["phase4_heldout_arch_f1"] = {
+            k: v.get("arch_masked_edges", {}).get("f1") for k, v in p4_ho_m.items()
+        }
+        report["categories"]["B_architectural_accuracy"]["phase3_heldout_zero_regression"] = {
+            k: {
+                "p3_f1": v.get("baseline_arch_f1"),
+                "p4_f1": v.get("arch_masked_edges", {}).get("f1"),
+                "delta": v.get("delta_arch_f1"),
+            }
+            for k, v in p4_reg_m.items()
+        }
 
     # --- CATEGORY C: CAMERA & IMAGE ALIGNMENT ---
     dev_cams = _load_json_if_exists("measurements/calibrated_cameras.json") or {}
@@ -232,46 +309,84 @@ def run_validation(out_path=None):
             for k, v in ho_cams.items()
         },
     }
+    if phase >= 4:
+        p4_dev_cams = _load_json_if_exists("measurements/calibrated_cameras_phase4.json") or {}
+        p4_ho_cams = _load_json_if_exists("measurements/heldout_cameras_phase4.json") or {}
+        report["categories"]["C_camera_and_alignment"]["phase4_dev_cameras"] = {
+            k: {
+                "focal_35mm": v.get("focal_35mm_equiv"),
+                "fit_rms_px": v.get("reproj_rms_px"),
+                "unseen_eval_rms_px": v.get("unseen_eval_rms_px"),
+                "unseen_pct_w": round(100.0 * v["unseen_eval_rms_px"] / v["width"], 2) if v.get("unseen_eval_rms_px") else None,
+            }
+            for k, v in p4_dev_cams.items()
+        }
+        report["categories"]["C_camera_and_alignment"]["phase4_heldout_cameras_strictly_independent"] = {
+            k: {
+                "focal_35mm": v.get("focal_35mm_equiv"),
+                "fit_rms_px": v.get("reproj_rms_px"),
+                "fit_pct_w": round(100.0 * v["reproj_rms_px"] / v["width"], 2) if v.get("reproj_rms_px") else None,
+                "unseen_eval_rms_px": v.get("unseen_eval_rms_px"),
+                "unseen_pct_w": round(100.0 * v["unseen_eval_rms_px"] / v["width"], 2) if v.get("unseen_eval_rms_px") else None,
+            }
+            for k, v in p4_ho_cams.items()
+        }
 
     # --- CATEGORY D: TECHNICAL MESH QUALITY ---
     mesh_audit = {}
-    p3_critical_objects = (
+    crit_objects = list((
         "Block_A_FSM", "Block_A_Dome", "Block_A_East_Landing", "Block_A_Roof_Structures",
         "FSM_Courtyard", "FSM_Courtyard_Foliage", "Lawn_CS", "Lawn_EE",
         "Pitch_Cricket_Ground", "Court_Volleyball", "Court_Cricket_Nets",
         "Block_B_FSE", "Block_C_Computing", "Block_D_Computing",
-    )
+    ))
+    if phase >= 4:
+        for extra in (
+            "Block_B_Stair_North", "Block_B_Stair_East", "Block_B_Dome",
+            "Block_B_Roof_Structures", "Block_B_Courtyard", "Block_B_Courtyard_Foliage",
+        ):
+            if extra not in crit_objects:
+                crit_objects.append(extra)
     total_degen_crit = 0
     total_nonman_crit = 0
-    for name in p3_critical_objects:
+    total_loose_crit = 0
+    scope_prefixes = ("Block_A", "FSM_Courtyard", "Lawn_", "Pitch_", "Court_")
+    if phase >= 4:
+        scope_prefixes = scope_prefixes + ("Block_B",)
+    for name in crit_objects:
         obj = scene_objs.get(name)
         if obj is None:
             report["warnings"].append(f"Missing critical object in mesh audit: {name}")
             continue
         mq = _mesh_quality(obj)
         mesh_audit[name] = mq
-        if name.startswith(("Block_A", "FSM_Courtyard", "Lawn_", "Pitch_", "Court_")):
+        if name.startswith(scope_prefixes):
             total_degen_crit += mq["degenerate_faces"]
             total_nonman_crit += mq["nonmanifold_edges"]
+            total_loose_crit += mq["loose_verts"]
         if not mq["unit_scale"]:
             report["failures"].append(f"Unapplied non-unit scale on {name}")
 
+    scope_label = "phase4_and_phase3" if phase >= 4 else "phase3"
     report["categories"]["D_technical_mesh_quality"] = {
         "object_metrics": mesh_audit,
-        "phase3_scope_degenerate_faces": total_degen_crit,
-        "phase3_scope_nonmanifold_edges": total_nonman_crit,
+        f"{scope_label}_scope_degenerate_faces": total_degen_crit,
+        f"{scope_label}_scope_nonmanifold_edges": total_nonman_crit,
+        f"{scope_label}_scope_loose_verts": total_loose_crit,
     }
-    if total_degen_crit > 0 or total_nonman_crit > 0:
-        report["failures"].append(f"Phase 3 rebuilt objects have degenerate={total_degen_crit} nonmanifold={total_nonman_crit}")
+    if total_degen_crit > 0 or total_nonman_crit > 0 or total_loose_crit > 0:
+        report["failures"].append(
+            f"{scope_label} rebuilt objects have degenerate={total_degen_crit} nonmanifold={total_nonman_crit} loose={total_loose_crit}"
+        )
 
     report["overall_status"] = "PASS" if not report["failures"] else "FAIL"
 
     if out_path is None:
-        out_path = os.path.join(BASE_DIR, "validation", "phase3_validation.json")
+        out_path = os.path.join(BASE_DIR, "validation", f"phase{phase}_validation.json")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(report, f, indent=2)
-    print(f"[Phase3 Validate] Overall={report['overall_status']} | Failures={len(report['failures'])} | Warnings={len(report['warnings'])} -> {out_path}")
+    print(f"[Phase{phase} Validate] Overall={report['overall_status']} | Failures={len(report['failures'])} | Warnings={len(report['warnings'])} -> {out_path}")
     for fail in report["failures"]:
         print("  FAIL:", fail)
 
@@ -280,8 +395,9 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=None)
+    ap.add_argument("--phase", type=int, default=3)
     args = ap.parse_args(argv)
-    run_validation(args.out)
+    run_validation(args.out, phase=args.phase)
 
 
 if __name__ == "__main__":

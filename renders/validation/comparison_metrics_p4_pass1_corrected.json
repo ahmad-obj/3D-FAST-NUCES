@@ -1,0 +1,83 @@
+{
+  "cam_b_west_04": {
+    "fit_rms_px": 21.74,
+    "fit_rms_pct_w": 2.546,
+    "eval_rms_px": 5.34,
+    "eval_rms_pct_w": 0.625,
+    "arch_masked_edges": {
+      "precision": 0.5463,
+      "recall": 0.0482,
+      "f1": 0.0886,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5359,
+      "recall": 0.0482,
+      "f1": 0.0885,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "B_Ch_Portal_N_cornice",
+        "obs": [
+          526.0,
+          232.0
+        ],
+        "proj": [
+          519.32,
+          228.56
+        ],
+        "err_px": 7.51,
+        "err_pct_w": 0.88
+      },
+      {
+        "name": "B_BC_Bridge_roof_W",
+        "obs": [
+          392.0,
+          415.0
+        ],
+        "proj": [
+          392.32,
+          414.32
+        ],
+        "err_px": 0.75,
+        "err_pct_w": 0.088
+      }
+    ],
+    "baseline_arch_f1": 0.0832,
+    "delta_arch_f1": 0.0054
+  },
+  "cam_b_p2_solar_007": {
+    "fit_rms_px": 36.57,
+    "fit_rms_pct_w": 5.714,
+    "eval_rms_px": 19.85,
+    "eval_rms_pct_w": 3.102,
+    "arch_masked_edges": {
+      "precision": 0.4329,
+      "recall": 0.4351,
+      "f1": 0.434,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.4288,
+      "recall": 0.4204,
+      "f1": 0.4245,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "A_SE_glass_wrap_bot",
+        "obs": [
+          472.0,
+          148.0
+        ],
+        "proj": [
+          476.84,
+          167.25
+        ],
+        "err_px": 19.85,
+        "err_pct_w": 3.101
+      }
+    ]
+  }
+}

@@ -20,7 +20,7 @@ CAL_P4_PATH = os.path.join(BASE_DIR, "measurements", "calibrated_cameras_phase4.
 MESH_LM_P4_PATH = os.path.join(BASE_DIR, "validation", "mesh_landmarks_phase4.json")
 
 
-def solve_camera_pnp_lsq(pts3d, pts2d, w, h, f_init, optimize_focal=True):
+def solve_camera_pnp_lsq(pts3d, pts2d, w, h, f_init, optimize_focal=True, min_cam_z=1.1, max_cam_z=220.0):
     """PnP + bounded soft-L1 least-squares focal & pose solver with wide FOV bounds."""
     cx, cy = w * 0.5, h * 0.5
     best = None
@@ -53,15 +53,15 @@ def solve_camera_pnp_lsq(pts3d, pts2d, w, h, f_init, optimize_focal=True):
     _, rv0, tv0, fl0 = best
     R0, _ = cv2.Rodrigues(rv0)
     cw0 = -(R0.T @ tv0)
-    cw0[2] = max(1.2, float(cw0[2]))
+    cw0[2] = min(max_cam_z - 0.1, max(min_cam_z + 0.05, float(cw0[2])))
     if optimize_focal:
         f_lo = math.log(min(0.32 * w, fl0 * 0.85))
         f_hi = math.log(max(3.20 * w, fl0 * 1.15))
         x0 = np.concatenate([rv0, cw0, [math.log(fl0)]])
         lo = np.concatenate([rv0 - 1.2, cw0 - 120.0, [f_lo]])
         hi = np.concatenate([rv0 + 1.2, cw0 + 120.0, [f_hi]])
-        lo[5] = 1.1  # never allow camera underground
-        hi[5] = 220.0
+        lo[5] = min_cam_z  # never allow camera underground
+        hi[5] = max_cam_z
         def _res(x):
             Rm, _ = cv2.Rodrigues(x[:3])
             tv_x = -(Rm @ x[3:6])
@@ -86,20 +86,21 @@ def main():
     dev_specs = {
         "cam_b_fse2": {
             "image": "references/images/official/fse-photo-2.webp",
-            "f_init": 3400.0,
+            "f_init": 4800.0,
+            "min_cam_z": 4.2,
+            "max_cam_z": 9.5,
             "fit": {
-                "B_Ch_Portal_N_cornice": (2265.0, 1185.0),
-                "B_Ch_Portal_E_cornice": (1380.0, 1230.0),
-                "B_Ch_Portal_Crown_N":   (2115.0, 1152.0),
-                "B_Ch_Portal_Crown_E":   (1472.0, 1188.0),
-                "B_Ch_Portal_base_E":    (1405.0, 2145.0),
-                "B_NStair_S_cornice":    (2505.0, 812.0),
-                "B_NStair_S_base":       (2485.0, 2145.0),
+                "B_Ch_Portal_N_cornice": (2250.0, 1188.0),
+                "B_Ch_Portal_E_cornice": (1375.0, 1228.0),
+                "B_Ch_Portal_Crown_N":   (2165.0, 1192.0),
+                "B_Ch_Portal_Crown_E":   (1485.0, 1228.0),
+                "B_Dome_apex":           (2015.0, 598.0),
+                "B_E_Wing_mid_L1":       (460.0, 1535.0),
+                "B_NStair_S_cornice":    (2570.0, 975.0),
             },
             "eval": {
-                "B_Dome_apex":           (2015.0, 598.0),
                 "B_Dome_drum_NE":        (2050.0, 825.0),
-                "B_Ch_Portal_base_N":    (2170.0, 2145.0),
+                "B_NStair_N_cornice":    (3120.0, 1030.0),
             },
         },
         "cam_b_px1_005": {
@@ -181,54 +182,58 @@ def main():
         },
         "cam_b_west_04": {
             "image": "references/images/p4_extract/6p8_west_04_t425.0.jpg",
-            "f_init": 580.0,
+            "f_init": 680.0,
+            "min_cam_z": 37.5,
             "fit": {
-                "B_Corner_SE_roof":      (175.0, 396.0),
-                "B_Domelet_SE_apex":     (192.0, 366.0),
-                "B_Corner_NE_East_roof": (486.0, 398.0),
-                "B_Domelet_East_apex":   (495.0, 366.0),
-                "B_NStair_S_cornice":    (642.0, 232.0),
-                "B_NStair_N_cornice":    (698.0, 228.0),
+                "B_Corner_SE_roof":      (166.0, 424.0),
+                "B_Domelet_SE_apex":     (188.0, 376.0),
+                "B_Corner_NE_East_roof": (488.0, 412.0),
+                "B_Domelet_East_apex":   (495.0, 368.0),
+                "B_NStair_S_cornice":    (636.0, 224.0),
+                "B_NStair_N_cornice":    (698.0, 224.0),
+                "B_Dome_apex":           (500.0, 192.0),
                 "B_Fount_apex":          (633.0, 344.0),
             },
             "eval": {
-                "B_Dome_apex":           (502.0, 190.0),
-                "B_Ch_Portal_N_cornice": (592.0, 240.0),
+                "B_Ch_Portal_N_cornice": (526.0, 232.0),
+                "B_BC_Bridge_roof_W":    (392.0, 415.0),
             },
         },
         "cam_b_solar_008": {
             "image": "references/images/solar_bq/f_008.jpg",
             "f_init": 620.0,
             "fit": {
-                "B_Corner_SW_roof":      (122.0, 310.0),
+                "B_Corner_SW_roof":      (124.0, 304.0),
                 "B_Corner_SW_base":      (132.0, 344.0),
-                "B_Corner_SE_roof":      (498.0, 294.0),
-                "B_Corner_SE_base":      (484.0, 336.0),
-                "B_Corner_NE_East_roof": (502.0, 228.0),
-                "B_Pavilion_SW_apex":    (228.0, 246.0),
-                "B_Fount_apex":          (388.0, 134.0),
+                "B_Corner_SE_roof":      (500.0, 286.0),
+                "B_Corner_SE_base":      (494.0, 342.0),
+                "B_Corner_NE_East_roof": (502.0, 224.0),
+                "B_Dome_apex":           (285.0, 192.0),
+                "A_Dome_apex":           (282.0, 56.0),
+                "B_BC_Bridge_roof_W":    (506.0, 254.0),
             },
             "eval": {
-                "B_Dome_apex":           (285.0, 192.0),
-                "B_Planter_E":           (416.0, 96.0),
-                "B_BC_Bridge_roof_W":    (510.0, 260.0),
+                "B_Fount_apex":          (390.0, 128.0),
+                "B_Domelet_North_apex":  (278.0, 125.0),
+                "B_Planter_E":           (398.0, 74.0),
             },
         },
         "cam_b_0w_b15": {
             "image": "references/images/p4_extract/0w_b_15_t065.0.jpg",
             "f_init": 520.0,
             "fit": {
-                "B_NStair_S_cornice":     (122.0, 212.0),
-                "B_NStair_N_cornice":     (228.0, 218.0),
-                "B_Corner_NE_North_roof": (340.0, 202.0),
-                "B_Domelet_North_apex":   (336.0, 174.0),
-                "A_SE_corner_roof":       (455.0, 128.0),
-                "A_SE_glass_wrap_bot":    (460.0, 232.0),
-                "A_SE_corner_base":       (466.0, 344.0),
-                "A_Pav_S_eave":           (562.0, 108.0),
+                "B_NStair_S_cornice":     (112.0, 206.0),
+                "B_NStair_N_cornice":     (218.0, 212.0),
+                "B_Corner_NE_North_roof": (322.0, 195.0),
+                "B_Domelet_North_apex":   (328.0, 180.0),
+                "A_SE_corner_roof":       (460.0, 122.0),
+                "A_SE_glass_wrap_bot":    (462.0, 232.0),
+                "A_SE_corner_base":       (468.0, 344.0),
+                "B_N_EndBay_E_L1":        (285.0, 236.0),
             },
             "eval": {
-                "A_SW_corner_roof":       (286.0, 142.0),
+                "B_NStair_N_L1":          (215.0, 292.0),
+                "B_Corner_NE_North_L1":   (320.0, 240.0),
             },
         },
         "cam_b_omh_010": {
@@ -247,6 +252,64 @@ def main():
                 "B_Fount_Rim_SW":        (490.0, 222.0),
             },
         },
+        "cam_b_p2_omh_011": {
+            "image": "references/images/walk_omh/f_011.jpg",
+            "f_init": 520.0,
+            "min_cam_z": 3.4,
+            "fit": {
+                "B_Ch_Portal_base_E":    (276.0, 252.0),
+                "B_Ch_Portal_base_N":    (582.0, 232.0),
+                "B_Ch_Portal_L2_E":      (278.0, 8.0),
+                "B_Ch_Door_bot_E":       (378.0, 250.0),
+                "B_Ch_Door_bot_N":       (494.0, 244.0),
+                "B_Ch_Door_top_E":       (350.0, 34.0),
+                "B_Ch_Door_top_N":       (470.0, 24.0),
+            },
+            "eval": {
+                "B_Ch_Portal_L1_E":      (278.0, 86.0),
+                "B_Ch_Portal_L1_N":      (555.0, 58.0),
+            },
+        },
+        "cam_b_p2_0w_011": {
+            "image": "references/images/tour_0w/f_011.jpg",
+            "f_init": 480.0,
+            "min_cam_z": 3.4,
+            "max_cam_z": 6.5,
+            "fit": {
+                "B_NStair_S_cornice":    (205.0, 38.0),
+                "B_NStair_N_cornice":    (295.0, 54.0),
+                "B_NStair_S_L1":         (215.0, 165.0),
+                "B_NStair_N_L1":         (298.0, 175.0),
+                "B_NStair_N_base":       (298.0, 336.0),
+                "B_Corner_NE_North_roof":(388.0, 28.0),
+                "B_N_EndBay_E_L1":       (392.0, 138.0),
+                "A_SE_glass_wrap_bot":   (465.0, 160.0),
+                "A_SE_corner_base":      (468.0, 260.0),
+            },
+            "eval": {
+                "B_Domelet_North_apex":  (418.0, 16.0),
+                "A_SE_corner_roof":      (465.0, 62.0),
+            },
+        },
+        "cam_b_p2_solar_007": {
+            "image": "references/images/solar_bq/f_007.jpg",
+            "f_init": 540.0,
+            "min_cam_z": 3.4,
+            "max_cam_z": 7.5,
+            "fit": {
+                "B_NStair_S_base":       (308.0, 355.0),
+                "B_NStair_N_cornice":    (388.0, 42.0),
+                "B_NStair_N_L1":         (392.0, 182.0),
+                "B_NStair_N_base":       (392.0, 338.0),
+                "B_Corner_NE_North_roof":(425.0, 42.0),
+                "B_N_EndBay_E_L1":       (408.0, 140.0),
+                "A_SE_corner_roof":      (465.0, 58.0),
+                "A_SE_corner_base":      (476.0, 250.0),
+            },
+            "eval": {
+                "A_SE_glass_wrap_bot":   (472.0, 148.0),
+            },
+        },
     }
 
     cal = {}
@@ -257,7 +320,10 @@ def main():
         pts3d = np.array([mesh_lms[k]["world_xyz"] for k in fit_names], dtype=np.float64)
         pts2d = np.array([sp["fit"][k] for k in fit_names], dtype=np.float64)
 
-        rv, tv, R, Cw, fl = solve_camera_pnp_lsq(pts3d, pts2d, w, h, sp["f_init"], optimize_focal=True)
+        rv, tv, R, Cw, fl = solve_camera_pnp_lsq(
+            pts3d, pts2d, w, h, sp["f_init"], optimize_focal=True,
+            min_cam_z=sp.get("min_cam_z", 1.1), max_cam_z=sp.get("max_cam_z", 220.0),
+        )
 
         cx, cy = w * 0.5, h * 0.5
         pr_fit = _project(pts3d, rv, tv, fl, cx, cy)

@@ -1,0 +1,281 @@
+{
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+    "Block_B_FSE: unused material slot(s) ['Clay_solar_pv', 'Clay_steel', 'Clay_turf_green', 'Clay_water_tank_blue'] (extra draw calls in some exporters)",
+    "Block_B_FSE: no UV map",
+    "Block_B_FSE: duplicate verts=1683 loose verts=0",
+    "Block_B_Stair_North: unused material slot(s) ['Clay_peach_brick', 'Clay_glass_green', 'Clay_solar_pv', 'Clay_steel', 'Clay_turf_green', 'Clay_water_tank_blue', 'Clay_wood_warm'] (extra draw calls in some exporters)",
+    "Block_B_Stair_North: no UV map",
+    "Block_B_Stair_East: unused material slot(s) ['Clay_peach_brick', 'Clay_glass_green', 'Clay_solar_pv', 'Clay_steel', 'Clay_turf_green', 'Clay_water_tank_blue', 'Clay_wood_warm'] (extra draw calls in some exporters)",
+    "Block_B_Stair_East: no UV map",
+    "Block_B_Dome: unused material slot(s) ['Clay_peach_brick', 'Clay_frame_dark', 'Clay_solar_pv', 'Clay_steel', 'Clay_turf_green', 'Clay_roof_grey', 'Clay_water_tank_blue', 'Clay_wood_warm'] (extra draw calls in some exporters)",
+    "Block_B_Dome: no UV map",
+    "Block_B_Roof_Structures: unused material slot(s) ['Clay_peach_brick', 'Clay_turquoise_tile', 'Clay_glass_green', 'Clay_wood_warm'] (extra draw calls in some exporters)",
+    "Block_B_Roof_Structures: no UV map",
+    "Block_B_Courtyard: unused material slot(s) ['Clay_turf_green'] (extra draw calls in some exporters)",
+    "Block_B_Courtyard: no UV map",
+    "Block_B_Courtyard: duplicate verts=52 loose verts=0",
+    "Block_B_Courtyard_Foliage: no UV map",
+    "Lawn_EE: no UV map",
+    "hidden back-to-back faces: Block_B_FSE (8967 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Dome (501 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Courtyard (351 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Courtyard_Foliage<->Lawn_EE (208 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Courtyard<->Lawn_EE (27 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_FSE<->Block_B_Dome (21 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Stair_North (20 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Stair_East (20 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_FSE<->Block_B_Stair_North (8 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_FSE<->Block_B_Stair_East (8 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Stair_North<->Block_B_Courtyard (5 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Roof_Structures (2 pairs) - delete to save tris",
+    "hidden back-to-back faces: Block_B_Stair_East<->Block_B_Courtyard (1 pairs) - delete to save tris",
+    "asset lowest point z=0.4009 (not resting on ground plane z=0)"
+  ],
+  "ground_z": 0.4009,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [
+    {
+      "where": "Block_B_FSE",
+      "tri_pairs": 8967
+    },
+    {
+      "where": "Block_B_Dome",
+      "tri_pairs": 501
+    },
+    {
+      "where": "Block_B_Courtyard",
+      "tri_pairs": 351
+    },
+    {
+      "where": "Block_B_Courtyard_Foliage<->Lawn_EE",
+      "tri_pairs": 208
+    },
+    {
+      "where": "Block_B_Courtyard<->Lawn_EE",
+      "tri_pairs": 27
+    },
+    {
+      "where": "Block_B_FSE<->Block_B_Dome",
+      "tri_pairs": 21
+    },
+    {
+      "where": "Block_B_Stair_North",
+      "tri_pairs": 20
+    },
+    {
+      "where": "Block_B_Stair_East",
+      "tri_pairs": 20
+    },
+    {
+      "where": "Block_B_FSE<->Block_B_Stair_North",
+      "tri_pairs": 8
+    },
+    {
+      "where": "Block_B_FSE<->Block_B_Stair_East",
+      "tri_pairs": 8
+    },
+    {
+      "where": "Block_B_Stair_North<->Block_B_Courtyard",
+      "tri_pairs": 5
+    },
+    {
+      "where": "Block_B_Roof_Structures",
+      "tri_pairs": 2
+    },
+    {
+      "where": "Block_B_Stair_East<->Block_B_Courtyard",
+      "tri_pairs": 1
+    }
+  ],
+  "enclosed": [],
+  "objects": {
+    "Block_B_FSE": {
+      "verts": 14554,
+      "faces": 10881,
+      "tris": 22348,
+      "ngons": 78,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 1683,
+      "islands": 1690,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 12,
+      "uv_maps": 0
+    },
+    "Block_B_Stair_North": {
+      "verts": 2496,
+      "faces": 2046,
+      "tris": 4092,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 225,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 12,
+      "uv_maps": 0
+    },
+    "Block_B_Stair_East": {
+      "verts": 2496,
+      "faces": 2046,
+      "tris": 4092,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 225,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 12,
+      "uv_maps": 0
+    },
+    "Block_B_Dome": {
+      "verts": 11560,
+      "faces": 8815,
+      "tris": 18250,
+      "ngons": 75,
+      "boundary_edges": 120,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1190,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 12,
+      "uv_maps": 0
+    },
+    "Block_B_Roof_Structures": {
+      "verts": 2977,
+      "faces": 2197,
+      "tris": 4542,
+      "ngons": 29,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 353,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 12,
+      "uv_maps": 0
+    },
+    "Block_B_Courtyard": {
+      "verts": 2560,
+      "faces": 2006,
+      "tris": 4488,
+      "ngons": 104,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 52,
+      "islands": 164,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 10,
+      "uv_maps": 0
+    },
+    "Block_B_Courtyard_Foliage": {
+      "verts": 1468,
+      "faces": 970,
+      "tris": 2576,
+      "ngons": 124,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 90,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 3,
+      "uv_maps": 0
+    },
+    "Lawn_EE": {
+      "verts": 1220,
+      "faces": 1218,
+      "tris": 2436,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "uv_maps": 0
+    }
+  }
+}

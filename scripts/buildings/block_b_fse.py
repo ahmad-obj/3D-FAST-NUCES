@@ -80,101 +80,94 @@ def _add_chamfer_portal(bm, cfg, z_g0, g_h, l1_h, l2_h, cornice_h):
     flank_w = 0.5 * (ch_w - portal_w)
     for sgn in (-1.0, 1.0):
         bx = sgn * (0.5 * portal_w + 0.5 * flank_w)
-        add_local_box(bm, ou, ov, theta, bx, -0.35, z_g0 - 0.01, z_parapet_top, flank_w + 0.02, 1.40, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, bx, -0.22, z_parapet_top - 0.24, z_parapet_top + 0.06, flank_w + 0.02, 1.66, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, bx, 0.38, z_l2 + 0.36, z_l2 + 0.60, flank_w, 0.14, mat_idx=2)
-        # Tall vertical corner pilaster rib & turquoise accent bands
-        add_local_box(bm, ou, ov, theta, sgn * (0.5 * portal_w + 0.14), 0.36, z_g0 - 0.02, z_l2, 0.34, 0.24, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, bx, 0.36, z_g0 + 1.85, z_g0 + 2.05, flank_w, 0.12, mat_idx=2)
-        add_local_box(bm, ou, ov, theta, bx, 0.36, z_g1 + 2.05, z_g1 + 2.25, flank_w, 0.12, mat_idx=2)
+        add_local_box(bm, ou, ov, theta, bx, -0.35, z_g0 - 0.01, z_parapet_top, flank_w - 0.02, 1.40, mat_idx=0)
+        add_local_box(bm, ou, ov, theta, bx, -0.18, z_parapet_top - 0.24, z_parapet_top + 0.06, flank_w - 0.04, 1.60, mat_idx=0)
+        add_local_box(bm, ou, ov, theta, bx, 0.38, z_l2 + 0.36, z_l2 + 0.60, flank_w - 0.04, 0.14, mat_idx=2)
+        # Turquoise accent bands on flanking buttresses (clear of flank buttress & corner cylinders)
+        add_local_box(bm, ou, ov, theta, bx, 0.38, z_g0 + 1.87, z_g0 + 2.04, flank_w - 0.04, 0.12, mat_idx=2)
+        add_local_box(bm, ou, ov, theta, bx, 0.38, z_g1 + 2.07, z_g1 + 2.24, flank_w - 0.04, 0.12, mat_idx=2)
 
     # Back wall behind recessed chamfer foyer (non-overlapping with structural cores)
     add_local_box(bm, ou, ov, theta, 0.0, -depth_v - 0.35, z_g0 - 0.02, z_l2 - 0.02, ch_w - 0.40, 0.70, mat_idx=0)
 
-    # Central brick/sandstone proud portal mass (cheek piers + spandrels around 3.7m opening)
+    # Central brick/sandstone proud portal mass (wide turquoise segmental doorway + stacked white jali panels)
     cheek_w = 0.5 * (portal_w - open_w)
     portal_front_y = 0.92
     portal_back_y = -1.25
     portal_depth = portal_front_y - portal_back_y
     portal_mid_y = 0.5 * (portal_front_y + portal_back_y)
+    border_w = 0.48
+    glass_w = open_w - 2.0 * border_w
 
     for sgn in (-1.0, 1.0):
         cx = sgn * (0.5 * open_w + 0.5 * cheek_w)
         # Cheek pier structural brick block + sandstone base plinth
-        add_local_box(bm, ou, ov, theta, cx, portal_mid_y, z_g0 - 0.015, z_g0 + 0.50, cheek_w, portal_depth + 0.06, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, cx, portal_mid_y, z_g0 + 0.50, z_l2 - 0.02, cheek_w, portal_depth, mat_idx=1)
-        # Tall vertical stepped sandstone pilaster framing center opening
-        add_local_box(bm, ou, ov, theta, sgn * (0.5 * open_w + 0.20), portal_front_y + 0.06, z_g0 - 0.02, z_l2 - 0.02, 0.40, 0.18, mat_idx=0)
-        # Paired vertical arched jali slit panels in brick cheek piers (G + L1)
-        for jx_off in (-0.48, 0.48):
-            jx = cx + jx_off
-            add_local_box(bm, ou, ov, theta, jx, portal_front_y - 0.04, z_g0 + 1.05, z_g1 - 0.75, 0.58, 0.16, mat_idx=4)
-            add_local_box(bm, ou, ov, theta, jx, portal_front_y + 0.02, z_g0 + 0.98, z_g0 + 1.08, 0.68, 0.18, mat_idx=0)
-            add_local_box(bm, ou, ov, theta, jx, portal_front_y - 0.04, z_g1 + 0.75, z_l1 - 0.65, 0.58, 0.16, mat_idx=4)
-            add_local_box(bm, ou, ov, theta, jx, portal_front_y + 0.02, z_g1 + 0.68, z_g1 + 0.78, 0.68, 0.18, mat_idx=0)
-        # L2 cheek horizontal mashrabiya lattice window
-        add_local_box(bm, ou, ov, theta, cx, portal_front_y - 0.04, z_l1 + 0.85, z_l2 - 0.65, cheek_w * 0.68, 0.14, mat_idx=4)
-        add_local_box(bm, ou, ov, theta, cx, portal_front_y + 0.06, z_l1 + 0.75, z_l1 + 0.85, cheek_w * 0.74, 0.20, mat_idx=0)
+        add_local_box(bm, ou, ov, theta, cx, portal_mid_y, z_g0 - 0.015, z_g0 + 0.45, cheek_w, portal_depth + 0.06, mat_idx=0)
+        add_local_box(bm, ou, ov, theta, cx, portal_mid_y, z_g0 + 0.45, z_l2 - 0.14, cheek_w, portal_depth, mat_idx=1)
+        # Two horizontal turquoise mosaic bands wrapping brick cheeks (verified at G+1.9m & L1+2.1m in omh_011)
+        add_local_box(bm, ou, ov, theta, cx, portal_front_y + 0.015, z_g0 + 1.85, z_g0 + 2.18, cheek_w - 0.04, 0.06, mat_idx=2)
+        add_local_box(bm, ou, ov, theta, cx, portal_front_y + 0.015, z_g1 + 2.05, z_g1 + 2.40, cheek_w - 0.04, 0.06, mat_idx=2)
+        # Three stacked white stone jali panels bordered in turquoise mosaic on inner half of brick cheek
+        jx = sgn * (0.5 * open_w + 0.68)
+        for jz0, jz1 in (
+            (z_g0 + 0.58, z_g0 + 3.55),
+            (z_g0 + 3.85, z_g0 + 5.75),
+            (z_g1 + 2.65, z_l2 - 0.85),
+        ):
+            add_local_box(bm, ou, ov, theta, jx, portal_front_y + 0.03, jz0, jz1, 1.06, 0.06, mat_idx=2)
+            add_local_box(bm, ou, ov, theta, jx, portal_front_y + 0.06, jz0 + 0.08, jz1 - 0.08, 0.90, 0.04, mat_idx=8)
+        # Raised crisp "B" white plaque on East cheek outer face (sgn = +1, seen in fse2 & omh_011)
+        if sgn > 0.0:
+            add_local_box(bm, ou, ov, theta, cx + 0.56, portal_front_y + 0.02, z_g0 + 2.65, z_g0 + 3.30, 0.65, 0.06, mat_idx=8)
 
-    # Central recessed entrance foyer: marble double doors + dark bronze surround + steps
-    add_local_box(bm, ou, ov, theta, 0.0, -depth_v + 0.18, z_g0, z_g0 + 3.25, open_w - 0.16, 0.24, mat_idx=3)
-    add_local_box(bm, ou, ov, theta, 0.0, -depth_v + 0.28, z_g0, z_g0 + 3.32, 0.16, 0.18, mat_idx=4)
-    add_local_box(bm, ou, ov, theta, 0.0, -depth_v + 0.28, z_g0 + 2.35, z_g0 + 2.48, open_w - 0.16, 0.18, mat_idx=4)
+    # Full-height wide glazed storefront & double swinging entrance doors (strictly staggered Y/Z -> 0 coplanar)
+    z_arch_spring = z_l1 + 0.55
+    z_arch_crown = z_l1 + 1.25
+    add_local_box(bm, ou, ov, theta, 0.0, portal_front_y - 0.30, z_g0 + 0.01, z_arch_crown - 0.05, glass_w + 0.12, 0.10, mat_idx=3)
+    for mx_f in (-0.46 * glass_w, -0.18 * glass_w, 0.18 * glass_w, 0.46 * glass_w):
+        add_local_box(bm, ou, ov, theta, mx_f, portal_front_y - 0.16, z_g0 + 0.04, z_arch_crown - 0.07, 0.07, 0.06, mat_idx=4)
+    for hz_f in (z_g0 + 2.30, z_g0 + 4.40, z_g0 + 6.40):
+        add_local_box(bm, ou, ov, theta, 0.0, portal_front_y - 0.12, hz_f - 0.04, hz_f + 0.04, glass_w - 0.06, 0.05, mat_idx=4)
+    for dx_s in (-0.72, 0.72):
+        add_local_box(bm, ou, ov, theta, dx_s, portal_front_y - 0.22, z_g0 + 0.04, z_g0 + 2.24, 0.80, 0.06, mat_idx=11)
+    # Central backlit FAST signage emblem panel on upper glass curtain (strictly inside center mullions)
+    add_local_box(bm, ou, ov, theta, 0.0, portal_front_y - 0.25, z_g1 + 0.90, z_g1 + 2.15, 1.04, 0.04, mat_idx=8)
+
+    # Side & upper ornate turquoise mosaic portal doorway border + gently segmental arch lintel
     for sgn in (-1.0, 1.0):
-        add_local_box(bm, ou, ov, theta, sgn * 0.90, -depth_v + 0.26, z_g0 + 0.05, z_g0 + 2.32, 0.88, 0.10, mat_idx=11)
-
-    # Recessed Smooth Four-Centered Pointed Turquoise Arch Surround (spanning G+L1 entry portal)
-    z_arch_spring = z_g0 + g_h + 0.55
-    z_arch_crown = z_l1 - 0.55
-    z_spandrel_top = z_l1 - 0.04
+        add_local_box(bm, ou, ov, theta, sgn * (0.5 * glass_w + 0.5 * border_w), portal_front_y - 0.11,
+                      z_g0 + 0.02, z_arch_spring - 0.01, border_w, 0.36, mat_idx=2)
+    z_spandrel_top = z_l1 + 1.48
     n_arch = 16
-    half_ow = 0.5 * open_w
+    half_gw = 0.5 * glass_w
     rise = z_arch_crown - z_arch_spring
-    hy = 0.5 * portal_depth - 0.04
     curve_arch = []
     for k in range(n_arch + 1):
         tk = -1.0 + 2.0 * (k / float(n_arch))
-        xk = tk * half_ow
-        zk = z_arch_spring + rise * max(0.0, 1.0 - (abs(tk) ** 1.45))
+        xk = tk * half_gw
+        zk = z_arch_spring + rise * max(0.0, 1.0 - tk * tk)
         curve_arch.append((xk, zk))
-    # Smooth extruded arch spandrel front + back (zero chunky boxes!)
-    pts_f = [_local_uv_pt(ou, ov, theta, -half_ow, portal_mid_y + hy, z_spandrel_top),
-             _local_uv_pt(ou, ov, theta, +half_ow, portal_mid_y + hy, z_spandrel_top)] + [
-        _local_uv_pt(ou, ov, theta, xk, portal_mid_y + hy, zk) for xk, zk in reversed(curve_arch)
+    pts_f = [_local_uv_pt(ou, ov, theta, -0.5 * open_w, portal_front_y + 0.06, z_spandrel_top),
+             _local_uv_pt(ou, ov, theta, +0.5 * open_w, portal_front_y + 0.06, z_spandrel_top)] + [
+        _local_uv_pt(ou, ov, theta, xk, portal_front_y + 0.06, zk) for xk, zk in reversed(curve_arch)
     ]
-    pts_b = [_local_uv_pt(ou, ov, theta, -half_ow, portal_mid_y - hy, z_spandrel_top),
-             _local_uv_pt(ou, ov, theta, +half_ow, portal_mid_y - hy, z_spandrel_top)] + [
-        _local_uv_pt(ou, ov, theta, xk, portal_mid_y - hy, zk) for xk, zk in reversed(curve_arch)
+    pts_b = [_local_uv_pt(ou, ov, theta, -0.5 * open_w, portal_front_y - 0.28, z_spandrel_top),
+             _local_uv_pt(ou, ov, theta, +0.5 * open_w, portal_front_y - 0.28, z_spandrel_top)] + [
+        _local_uv_pt(ou, ov, theta, xk, portal_front_y - 0.28, zk) for xk, zk in reversed(curve_arch)
     ]
     vf = [bm.verts.new(p) for p in pts_f]
     vb = [bm.verts.new(p) for p in pts_b]
-    bm.faces.new(vf).material_index = 1
-    bm.faces.new(list(reversed(vb))).material_index = 1
+    bm.faces.new(vf).material_index = 2
+    bm.faces.new(list(reversed(vb))).material_index = 2
     mn = len(vf)
     for k in range(mn):
         kn = (k + 1) % mn
-        bm.faces.new([vf[kn], vf[k], vb[k], vb[kn]]).material_index = 1
-    # Smooth turquoise-tiled curved arch ring proud of portal cheek
-    ring_secs = []
-    for xk, zk in curve_arch:
-        ring_secs.append([
-            _local_uv_pt(ou, ov, theta, xk, portal_front_y - 0.02, zk - 0.03),
-            _local_uv_pt(ou, ov, theta, xk, portal_front_y + 0.10, zk - 0.03),
-            _local_uv_pt(ou, ov, theta, xk, portal_front_y + 0.10, zk + 0.22),
-            _local_uv_pt(ou, ov, theta, xk, portal_front_y - 0.02, zk + 0.22),
-        ])
-    _sweep_quad_ribbon(bm, ring_secs, mat_idx=2)
-    # Recessed dark glazed arch tympanum behind turquoise arch
-    add_local_box(bm, ou, ov, theta, 0.0, portal_back_y + 0.35, z_arch_spring - 0.15, z_arch_crown - 0.08, open_w - 0.20, 0.14, mat_idx=3)
+        bm.faces.new([vf[kn], vf[k], vb[k], vb[kn]]).material_index = 2
 
-    # L2 Central Portal Mashrabiya Arcade + Turquoise Frieze + Brick Portal Crown ending cleanly below clerestory
-    add_local_box(bm, ou, ov, theta, 0.0, portal_mid_y, z_l1, z_l1 + 0.72, open_w + 0.02, portal_depth, mat_idx=1)
-    add_local_box(bm, ou, ov, theta, 0.0, portal_front_y + 0.04, z_l1 + 0.18, z_l1 + 0.58, portal_w - 0.04, 0.10, mat_idx=2)
-    add_local_box(bm, ou, ov, theta, 0.0, portal_mid_y, z_l2 - 0.78, z_l2 - 0.18, open_w + 0.02, portal_depth, mat_idx=1)
-    add_local_box(bm, ou, ov, theta, 0.0, portal_back_y + 0.35, z_l1 + 0.72, z_l2 - 0.78, open_w, 0.12, mat_idx=3)
-    for m_i in range(5):
-        mx = -0.5 * open_w + (m_i / 4.0) * open_w
-        add_local_box(bm, ou, ov, theta, mx, portal_front_y - 0.05, z_l1 + 0.72, z_l2 - 0.78, 0.08, 0.24, mat_idx=4)
+    # Horizontal turquoise-bordered white jali lintel panel above doorway & solid brick crown (below clerestory)
+    add_local_box(bm, ou, ov, theta, 0.0, portal_mid_y, z_spandrel_top, z_l2 - 0.14, open_w + 0.04, portal_depth, mat_idx=1)
+    add_local_box(bm, ou, ov, theta, 0.0, portal_front_y + 0.02, z_spandrel_top + 0.08, z_l2 - 0.72, open_w + 0.10, 0.06, mat_idx=2)
+    add_local_box(bm, ou, ov, theta, 0.0, portal_front_y + 0.045, z_spandrel_top + 0.16, z_l2 - 0.80, open_w - 0.08, 0.04, mat_idx=8)
 
     # Trim flanking brick portal cheeks cleanly at z_l2 - 0.18 + Stone Sill beneath Continuous 7-Pane Clerestory Ribbon
     add_local_box(bm, ou, ov, theta, 0.0, portal_mid_y, z_l2 - 0.18, z_l2 + 0.02, portal_w + 0.28, portal_depth + 0.24, mat_idx=0)
@@ -185,13 +178,15 @@ def _add_chamfer_portal(bm, cfg, z_g0, g_h, l1_h, l2_h, cornice_h):
     add_local_box(bm, ou, ov, theta, 0.0, -0.05, z_l2 + 0.03, z_parapet_top - 0.29, cler_w, 0.14, mat_idx=3)
     for c_i in range(8):
         cm_x = -0.5 * cler_w + (c_i / 7.0) * cler_w
-        add_local_box(bm, ou, ov, theta, cm_x, 0.02, z_l2 + 0.02, z_parapet_top - 0.28, 0.09, 0.18, mat_idx=4)
+        add_local_box(bm, ou, ov, theta, cm_x, 0.02, z_l2 + 0.02, z_parapet_top - 0.26, 0.09, 0.18, mat_idx=4)
     for sgn in (-1.0, 1.0):
-        # Slender cylindrical corner stone shafts flanking brick portal from ground up to cornice + tiny finial boss
+        # Slender cylindrical corner stone shafts on square pedestal with turquoise tile inset + capital band
         fx = sgn * (0.5 * portal_w + 0.26)
-        fu = ou + fx * math.cos(theta) - 0.36 * math.sin(theta)
-        fv = ov + fx * math.sin(theta) + 0.36 * math.cos(theta)
-        add_cylinder_uv(bm, fu, fv, 0.28, z_g0 - 0.03, z_parapet_top - 0.28, segs=12, mat_idx=0)
+        fu = ou + fx * math.cos(theta) - 0.40 * math.sin(theta)
+        fv = ov + fx * math.sin(theta) + 0.40 * math.cos(theta)
+        add_local_box(bm, ou, ov, theta, fx, 0.40, z_g0 - 0.06, z_g0 + 0.72, 0.64, 0.64, mat_idx=0)
+        add_local_box(bm, ou, ov, theta, fx, 0.40, z_g0 + 0.18, z_g0 + 0.58, 0.68, 0.68, mat_idx=2)
+        add_cylinder_uv(bm, fu, fv, 0.28, z_g0 + 0.68, z_parapet_top - 0.28, segs=12, mat_idx=0)
         add_cylinder_uv(bm, fu, fv, 0.36, z_parapet_top - 0.32, z_parapet_top - 0.08, segs=12, mat_idx=2)
 
 
@@ -286,43 +281,41 @@ def _build_spiral_stair_portico(name, ou, ov, theta, w_portico, proj, depth_v,
     z_g1 = z_g0 + g_h
     z_l1 = z_g1 + l1_h
     z_l2 = z_l1 + l2_h
-    z_parapet_top = z_l2 + cornice_h
+    z_parapet_top = z_l2 + cornice_h + 0.42  # stair portico crown rises slightly above wing cornice (fse2 & 0w_011)
 
     pier_w = 0.92
     half_w = 0.5 * w_portico
 
-    # Side corner piers projecting +proj proud of veranda line (with extended stone footings to prevent floating!)
+    # Side corner piers projecting +proj proud of veranda line — side bays completely open!
     for sgn in (-1.0, 1.0):
         px = sgn * (half_w - 0.5 * pier_w)
         # Outer sandstone square pier at projecting courtyard corners (extended down -0.85m into apron plinth)
         add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g0 - 0.85, z_parapet_top, pier_w, pier_w, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g0 - 0.88, z_g0 + 0.50, pier_w + 0.08, pier_w + 0.08, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g0 + 1.85, z_g0 + 2.05, pier_w + 0.05, pier_w + 0.05, mat_idx=2)
-        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g1 + 2.05, z_g1 + 2.25, pier_w + 0.05, pier_w + 0.05, mat_idx=2)
-        # Short brick/stone side return nibs tying front pier back to wing front line (leaving airy side windows)
-        add_local_box(bm, ou, ov, theta, px, 0.5 * (proj - pier_w), z_g0, z_g0 + 1.05, 0.36, proj - pier_w, mat_idx=0)
-        add_local_box(bm, ou, ov, theta, px, 0.5 * (proj - pier_w), z_g1 - 0.35, z_g1 + 1.05, 0.36, proj - pier_w, mat_idx=1)
-        add_local_box(bm, ou, ov, theta, px, 0.5 * (proj - pier_w), z_l1 - 0.35, z_l1 + 1.05, 0.36, proj - pier_w, mat_idx=1)
+        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g0 - 0.88, z_g0 + 0.48, pier_w + 0.08, pier_w + 0.08, mat_idx=0)
+        # Three thin horizontal turquoise mosaic bands on pier (G+0.9m, L1-mid, upper L2-sill) seen in 0w_011 & solar_007
+        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g0 + 0.85, z_g0 + 1.12, pier_w + 0.05, pier_w + 0.05, mat_idx=2)
+        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_g1 + 1.85, z_g1 + 2.12, pier_w + 0.05, pier_w + 0.05, mat_idx=2)
+        add_local_box(bm, ou, ov, theta, px, proj - 0.5 * pier_w, z_l1 + 1.80, z_l1 + 2.08, pier_w + 0.05, pier_w + 0.05, mat_idx=2)
         # Rear pier tucked cleanly clear of Block_B_FSE veranda pier line (-0.08m inset -> 0 z-fighting!)
         add_local_box(bm, ou, ov, theta, px, -0.40, z_g0 + 0.03, z_l2 - 0.08, pier_w, 0.56, mat_idx=0)
 
     # Thin clean top fascia header beam leaving full-height portico void open up to z_l2 - 0.24
-    add_local_box(bm, ou, ov, theta, 0.0, proj - 0.34, z_l2 - 0.26, z_l2, w_portico - 2 * pier_w, 0.56, mat_idx=0)
+    add_local_box(bm, ou, ov, theta, 0.0, proj - 0.34, z_l2 - 0.20, z_l2 + 0.10, w_portico - 2 * pier_w, 0.56, mat_idx=0)
     # Overhanging roof deck slab & deep parapet cornice (inset 3cm inside outer piers & clear of Block_B_FSE roof!)
-    add_local_box(bm, ou, ov, theta, 0.0, 0.5 * proj + 0.02, z_l2, z_l2 + 0.24, w_portico - 0.06, proj - 0.04, mat_idx=9)
-    # Front and side parapet/cornice wraps (side parapets stop clear of front parapet 0.44m!)
-    add_local_box(bm, ou, ov, theta, 0.0, proj - 0.22, z_l2 + 0.24, z_parapet_top + 0.08, w_portico + 0.12, 0.44, mat_idx=0)
+    add_local_box(bm, ou, ov, theta, 0.0, 0.5 * proj + 0.02, z_l2 + 0.10, z_l2 + 0.34, w_portico - 0.06, proj - 0.04, mat_idx=9)
+    # Front and side parapet/cornice wraps (staggered Y/X/Z vs corner piers -> 0 zfighting!)
+    add_local_box(bm, ou, ov, theta, 0.0, proj - 0.23, z_l2 + 0.34, z_parapet_top + 0.06, w_portico + 0.12, 0.42, mat_idx=0)
     for sgn in (-1.0, 1.0):
-        add_local_box(bm, ou, ov, theta, sgn * (half_w - 0.16), 0.5 * (proj - 0.46) + 0.02, z_l2 + 0.24, z_parapet_top + 0.08, 0.40, proj - 0.48, mat_idx=0)
+        add_local_box(bm, ou, ov, theta, sgn * (half_w - 0.15), 0.5 * (proj - 0.46) + 0.02, z_l2 + 0.34, z_parapet_top + 0.04, 0.38, proj - 0.48, mat_idx=0)
     # Projecting upper fascia overhang & turquoise dentil frieze strip beneath cornice
-    add_local_box(bm, ou, ov, theta, 0.0, proj + 0.08, z_parapet_top - 0.18, z_parapet_top + 0.14, w_portico + 0.56, 0.34, mat_idx=0)
+    add_local_box(bm, ou, ov, theta, 0.0, proj + 0.08, z_parapet_top - 0.20, z_parapet_top + 0.14, w_portico + 0.56, 0.34, mat_idx=0)
     for sgn in (-1.0, 1.0):
-        add_local_box(bm, ou, ov, theta, sgn * (half_w + 0.05), 0.5 * (proj - 0.12), z_parapet_top - 0.18, z_parapet_top + 0.14, 0.36, proj - 0.14, mat_idx=0)
-    add_local_box(bm, ou, ov, theta, 0.0, proj + 0.06, z_l2 + 0.15, z_l2 + 0.50, w_portico + 0.20, 0.16, mat_idx=2)
+        add_local_box(bm, ou, ov, theta, sgn * (half_w + 0.05), 0.5 * (proj - 0.12), z_parapet_top - 0.19, z_parapet_top + 0.13, 0.36, proj - 0.14, mat_idx=0)
+    add_local_box(bm, ou, ov, theta, 0.0, proj + 0.05, z_parapet_top - 0.52, z_parapet_top - 0.35, w_portico + 0.20, 0.14, mat_idx=2)
     n_dentils = 13
     for d_i in range(n_dentils):
         dx = -half_w + 0.35 + (w_portico - 0.70) * (d_i / float(n_dentils - 1))
-        add_local_box(bm, ou, ov, theta, dx, proj + 0.16, z_l2 + 0.50, z_l2 + 0.70, 0.22, 0.12, mat_idx=8)
+        add_local_box(bm, ou, ov, theta, dx, proj + 0.14, z_parapet_top - 0.34, z_parapet_top - 0.19, 0.22, 0.12, mat_idx=8)
 
     # Interior floor landings (G plinth slab ends 5cm higher than pier footing z_g0-0.85 -> 0 zfighting!)
     add_local_box(bm, ou, ov, theta, 0.0, 0.5 * (proj - depth_v), z_g0 - 0.80, z_g0 + 0.01, w_portico - 0.12, proj + depth_v - 0.08, mat_idx=9)
@@ -345,13 +338,13 @@ def _build_spiral_stair_portico(name, ou, ov, theta, w_portico, proj, depth_v,
     # Flight 1 (G -> L1)
     add_helical_stair_ribbon(
         bm, helix_u, helix_v, theta, z_g0 + 0.02, z_g1 + 0.02,
-        r_in, r_out, ang_start, ang_end, steps=22, slab_t=0.34,
+        r_in, r_out, ang_start, ang_end, steps=30, slab_t=0.32,
         mat_conc=0, mat_tread=8, mat_rail=4,
     )
     # Flight 2 (L1 -> L2)
     add_helical_stair_ribbon(
         bm, helix_u, helix_v, theta, z_g1 + 0.02, z_l1 + 0.02,
-        r_in, r_out, ang_start, ang_end, steps=22, slab_t=0.34,
+        r_in, r_out, ang_start, ang_end, steps=30, slab_t=0.32,
         mat_conc=0, mat_tread=8, mat_rail=4,
     )
     # Landing-end guardrails on L1 & L2 facing open spiral void
@@ -413,45 +406,56 @@ def _build_roof_structures(cfg, z_roof, z_parapet_top, parent_obj, col, mat_list
 
     # Refined elevated steel portal-frame solar canopies matching aerials (solar_008 & west_04)
     add_elevated_solar_canopy(
-        bm_roof, -147.6, -127.0, -62.5, -25.0, z_roof,
+        bm_roof, -147.6, -127.0, -61.5, -26.5, z_roof,
         canopy_h=1.70, row_spacing=2.85, panel_depth=2.05, tilt_deg=20,
         mat_pv=5, mat_steel=6, along_u=True,
     )
+    # East Wing long PV rows
     add_elevated_solar_canopy(
-        bm_roof, -121.5, -81.2, -85.0, -70.0, z_roof,
+        bm_roof, -121.5, -81.2, -84.2, -70.0, z_roof,
+        canopy_h=1.70, row_spacing=2.65, panel_depth=2.05, tilt_deg=20,
+        mat_pv=5, mat_steel=6, along_u=True,
+    )
+    # SW Wing PV rows clear of mushroom gazebo (-136.5, -75.0) & South blue tanks (solar_008)
+    add_elevated_solar_canopy(
+        bm_roof, -147.0, -138.8, -81.0, -68.0, z_roof,
+        canopy_h=1.70, row_spacing=2.65, panel_depth=2.05, tilt_deg=20,
+        mat_pv=5, mat_steel=6, along_u=True,
+    )
+    add_elevated_solar_canopy(
+        bm_roof, -134.0, -124.0, -81.0, -78.2, z_roof,
         canopy_h=1.70, row_spacing=2.65, panel_depth=2.05, tilt_deg=20,
         mat_pv=5, mat_steel=6, along_u=True,
     )
 
-    # SW Octagonal Open Roof Pavilion (-136.5, -75.0, r=2.45m) seen in solar_bq/f_008 & 6p8_west_04
-    pav_u, pav_v, pav_r = -136.5, -75.0, 2.45
-    add_cylinder_uv(bm_roof, pav_u, pav_v, pav_r + 0.30, z_roof - 0.04, z_roof + 0.22, segs=8, mat_idx=0)
+    # Slender open-post SW octagonal mushroom gazebo (-136.5, -75.0, r=2.05m) seen at (228,246) in solar_008
+    pav_u, pav_v, pav_r = -136.5, -75.0, 2.05
+    add_cylinder_uv(bm_roof, pav_u, pav_v, pav_r + 0.15, z_roof - 0.04, z_roof + 0.12, segs=8, mat_idx=0)
     for k in range(8):
         th = (k + 0.5) * (2.0 * math.pi / 8.0)
-        pu = pav_u + (pav_r - 0.18) * math.cos(th)
-        pv = pav_v + (pav_r - 0.18) * math.sin(th)
-        add_cylinder_uv(bm_roof, pu, pv, 0.16, z_roof + 0.20, z_roof + 2.68, segs=8, mat_idx=0)
-    add_cylinder_uv(bm_roof, pav_u, pav_v, pav_r + 0.20, z_roof + 2.65, z_roof + 3.05, segs=8, mat_idx=2)
-    # Conical octagonal cap embedded (-0.06m) cleanly into top collar (0 floating parts in QA!)
-    p_apex = bm_roof.verts.new(uv_point_3d(pav_u, pav_v, z_roof + 4.10))
+        pu = pav_u + (pav_r - 0.25) * math.cos(th)
+        pv = pav_v + (pav_r - 0.25) * math.sin(th)
+        add_cylinder_uv(bm_roof, pu, pv, 0.09, z_roof + 0.10, z_roof + 2.05, segs=8, mat_idx=0)
+    p_apex = bm_roof.verts.new(uv_point_3d(pav_u, pav_v, z_roof + 2.95))
     pav_ring = []
     for k in range(8):
         th = (k + 0.5) * (2.0 * math.pi / 8.0)
-        pav_ring.append(bm_roof.verts.new(uv_point_3d(pav_u + (pav_r + 0.22) * math.cos(th),
-                                                      pav_v + (pav_r + 0.22) * math.sin(th), z_roof + 2.98)))
+        pav_ring.append(bm_roof.verts.new(uv_point_3d(pav_u + (pav_r + 0.25) * math.cos(th),
+                                                      pav_v + (pav_r + 0.25) * math.sin(th), z_roof + 1.98)))
     for k in range(8):
         kn = (k + 1) % 8
-        bm_roof.faces.new([pav_ring[k], pav_ring[kn], p_apex]).material_index = 2
+        bm_roof.faces.new([pav_ring[k], pav_ring[kn], p_apex]).material_index = 4
     bm_roof.faces.new(list(reversed(pav_ring))).material_index = 0
 
-    # Green equipment / mechanical shelter behind Dome (drone_l93/f_012, clear of pavilion plinth)
+    # Green equipment / mechanical shelter behind Dome (drone_l93/f_012, solar_008)
     add_uv_box(bm_roof, -131.2, -72.8, 4.4, 3.6, z_roof - 0.03, z_roof + 2.25, mat_idx=7)
     add_uv_box(bm_roof, -131.2, -72.8, 4.7, 3.9, z_roof + 2.25, z_roof + 2.42, mat_idx=9)
 
-    # 5 Blue cylindrical rooftop water tanks on steel cradle frames (solar_bq & drone_l93)
-    for t_i in range(5):
-        tu = -139.2 + t_i * 1.85
-        tv = -83.4
+    # 3 SW parapet blue cylindrical tanks (solar_008) + 2 North Wing end tanks (0w_b_15 & solar_008)
+    for tu, tv in (
+        (-138.8, -83.4), (-136.6, -83.4), (-134.4, -83.4),
+        (-139.2, -25.4), (-137.0, -25.4),
+    ):
         add_uv_box(bm_roof, tu, tv, 1.35, 1.35, z_roof - 0.04, z_roof + 0.35, mat_idx=6)
         add_cylinder_uv(bm_roof, tu, tv, 0.62, z_roof + 0.34, z_roof + 1.72, segs=12, mat_idx=10)
 
@@ -563,10 +567,8 @@ def build_block_b(col, mats, terrain_plane, cfg):
     # 6. Enclosed Solid End Bays Past Dual Spiral Stair Porticos + 5 Glass Corner Wraps
     # North End Bay: 1 solid framed window bay (4.60m, v in [-30.2, -25.6]) + NE-North corner wrap (v in [-25.6, -22.5])
     _add_enclosed_end_bay(bm, u_wing - 0.34, -27.9, -0.5 * math.pi, 4.60, 1, z_g0, g_h, l1_h, l2_h)
-    add_cylinder_uv(bm, u_wing - 0.18, -25.60, 0.32, z_g0 - 0.05, z_l2 - 0.04, segs=12, mat_idx=0)
     # East End Bays: 2 solid framed window bays (total 6.90m, u in [-89.0, -82.1]) + NE-East corner wrap
     _add_enclosed_end_bay(bm, -85.55, v_wing - 0.34, 0.0, 6.90, 2, z_g0, g_h, l1_h, l2_h)
-    add_cylinder_uv(bm, -82.10, v_wing - 0.18, 0.32, z_g0 - 0.05, z_l2 - 0.04, segs=12, mat_idx=0)
 
     # 5 Corner Wraps (NE_NORTH, NE_EAST, SE, SW, NW)
     _add_corner_wrap(bm, u_wing, v_max, "NE_NORTH", wrap_w, z_g0, g_h, l1_h, l2_h)
@@ -598,10 +600,10 @@ def build_block_b(col, mats, terrain_plane, cfg):
             z_fl, z_top_wall, 4, 2.10, win_h, 0.85,
             mat_wall=0, mat_frame=4, mat_glass=3, add_teal_band=(z_fl > z_g0 + 1.0), mat_teal=2,
         )
-        # North End Wall (+v, facing Block A): u in [-146.3, -127.1] = 19.2m -> 5 bays of 3.840m
+        # North End Wall (+v, facing Block A): u in [-146.3, -131.1] (strictly clear of NE_NORTH corner wrap u in [-131.1, -128.0]) -> 4 bays of 3.80m
         add_recessed_window_wall(
-            bm, "+v", -136.70, v_max - 0.5 * wall_t, 19.20 / 5.0, wall_t,
-            z_fl, z_top_wall, 5, 2.15, win_h, 0.85,
+            bm, "+v", -138.70, v_max - 0.5 * wall_t, 15.20 / 4.0, wall_t,
+            z_fl, z_top_wall, 4, 2.15, win_h, 0.85,
             mat_wall=0, mat_frame=4, mat_glass=3, add_teal_band=(z_fl > z_g0 + 1.0), mat_teal=2,
         )
 
@@ -634,27 +636,29 @@ def build_block_b(col, mats, terrain_plane, cfg):
     ]
     for cu_p, cv_p, su_p, sv_p, fdir in parapet_segs:
         add_uv_box(bm, cu_p, cv_p, su_p, sv_p, z_roof, z_parapet_top, mat_idx=0)
-        # Proud overhanging top cornice & turquoise upper frieze (inset 4cm from inner parapet face -> 0 coplanar faces!)
+        # Proud overhanging top cornice & turquoise upper frieze (inset 4cm from inner face & 3cm from end caps)
         sx = 1.0 if fdir == "+u" else (-1.0 if fdir == "-u" else 0.0)
         sy = 1.0 if fdir == "+v" else (-1.0 if fdir == "-v" else 0.0)
         c_out, c_in = 0.18, 0.04
         add_uv_box(bm, cu_p + 0.5 * (c_out + c_in) * sx, cv_p + 0.5 * (c_out + c_in) * sy,
-                   su_p + (c_out - c_in) * abs(sx), sv_p + (c_out - c_in) * abs(sy),
+                   su_p + (c_out - c_in) * abs(sx) - 0.04 * abs(sy),
+                   sv_p + (c_out - c_in) * abs(sy) - 0.04 * abs(sx),
                    z_parapet_top - 0.24, z_parapet_top + 0.06, mat_idx=0)
         f_out, f_in = 0.06, 0.16
         add_uv_box(bm, cu_p + 0.5 * (f_out + f_in) * sx, cv_p + 0.5 * (f_out + f_in) * sy,
-                   su_p + (f_out - f_in) * abs(sx), sv_p + (f_out - f_in) * abs(sy),
+                   su_p + (f_out - f_in) * abs(sx) - 0.06 * abs(sy),
+                   sv_p + (f_out - f_in) * abs(sy) - 0.06 * abs(sx),
                    z_roof + 0.12, z_roof + 0.36, mat_idx=2)
 
-    # Corbel brackets beneath cornice along W, S, and courtyard verandas (offset 2cm proud of wall face)
-    add_corbel_brackets(bm, "-u", u_min, 0.0, [-80 + k * 4.0 for k in range(15)],
-                        out_base=0.02, out_proj=0.22, z_top=z_parapet_top - 0.24, h_corbel=0.28, w_corbel=0.18, mat_idx=0)
-    add_corbel_brackets(bm, "-v", 0.0, v_min, [-143 + k * 4.2 for k in range(15)],
-                        out_base=0.02, out_proj=0.22, z_top=z_parapet_top - 0.24, h_corbel=0.28, w_corbel=0.18, mat_idx=0)
-    add_corbel_brackets(bm, "+u", u_wing, 0.0, [-54.0 + k * 2.2 for k in range(8)],
-                        out_base=0.02, out_proj=0.20, z_top=z_parapet_top - 0.24, h_corbel=0.26, w_corbel=0.16, mat_idx=0)
-    add_corbel_brackets(bm, "+v", 0.0, v_wing, [-113.0 + k * 2.2 for k in range(8)],
-                        out_base=0.02, out_proj=0.20, z_top=z_parapet_top - 0.24, h_corbel=0.26, w_corbel=0.16, mat_idx=0)
+    # Corbel brackets beneath cornice along W, S, and courtyard verandas (centered local offsets on tangent axis)
+    add_corbel_brackets(bm, "-u", u_min, -52.0, [-28.0 + k * 4.0 for k in range(15)],
+                        out_base=0.0, out_proj=0.22, z_top=z_parapet_top - 0.23, h_corbel=0.28, w_corbel=0.18, mat_idx=0)
+    add_corbel_brackets(bm, "-v", -114.0, v_min, [-28.0 + k * 4.2 for k in range(15)],
+                        out_base=0.0, out_proj=0.22, z_top=z_parapet_top - 0.23, h_corbel=0.28, w_corbel=0.18, mat_idx=0)
+    add_corbel_brackets(bm, "+u", u_wing, -46.6, [-7.7 + k * 2.2 for k in range(8)],
+                        out_base=0.0, out_proj=0.20, z_top=z_parapet_top - 0.23, h_corbel=0.26, w_corbel=0.16, mat_idx=0)
+    add_corbel_brackets(bm, "+v", -105.4, v_wing, [-7.7 + k * 2.2 for k in range(8)],
+                        out_base=0.0, out_proj=0.20, z_top=z_parapet_top - 0.23, h_corbel=0.26, w_corbel=0.16, mat_idx=0)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     block_b_obj = finalize_bmesh_object(

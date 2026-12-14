@@ -123,7 +123,7 @@
         "chamfer_angle_deg": 45.0,
         "chamfer_width_m": 13.86,
         "portal_brick_width_m": 9.8,
-        "portal_opening_width_m": 3.7,
+        "portal_opening_width_m": 4.05,
         "wing_arch_bays_each": 4,
         "wing_bay_widths_m": [3.95, 5.40, 3.95, 4.30],
         "wing_length_m": 17.6,
