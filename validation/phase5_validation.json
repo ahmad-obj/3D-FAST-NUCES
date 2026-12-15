@@ -147,7 +147,7 @@
       ],
       "s01_cafeteria_correction": {
         "bc_alley_intruding_verts": 0,
-        "block_c_north_plaza_pergola_verts": 3626,
+        "block_c_north_plaza_pergola_verts": 4476,
         "status": "PASS"
       },
       "fsm_courtyard_bounds": {
@@ -226,8 +226,8 @@
         "su": 69.85,
         "sv": 9.5,
         "sz": 9.65,
-        "verts": 3856,
-        "polys": 2878
+        "verts": 4696,
+        "polys": 3504
       }
     },
     "B_architectural_accuracy": {
@@ -411,90 +411,90 @@
         "cam_c_wk_023": 0.4101
       },
       "phase5_final_pass2_arch_f1": {
-        "cam_c_wm8_020": 0.4281,
-        "cam_c_px1_006": 0.4893,
-        "cam_c_3am_004": 0.517,
-        "cam_c_3am_019": 0.4698,
-        "cam_c_l93_003": 0.3893,
-        "cam_c_bq_004": 0.6066,
-        "cam_c_bq_001": 0.6096,
-        "cam_c_wm8_002": 0.4958,
-        "cam_c_wk_023": 0.336
+        "cam_c_wm8_020": 0.4442,
+        "cam_c_px1_006": 0.4925,
+        "cam_c_3am_004": 0.521,
+        "cam_c_3am_019": 0.4777,
+        "cam_c_l93_003": 0.3954,
+        "cam_c_bq_004": 0.6038,
+        "cam_c_bq_001": 0.6185,
+        "cam_c_wm8_002": 0.4996,
+        "cam_c_wk_023": 0.3351
       },
       "phase5_vs_phase4_block_c_arch_f1": {
         "cam_c_wm8_020": {
           "p4_f1": 0.4432,
-          "p5_f1": 0.4281,
-          "delta": -0.0151
+          "p5_f1": 0.4442,
+          "delta": 0.001
         },
         "cam_c_px1_006": {
           "p4_f1": 0.499,
-          "p5_f1": 0.4893,
-          "delta": -0.0097
+          "p5_f1": 0.4925,
+          "delta": -0.0065
         },
         "cam_c_3am_004": {
           "p4_f1": 0.5213,
-          "p5_f1": 0.517,
-          "delta": -0.0043
+          "p5_f1": 0.521,
+          "delta": -0.0003
         },
         "cam_c_3am_019": {
           "p4_f1": 0.485,
-          "p5_f1": 0.4698,
-          "delta": -0.0152
+          "p5_f1": 0.4777,
+          "delta": -0.0073
         },
         "cam_c_l93_003": {
           "p4_f1": 0.4073,
-          "p5_f1": 0.3893,
-          "delta": -0.018
+          "p5_f1": 0.3954,
+          "delta": -0.0119
         },
         "cam_c_bq_004": {
           "p4_f1": 0.4804,
-          "p5_f1": 0.6066,
-          "delta": 0.1262
+          "p5_f1": 0.6038,
+          "delta": 0.1234
         },
         "cam_c_bq_001": {
           "p4_f1": 0.5641,
-          "p5_f1": 0.6096,
-          "delta": 0.0455
+          "p5_f1": 0.6185,
+          "delta": 0.0544
         },
         "cam_c_wm8_002": {
           "p4_f1": 0.4875,
-          "p5_f1": 0.4958,
-          "delta": 0.0083
+          "p5_f1": 0.4996,
+          "delta": 0.0121
         },
         "cam_c_wk_023": {
           "p4_f1": 0.3627,
-          "p5_f1": 0.336,
-          "delta": -0.0267
+          "p5_f1": 0.3351,
+          "delta": -0.0276
         }
       },
       "phase5_heldout_arch_f1": {
-        "ho_c_25hd": 0.4761,
-        "ho_c_campus1": 0.3967,
-        "ho_c_wm8_022": 0.4934,
-        "ho_c_omh_015": 0.6478,
-        "ho_c_students1": 0.3995
+        "ho_c_25hd": 0.4789,
+        "ho_c_campus1": 0.4117,
+        "ho_c_wm8_022": 0.4918,
+        "ho_c_omh_015": 0.6676,
+        "ho_c_students1": 0.3979
       },
       "phase3_zero_regression": {
         "ho_campus5": {
           "p3_f1": 0.6142,
-          "p5_f1": 0.6407,
-          "delta": 0.0265
+          "p5_f1": 0.6432,
+          "delta": 0.029
         },
         "ho_drone_l93": {
           "p3_f1": 0.504,
-          "p5_f1": 0.5328,
-          "delta": 0.0288
+          "p5_f1": 0.5377,
+          "delta": 0.0337
         },
         "ho_walk_omh_008": {
           "p3_f1": 0.4771,
-          "p5_f1": 0.4792,
-          "delta": 0.0021
+          "p5_f1": 0.4856,
+          "delta": 0.0085
         },
         "ho_tour_wk_023": {
           "p3_f1": 0.3218,
-          "p5_f1": 0.3707,
-          "delta": 0.0489
+          "p5_f1": 0.3758,
+          "delta": 0.054
         },
         "ho_drone_wm8": {
           "p3_f1": 0.4902,
@@ -505,28 +505,28 @@
       "phase4_zero_regression": {
         "ho_b_wm8_004": {
           "p4_f1": 0.4982,
-          "p5_f1": 0.5035,
-          "delta": 0.0053
+          "p5_f1": 0.5009,
+          "delta": 0.0027
         },
         "ho_b_0w_b17": {
           "p4_f1": 0.3859,
-          "p5_f1": 0.3863,
-          "delta": 0.0004
+          "p5_f1": 0.39,
+          "delta": 0.0041
         },
         "ho_b_omh_b12": {
           "p4_f1": 0.5172,
-          "p5_f1": 0.5261,
-          "delta": 0.0089
+          "p5_f1": 0.5205,
+          "delta": 0.0033
         },
         "ho_b_l93_003": {
           "p4_f1": 0.4139,
-          "p5_f1": 0.3289,
-          "delta": -0.085
+          "p5_f1": 0.3295,
+          "delta": -0.0844
         },
         "ho_b_0w_b18": {
           "p4_f1": 0.5521,
-          "p5_f1": 0.558,
-          "delta": 0.0059
+          "p5_f1": 0.5595,
+          "delta": 0.0074
         }
       }
     },
@@ -1086,8 +1086,8 @@
           "materials": 5
         },
         "Block_C_North_Plaza": {
-          "verts": 3856,
-          "polys": 2878,
+          "verts": 4696,
+          "polys": 3504,
           "degenerate_faces": 0,
           "zero_length_edges": 0,
           "nonmanifold_edges": 0,

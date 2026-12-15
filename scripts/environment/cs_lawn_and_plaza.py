@@ -2,11 +2,11 @@
 
 Builds 3 clean, watertight, modular Blender objects tied strictly to Block C's
 real architectural datum and verified reference imagery (2019-2026):
-  1. Block_C_North_Plaza  — Elevated red-brick north cafeteria terrace (`z_top = 1.245m`),
-                            11-bay pergola horizontal tie-beams & purlins + folded pleated
-                            white fabric shade awnings, 18 dark-green circular picnic tables,
-                            East-half badminton court + net, NW/West stainless balustrade,
-                            terracotta/brick planters & bins.
+  1. Block_C_North_Plaza  — Elevated red-brick north cafeteria terrace (`z_top = 1.265m`),
+                            9-bay (10-truss) pergola beams & purlins + retracted center-west
+                            fabric awnings, West-half badminton court + net (`u=[-63.6,-50.2]`),
+                            Center-East 3x6 dark-green circular picnic tables, NW/West stainless
+                            balustrade, terracotta/brick planters & bins.
   2. Lawn_CS              — Undulating graded CS Lawn plateau rising smoothly from North/East
                             terrain_z (~0.0..0.9m) up to ~2.05m behind Block C's north plaza,
                             3-tier stepped brick embankment + 3 stair flights (`u=-64.5,-40.8,-16.8`),
@@ -166,15 +166,15 @@ def _add_tree_lobe_uv(bm, cu: float, cv: float, z0: float, trunk_h: float, canop
 
 def _add_picnic_table_uv(bm, cu: float, cv: float, z_ground: float, mat_green: int, mat_steel: int):
     """Build a dark-green circular cafeteria picnic table with concentric bench ring (zero coplanar bottoms)."""
-    add_cylinder_uv(bm, cu, cv, 0.09, z_ground - 0.018, z_ground + 0.72, segs=10, mat_idx=mat_steel)
-    add_cylinder_uv(bm, cu, cv, 0.34, z_ground - 0.008, z_ground + 0.032, segs=12, mat_idx=mat_steel)
-    add_cylinder_uv(bm, cu, cv, 0.72, z_ground + 0.72, z_ground + 0.78, segs=16, mat_idx=mat_green)
-    _add_solid_annulus(bm, cu, cv, 0.92, 1.24, z_ground + 0.42, z_ground + 0.47, segs=16, mat_idx=mat_green)
+    add_cylinder_uv(bm, cu, cv, 0.08, z_ground - 0.018, z_ground + 0.72, segs=10, mat_idx=mat_steel)
+    add_cylinder_uv(bm, cu, cv, 0.30, z_ground - 0.008, z_ground + 0.032, segs=12, mat_idx=mat_steel)
+    add_cylinder_uv(bm, cu, cv, 0.58, z_ground + 0.72, z_ground + 0.78, segs=16, mat_idx=mat_green)
+    _add_solid_annulus(bm, cu, cv, 0.78, 1.04, z_ground + 0.42, z_ground + 0.47, segs=16, mat_idx=mat_green)
     for k in range(4):
         ang = 2.0 * math.pi * (k + 0.5) / 4.0
-        su = cu + 1.08 * math.cos(ang)
-        sv = cv + 1.08 * math.sin(ang)
-        add_cylinder_uv(bm, su, sv, 0.035, z_ground - 0.013, z_ground + 0.42, segs=6, mat_idx=mat_steel)
+        su = cu + 0.91 * math.cos(ang)
+        sv = cv + 0.91 * math.sin(ang)
+        add_cylinder_uv(bm, su, sv, 0.032, z_ground - 0.013, z_ground + 0.42, segs=6, mat_idx=mat_steel)
 
 
 def _add_paved_ribbon_uv(bm, u_pts, v_pts, width: float, terrain_plane, z_offset: float,
@@ -308,30 +308,38 @@ def build_cs_lawn_and_plaza(col_ext, col_land, mats, terrain_plane, cs_cfg=None,
                     sections.append([p_tl, p_tr, p_br, p_bl])
                 _sweep_quad_ribbon(bm_p, sections, mat_idx=2)
 
-    # 3. Clean 2-Row x 7-Col Dark-Green Circular Picnic Tables (tour_wk/f_023, walk_6p8/f_024)
-    for r_i in range(2):
-        tv_tab = -52.4 + r_i * 3.10
-        for c_i in range(7):
-            tu_tab = -62.5 + c_i * 5.25
+    # 3. Clean 3-Row x 6-Col Dark-Green Circular Picnic Tables on Center-East / East Half (Left side looking at Block C front; tour_wk/f_024, walk_omh/f_015, promo_3am/f_004)
+    for r_i in range(3):
+        tv_tab = -53.20 + r_i * 2.65
+        for c_i in range(6):
+            tu_tab = -47.60 + c_i * 5.80
             _add_picnic_table_uv(bm_p, tu_tab, tv_tab, z_brick_top, mat_green=3, mat_steel=4)
 
-    # 4. East Half Outdoor Badminton Court & Seating (u=[-28.5, -13.5], v=[-52.8, -46.7])
-    c_u0, c_u1 = -28.0, -14.0
-    c_v0, c_v1 = -52.6, -46.8
+    # 4. West-Half Outdoor Badminton Court (Right side looking at Block C front; u=[-63.6, -50.2], v=[-52.9, -47.3]; tour_wk/f_024, walk_omh/f_015)
+    c_u0, c_u1 = -63.6, -50.2
+    c_v0, c_v1 = -52.9, -47.3
     c_uc, c_vc = 0.5 * (c_u0 + c_u1), 0.5 * (c_v0 + c_v1)
-    add_uv_box(bm_p, c_uc, c_vc, 14.0, 5.8, z_brick_top - 0.024, z_brick_top + 0.012, mat_idx=1)
+    add_uv_box(bm_p, c_uc, c_vc, 13.4, 5.6, z_brick_top - 0.024, z_brick_top + 0.012, mat_idx=1)
     lw = 0.06
     # All z planes >= 7mm apart: brick bottom=1.230, pad_bot=1.241, lv0=1.249, lu0=1.257, brick_top=1.265, pad_top=1.277, lu1=1.285, lv1=1.293
     z_lu0, z_lu1 = z_brick_top - 0.008, z_brick_top + 0.020
     z_lv0, z_lv1 = z_brick_top - 0.016, z_brick_top + 0.028
     for lv in (c_v0 + 0.15, c_v1 - 0.15):
-        add_uv_box(bm_p, c_uc, lv, 13.4, lw, z_lu0, z_lu1, mat_idx=5)
-    add_uv_box(bm_p, c_uc, c_vc, 13.4, lw, z_lu0, z_lu1, mat_idx=5)
-    for lu in (c_u0 + 0.30, c_u0 + 1.05, c_uc - 1.98, c_uc + 1.98, c_u1 - 1.05, c_u1 - 0.30):
-        add_uv_box(bm_p, lu, c_vc, lw, 5.5, z_lv0, z_lv1, mat_idx=5)
+        add_uv_box(bm_p, c_uc, lv, 13.0, lw, z_lu0, z_lu1, mat_idx=5)
+    add_uv_box(bm_p, c_uc, c_vc, 13.0, lw, z_lu0, z_lu1, mat_idx=5)
+    for lu in (c_u0 + 0.25, c_u0 + 1.00, c_uc - 1.98, c_uc + 1.98, c_u1 - 1.00, c_u1 - 0.25):
+        add_uv_box(bm_p, lu, c_vc, lw, 5.3, z_lv0, z_lv1, mat_idx=5)
     for nv in (c_v0 + 0.08, c_v1 - 0.08):
         add_uv_box(bm_p, c_uc, nv, 0.068, 0.068, z_brick_top - 0.029, z_brick_top + 1.55, mat_idx=4)
-    add_uv_box(bm_p, c_uc, c_vc, 0.024, (c_v1 - c_v0) - 0.12, z_brick_top + 0.78, z_brick_top + 1.53, mat_idx=5)
+    # Framed translucent-look badminton net (top white headband, bottom cord, vertical straps — strictly manifold & non-coplanar)
+    v_span_net = (c_v1 - c_v0) - 0.20  # v in [c_v0+0.10, c_v1-0.10], anchored cleanly 1.4cm inside each steel post
+    add_uv_box(bm_p, c_uc, c_vc, 0.032, v_span_net, z_brick_top + 1.49, z_brick_top + 1.54, mat_idx=5)
+    add_uv_box(bm_p, c_uc, c_vc, 0.024, v_span_net, z_brick_top + 0.78, z_brick_top + 0.805, mat_idx=9)
+    for z_grid in (z_brick_top + 0.96, z_brick_top + 1.14, z_brick_top + 1.32):
+        add_uv_box(bm_p, c_uc, c_vc, 0.014, v_span_net, z_grid, z_grid + 0.018, mat_idx=9)
+    for k_nv in range(1, 8):
+        nv_bar = (c_v0 + 0.10) + v_span_net * (k_nv / 8.0)
+        add_uv_box(bm_p, c_uc, nv_bar, 0.020, 0.018, z_brick_top + 0.792, z_brick_top + 1.502, mat_idx=9)
 
     # 5. West Central Ave Ground Terrace + Red-Curb + 3-Rail Stainless Balustrade (tour_wk/f_023, 6p8_c_15)
     add_uv_box(bm_p, -75.75, -50.10, 6.60, 9.10, z_plaza_datum - 0.35, z_plaza_datum - 0.012, mat_idx=1)
@@ -342,14 +350,14 @@ def build_cs_lawn_and_plaza(col_ext, col_land, mats, terrain_plane, cs_cfg=None,
     for ru0, ru1 in ((-72.10, -66.70), (-62.30, -43.00), (-38.60, -19.00), (-14.60, -9.50)):
         _add_steel_railing_uv(bm_p, ru0, ru1, -45.78, -45.78,
                               z_brick_top + 0.038, height=1.02, n_bars=3, n_posts=max(3, int((ru1 - ru0) / 3.2)), mat_idx=4)
-    for bu_bin in (-63.5, -49.0, -35.5, -13.2):
-        add_cylinder_uv(bm_p, bu_bin, -47.6, 0.22, z_brick_top - 0.025, z_brick_top + 0.85, segs=10, mat_idx=9)
+    for bu_bin in (-65.2, -48.5, -33.0, -14.5):
+        add_cylinder_uv(bm_p, bu_bin, -46.8, 0.22, z_brick_top - 0.025, z_brick_top + 0.85, segs=10, mat_idx=9)
 
     _compact_finalize(
         bm_p, "Block_C_North_Plaza", col_ext, mat_plaza,
         confidence="Measured",
-        sources=["walk_6p8/f_024", "tour_wk/f_023", "promo_3am/f_004", "drone_wm8/frame_020", "tour_px1/f_006"],
-        notes="Phase 5 Block C North Cafeteria Plaza: red-brick terrace, 9-bay (10-truss) open pergola + retracted center awnings, 14 green round tables, badminton court, West red curb & 3-bar steel railings."
+        sources=["walk_6p8/f_024", "tour_wk/f_023", "tour_wk/f_024", "walk_omh/f_015", "promo_3am/f_004", "drone_wm8/frame_020"],
+        notes="Phase 5 Block C North Cafeteria Plaza: red-brick terrace, 9-bay (10-truss) open pergola + retracted center awnings, West-half badminton court, Center/East 18 green round tables (3x6), West red curb & 3-bar steel railings."
     )
 
     # =========================================================================
