@@ -34,6 +34,8 @@
       "url": "https://isb.nu.edu.pk/NEW/assets/img/education/campus-1.webp",
       "local_path": "references/images/official/campus-1.webp",
       "date": "2025/2026",
+      "phase5_building_id": "Block_D (left) + 4 skybridges + Block_C (right)",
+      "temporal_class": "Post_BlockD_2025_2026",
       "depicts": "Block D (East) and Block C (West) joined by 5-level skybridges, 2 green gazebos",
       "perspective": "Aerial/elevated NE looking SW",
       "reliability": "High (Official university site)",
@@ -45,6 +47,8 @@
       "url": "https://isb.nu.edu.pk/NEW/assets/img/education/campus-8.webp",
       "local_path": "references/images/official/campus-8.webp",
       "date": "2025",
+      "phase5_building_id": "Block_D (primary) + Block_C (far right)",
+      "temporal_class": "During_BlockD_Completion_2025",
       "depicts": "Block D east/north facade nearing completion, Block C and Block A dome behind",
       "perspective": "Ground/low-elevated East looking WSW",
       "reliability": "High"
@@ -84,10 +88,12 @@
       "type": "official_photo",
       "url": "https://isb.nu.edu.pk/NEW/assets/img/education/fsc-photo-1.webp",
       "local_path": "references/images/official/fsc-photo-1.webp",
-      "date": "2022-2024",
-      "depicts": "Block C north facade (pre-strut/terrace-canopy or wide elevation), Block B edge right",
+      "date": "2024/2025",
+      "phase5_building_id": "Block_D (primary, mislabeled Block C in Phase 2)",
+      "temporal_class": "During_BlockD_Fitout_2024_2025",
+      "depicts": "Audit correction: Main building is Block D north elevation (4 corner slits, 5-bay L2 open loggia, no diagonal trusses); Block C visible only at far right edge.",
       "perspective": "CS Lawn looking SSE",
-      "reliability": "High"
+      "reliability": "High (Must not transfer Block D geometry to Block C)"
     },
     {
       "id": "IMG-OFF-07",
@@ -114,6 +120,8 @@
       "url": "https://www.youtube.com/watch?v=WM8yPT_qKfY",
       "local_path": "references/videos/WM8yPT_qKfY.mp4",
       "date": "2024-07-30",
+      "phase5_building_id": "Block_C (only; pre-Block-D pit)",
+      "temporal_class": "Transitional_Mid2024_StrutsOnly",
       "depicts": "Aerial orbit over Main Gate, solar carports, Block A/B roofs & solar, Block C front with diagonal struts, Cricket Ground, Futsal, Basketball, Banyan tree",
       "reliability": "High"
     },
@@ -132,6 +140,8 @@
       "url": "https://www.youtube.com/watch?v=WKkspjTVv5A",
       "local_path": "references/videos/WKkspjTVv5A.mp4",
       "date": "2026-03-24",
+      "phase5_building_id": "Block_C + Block_D + CS_Lawn_Plaza",
+      "temporal_class": "Current_Post_BlockD_2025_2026",
       "depicts": "2026 ground walkthrough: Main gate, avenue, Block A lobby, Auditorium, Block B, Block C/D side-by-side with skybridges, Outdoor pergola patio, B1 Cafeteria, Panoramic elevator, Top-floor veranda",
       "reliability": "High (Latest 2026 configuration)"
     },
@@ -141,6 +151,8 @@
       "url": "https://www.youtube.com/watch?v=bQrVWW9if0g",
       "local_path": "references/videos/bQrVWW9if0g.mp4",
       "date": "2023-01-23",
+      "phase5_building_id": "Block_C (only; unobstructed East/roof)",
+      "temporal_class": "Historical_Pre_BlockD_And_Pre_Strut_2023",
       "depicts": "264 kW rooftop solar arrays across Block A, B, C",
       "reliability": "High"
     },
@@ -180,6 +192,8 @@
       "local_path": "references/videos/3AMj9NSvKrI.mp4",
       "date": "2025-07",
       "epoch": "current_2025_2026",
+      "phase5_building_id": "Mixed: f_004 shows Block_C (right) + Block_D (left); f_019 shows Block_C only (reused pre-Block-D clip)",
+      "temporal_class": "Mixed_Current_2025_And_Historical_Reused_Clip",
       "depicts": "FAST Islamabad Fall 2025 Admissions drone & courtyard views: straight-on Block C+D North elevation, Block A aerial/ground front, Block B courtyard",
       "reliability": "High (Keystone ortho-like exterior elevation views of Block A, C, D)"
     },

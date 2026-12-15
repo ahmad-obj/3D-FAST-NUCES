@@ -62,7 +62,7 @@ def _add_pine_tree_uv(bm, cu, cv, z0, height, base_r, mat_trunk, mat_pine):
                 f.smooth = True
 
 
-def build_landscaping_and_details(parent_col, mats, terrain_plane, osm_features):
+def build_landscaping_and_details(parent_col, mats, terrain_plane, osm_features, include_block_c_and_cs_lawn=True):
     """Add authentic FAST Islamabad trees, hedges, planters, benches, lamps, rooftop AC units, cars, and Margalla backdrop."""
     mat_list = [
         mats["bark_brown"],     # 0 tree trunks
@@ -79,12 +79,13 @@ def build_landscaping_and_details(parent_col, mats, terrain_plane, osm_features)
 
     # --- 1. Trees & Planters ---
     bm_t = bmesh.new()
-    # Iconic Giant Banyan/Fig Tree in CS Lawn (u=-42, v=-22, drone_wm8/frame_016)
-    bx, by = uv_to_xy(-42.0, -22.0)
-    bz = terrain_z(bx, by, terrain_plane) + 0.10
-    add_cylinder_uv(bm_t, -42.0, -22.0, 5.4, bz - 0.2, bz + 0.48, segs=24, mat_idx=5)
-    add_cylinder_uv(bm_t, -42.0, -22.0, 4.9, bz + 0.45, bz + 0.52, segs=24, mat_idx=9)
-    _add_tree_canopy_uv(bm_t, -42.0, -22.0, bz + 0.5, trunk_h=3.6, canopy_r=8.2, mat_trunk=0, mat_canopy=2, seed=42)
+    # Iconic Giant Banyan/Fig Tree in CS Lawn (Phase 5 relocates this accurately inside CS_Lawn_Foliage)
+    if include_block_c_and_cs_lawn:
+        bx, by = uv_to_xy(-42.0, -22.0)
+        bz = terrain_z(bx, by, terrain_plane) + 0.10
+        add_cylinder_uv(bm_t, -42.0, -22.0, 5.4, bz - 0.2, bz + 0.48, segs=24, mat_idx=5)
+        add_cylinder_uv(bm_t, -42.0, -22.0, 4.9, bz + 0.45, bz + 0.52, segs=24, mat_idx=9)
+        _add_tree_canopy_uv(bm_t, -42.0, -22.0, bz + 0.5, trunk_h=3.6, canopy_r=8.2, mat_trunk=0, mat_canopy=2, seed=42)
 
     # Iconic Pine/Araucaria in Circular Planter North of FSM Lawn (u=-98.8, v=+44.0, drone_wm8/frame_002)
     px, py = uv_to_xy(-98.8, 44.0)
@@ -95,6 +96,8 @@ def build_landscaping_and_details(parent_col, mats, terrain_plane, osm_features)
     # White-and-red painted avenue trees lining Central Walkway (u=-84.5 & -77.2, v=-38..+64)
     for idx, tv in enumerate(range(-36, 66, 9)):
         for tu_off in (-3.8, 3.6):
+            if (not include_block_c_and_cs_lawn) and tu_off > 0 and tv <= 52:
+                continue
             tu = -80.8 + tu_off
             tx, ty = uv_to_xy(tu, tv)
             tz = terrain_z(tx, ty, terrain_plane) + 0.15
@@ -103,11 +106,12 @@ def build_landscaping_and_details(parent_col, mats, terrain_plane, osm_features)
 
     # Trees along East footpath of CS Lawn & around Basketball/Tennis courts & North boundary
     extra_trees = [
-        (-12.0, -32.0, 3.4), (-12.0, -14.0, 3.2), (-12.0, 8.0, 3.6), (-12.0, 26.0, 3.4),
         (-28.0, 74.0, 3.5), (-46.0, 74.0, 3.8), (-64.0, 74.0, 3.6), (-102.0, 78.0, 3.4),
         (8.0, 58.0, 3.0), (50.0, 56.0, 3.4), (50.0, 76.0, 3.2), (-5.0, -40.0, 3.2),
         (-112.0, -10.0, 2.8), (-112.0, 42.0, 2.8),
     ]
+    if include_block_c_and_cs_lawn:
+        extra_trees = [(-12.0, -32.0, 3.4), (-12.0, -14.0, 3.2), (-12.0, 8.0, 3.6), (-12.0, 26.0, 3.4)] + extra_trees
     for idx, (tu, tv, cr) in enumerate(extra_trees):
         tx, ty = uv_to_xy(tu, tv)
         tz = terrain_z(tx, ty, terrain_plane) + 0.12
@@ -140,9 +144,10 @@ def build_landscaping_and_details(parent_col, mats, terrain_plane, osm_features)
     ba_roof_z = terrain_z(*uv_to_xy(-136.45, 18.1), terrain_plane) + 0.35 + 15.75
     for av in range(-14, 52, 4):
         add_uv_box(bm_f, -121.6, av, 0.55, 0.95, ba_roof_z, ba_roof_z + 0.72, mat_idx=3)
-    bc_roof_z = terrain_z(*uv_to_xy(-40.82, -55.0), terrain_plane) + 0.25 + 31.65
-    for au in range(-68, -12, 3):
-        add_uv_box(bm_f, au, -57.2, 0.95, 0.55, bc_roof_z, bc_roof_z + 0.72, mat_idx=3)
+    if include_block_c_and_cs_lawn:
+        bc_roof_z = terrain_z(*uv_to_xy(-40.82, -55.0), terrain_plane) + 0.25 + 31.65
+        for au in range(-68, -12, 3):
+            add_uv_box(bm_f, au, -57.2, 0.95, 0.55, bc_roof_z, bc_roof_z + 0.72, mat_idx=3)
 
     # Representative parked cars under North solar carports (drone_wm8/frame_002)
     car_cols = [3, 7, 8]

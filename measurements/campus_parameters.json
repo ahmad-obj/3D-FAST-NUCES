@@ -54,7 +54,21 @@
       {"cu": -48.0, "cv": 74.0, "length_u": 56.0, "width_v": 5.4, "height_m": 2.95},
       {"cu": -50.0, "cv": 65.0, "length_u": 52.0, "width_v": 5.4, "height_m": 2.95},
       {"cu": -52.0, "cv": 56.0, "length_u": 48.0, "width_v": 5.4, "height_m": 2.95}
-    ]
+    ],
+    "cs_lawn": {
+      "u_range": [-78.05, -8.44],
+      "v_range": [-43.0, 52.5],
+      "south_retaining_steps_v_range": [-45.5, -42.5],
+      "south_walkway_v": -41.4,
+      "south_walkway_w": 2.4,
+      "east_walkway_u": -9.6,
+      "east_walkway_w": 2.6,
+      "central_ave_u": -80.7,
+      "central_ave_w": 4.2,
+      "banyan_planter": {"cu": -64.0, "cv": -22.5, "r_outer": 5.6, "r_mid": 4.9, "r_inner": 4.2, "canopy_r": 8.4},
+      "gazebo_sw": {"cu": -68.2, "cv": -39.2, "r": 2.85},
+      "gazebo_se": {"cu": -13.2, "cv": -39.2, "r": 2.85}
+    }
   },
   "buildings": {
     "Block_A_FSM": {
@@ -158,38 +172,45 @@
     },
     "Block_C_Computing": {
       "confidence": "Measured",
-      "sources": ["GIS-01 (1213959846)", "IMG-OFF-01", "VID-01", "VID-07 (f_004)", "VID-08 (f_006)"],
+      "sources": ["GIS-01 (1213959846)", "VID-01 (wm8_020)", "VID-02 (l93_003)", "VID-03 (tour_wk/f_022..030)", "VID-04 (solar_bq/f_001..004)", "VID-07 (promo_3am/f_004, f_019)", "VID-08 (tour_px1/f_006)", "VID-09 (walk_6p8/f_021, f_024)", "VID-10 (walk_omh/f_015)"],
       "footprint_uv": {"uc": -40.82, "vc": -68.85, "su": 62.70, "sv": 27.77},
       "shared_datum_plaza_z_m": 1.22,
-      "base_z_rel_plaza": 0.45,
+      "base_z_rel_plaza": 0.40,
       "bay_layout": {
-        "tower_w_m": 11.4,
-        "plaza_colonnade_bays": 12,
-        "diagonal_trusses": 11,
-        "mid_floor_window_cols": 13,
-        "upper_center_cols_l": 2,
-        "curtain_w_m": 8.4,
-        "upper_center_cols_mid": 3,
-        "upper_center_cols_r": 2
+        "tower_w_m": 8.60,
+        "corner_portal_w_m": 3.95,
+        "corner_pier_outer_m": 1.00,
+        "plaza_colonnade_bays": 16,
+        "plaza_colonnade_pairs": 8,
+        "diagonal_trusses": 10,
+        "mid_floor_center_cols": 15,
+        "mid_floor_flank_cols": 1,
+        "upper_center_groups": [3, 3, 3, 3, 3],
+        "upper_bay_pitch_m": 3.033,
+        "l2_recess_m": 3.60,
+        "l34_recess_m": 2.00,
+        "l57_recess_m": 2.80
       },
       "north_cafeteria_pergola": {
-        "u_min": -64.5,
-        "u_max": -17.0,
-        "v_min": -54.4,
-        "v_max": -46.2,
-        "pergola_h_m": 5.1,
-        "table_rows": 3,
+        "u_min": -64.00,
+        "u_max": -17.60,
+        "v_min": -54.96,
+        "v_max": -47.10,
+        "plaza_v_min": -54.96,
+        "plaza_v_max": -45.50,
+        "pergola_h_m": 4.95,
+        "table_rows": 2,
         "tables_per_row": 7,
-        "sources": ["VID-09 (walk_6p8/f_021, f_024)", "VID-10 (walk_omh/f_015)", "VID-03 (tour_wk/f_023, f_024)", "IMG-OFF-INT (students-5)"]
+        "sources": ["VID-09 (walk_6p8/f_021, f_024)", "VID-10 (walk_omh/f_015)", "VID-03 (tour_wk/f_023, f_024)", "VID-07 (promo_3am/f_004)", "VID-01 (wm8_020)"]
       },
       "heights_above_plaza_m": {
-        "g_l1_top": 7.85,
-        "l2_top": 11.45,
-        "l3_top": 15.25,
-        "l4_cornice_top": 19.25,
-        "l7_roof_top": 31.65,
-        "penthouse_top": 34.35,
-        "uncertainty_m": 3.6
+        "g_l1_top": 9.35,
+        "l2_top": 13.20,
+        "l3_top": 17.25,
+        "l4_cornice_top": 21.65,
+        "l7_roof_top": 33.40,
+        "penthouse_top": 35.95,
+        "uncertainty_m": 0.65
       }
     },
     "Block_D_Computing": {

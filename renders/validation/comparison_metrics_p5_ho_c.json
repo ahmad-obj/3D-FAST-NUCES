@@ -1,0 +1,216 @@
+{
+  "ho_c_25hd": {
+    "fit_rms_px": 28.64,
+    "fit_rms_pct_w": 1.446,
+    "eval_rms_px": 49.2,
+    "eval_rms_pct_w": 2.485,
+    "arch_masked_edges": {
+      "precision": 0.5686,
+      "recall": 0.4095,
+      "f1": 0.4761,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5672,
+      "recall": 0.3934,
+      "f1": 0.4646,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "C_Fin_Bay0_Top",
+        "obs": [
+          702.0,
+          204.0
+        ],
+        "proj": [
+          763.08,
+          220.28
+        ],
+        "err_px": 63.22,
+        "err_pct_w": 3.193
+      },
+      {
+        "name": "C_Penthouse_NW_Canopy",
+        "obs": [
+          842.0,
+          198.0
+        ],
+        "proj": [
+          870.59,
+          203.23
+        ],
+        "err_px": 29.06,
+        "err_pct_w": 1.468
+      }
+    ],
+    "baseline_arch_f1": 0.4912,
+    "delta_arch_f1": -0.0151
+  },
+  "ho_c_campus1": {
+    "fit_rms_px": 28.9,
+    "fit_rms_pct_w": 0.753,
+    "eval_rms_px": 52.15,
+    "eval_rms_pct_w": 1.358,
+    "arch_masked_edges": {
+      "precision": 0.5881,
+      "recall": 0.2993,
+      "f1": 0.3967,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5881,
+      "recall": 0.2993,
+      "f1": 0.3967,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "C_L2_Canopy_NE",
+        "obs": [
+          3688.0,
+          1468.0
+        ],
+        "proj": [
+          3698.89,
+          1405.75
+        ],
+        "err_px": 63.19,
+        "err_pct_w": 1.646
+      },
+      {
+        "name": "C_Penthouse_NE_Roof",
+        "obs": [
+          3576.0,
+          424.0
+        ],
+        "proj": [
+          3565.86,
+          460.67
+        ],
+        "err_px": 38.04,
+        "err_pct_w": 0.991
+      }
+    ],
+    "baseline_arch_f1": 0.4002,
+    "delta_arch_f1": -0.0035
+  },
+  "ho_c_wm8_022": {
+    "fit_rms_px": 23.55,
+    "fit_rms_pct_w": 1.84,
+    "eval_rms_px": 26.26,
+    "eval_rms_pct_w": 2.052,
+    "arch_masked_edges": {
+      "precision": 0.7441,
+      "recall": 0.3691,
+      "f1": 0.4934,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.7441,
+      "recall": 0.369,
+      "f1": 0.4933,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "C_Lawn_Banyan_Center",
+        "obs": [
+          462.0,
+          526.0
+        ],
+        "proj": [
+          449.86,
+          523.77
+        ],
+        "err_px": 12.35,
+        "err_pct_w": 0.965
+      },
+      {
+        "name": "C_NW_tower_base",
+        "obs": [
+          216.0,
+          560.0
+        ],
+        "proj": [
+          221.19,
+          525.36
+        ],
+        "err_px": 35.03,
+        "err_pct_w": 2.737
+      }
+    ],
+    "baseline_arch_f1": 0.4734,
+    "delta_arch_f1": 0.02
+  },
+  "ho_c_omh_015": {
+    "fit_rms_px": 9.26,
+    "fit_rms_pct_w": 1.447,
+    "eval_rms_px": 4.57,
+    "eval_rms_pct_w": 0.714,
+    "arch_masked_edges": {
+      "precision": 0.6902,
+      "recall": 0.6104,
+      "f1": 0.6478,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.7013,
+      "recall": 0.5298,
+      "f1": 0.6036,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "C_G1_Fascia_NE",
+        "obs": [
+          636.0,
+          68.0
+        ],
+        "proj": [
+          631.74,
+          69.65
+        ],
+        "err_px": 4.57,
+        "err_pct_w": 0.714
+      }
+    ],
+    "baseline_arch_f1": 0.5938,
+    "delta_arch_f1": 0.054
+  },
+  "ho_c_students1": {
+    "fit_rms_px": 35.6,
+    "fit_rms_pct_w": 4.45,
+    "eval_rms_px": 6.69,
+    "eval_rms_pct_w": 0.836,
+    "arch_masked_edges": {
+      "precision": 0.5306,
+      "recall": 0.3204,
+      "f1": 0.3995,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.525,
+      "recall": 0.3196,
+      "f1": 0.3973,
+      "masked": false
+    },
+    "eval_details": [
+      {
+        "name": "C_L2_Canopy_NE",
+        "obs": [
+          28.0,
+          112.0
+        ],
+        "proj": [
+          26.89,
+          105.4
+        ],
+        "err_px": 6.69,
+        "err_pct_w": 0.836
+      }
+    ],
+    "baseline_arch_f1": 0.4481,
+    "delta_arch_f1": -0.0486
+  }
+}

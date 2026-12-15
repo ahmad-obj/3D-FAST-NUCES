@@ -21,7 +21,7 @@ _MASK_EXCLUDE_PREFIXES = (
     "Terrain_Master", "Ground_Master", "Lawn_", "Pitch_", "Court_",
     "Road_", "Service_", "Path_", "North_Parking", "East_Parking",
     "BlockA_North_Driveway", "Campus_Perimeter_Wall", "FSM_Courtyard_Foliage",
-    "Block_B_Courtyard_Foliage", "Campus_Vegetation",
+    "Block_B_Courtyard_Foliage", "CS_Lawn_Foliage", "Campus_Vegetation",
 )
 
 
@@ -53,7 +53,7 @@ def _apply_blender_camera(cam_obj, info, w_orig, h_orig):
     cam_obj.matrix_world = mat_w
 
 
-def _render_arch_masks(scene, cam_map, out_dir, rw_rh_map):
+def _render_arch_masks(scene, cam_map, out_dir, rw_rh_map, cal_data=None):
     """Render fast flat white-on-black architectural masks using Workbench."""
     mask_dir = os.path.join(out_dir, "masks")
     os.makedirs(mask_dir, exist_ok=True)
@@ -83,12 +83,21 @@ def _render_arch_masks(scene, cam_map, out_dir, rw_rh_map):
 
     for cname, cam_obj in cam_map.items():
         rw, rh = rw_rh_map[cname]
+        ex_objs = []
+        if cal_data and cname in cal_data:
+            for oname in cal_data[cname].get("exclude_mask_objs", []):
+                o = bpy.data.objects.get(oname)
+                if o and not o.hide_render:
+                    o.hide_render = True
+                    ex_objs.append(o)
         scene.camera = cam_obj
         scene.render.resolution_x = rw
         scene.render.resolution_y = rh
         scene.render.resolution_percentage = 100
         scene.render.filepath = os.path.join(mask_dir, f"{cname}.png")
         bpy.ops.render.render(write_still=True)
+        for o in ex_objs:
+            o.hide_render = False
 
     # Restore exact scene state cleanly without saving
     for name, (hr, col) in hidden_state.items():
@@ -165,7 +174,7 @@ def render_in_blender(tag: str, cams_filter=None, max_w: int = 1280, samples: in
         rw_rh_map[cname] = (rw, rh)
 
     if render_masks and rendered_cams:
-        _render_arch_masks(scene, rendered_cams, out_dir, rw_rh_map)
+        _render_arch_masks(scene, rendered_cams, out_dir, rw_rh_map, cal_data=cal)
 
     if not skip_overviews and not cams_filter:
         ov_dir = os.path.join(out_dir, "overview")
@@ -291,6 +300,13 @@ def _compose_region_sheet(cname, ref_bgr, mod_bgr, out_path):
             ("2. Chamfer Portal & Veranda", (0.18, 0.25, 0.82, 0.78)),
             ("3. Helical Stair & Wing Bays", (0.04, 0.22, 0.46, 0.82)),
             ("4. Front Garden, Fountain & Paths", (0.12, 0.55, 0.90, 0.98)),
+        ]
+    elif "cam_c_" in cname or "ho_c_" in cname:
+        crops = [
+            ("1. Upper L5-L7 Grid & Penthouses", (0.14, 0.08, 0.86, 0.45)),
+            ("2. Mid L2-L4 Canopies & Corner Towers", (0.12, 0.25, 0.88, 0.65)),
+            ("3. Lower G+L1 Slits & Diagonal Trusses", (0.12, 0.45, 0.88, 0.85)),
+            ("4. North Plaza Pergola / CS Lawn / Bridge", (0.05, 0.50, 0.95, 0.96)),
         ]
     elif "0w" in cname or "courtyard_f022" in cname:
         crops = [
