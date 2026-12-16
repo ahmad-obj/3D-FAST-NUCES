@@ -5,20 +5,21 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.5233,
-      "recall": 0.3858,
-      "f1": 0.4442,
+      "precision": 0.5242,
+      "recall": 0.387,
+      "f1": 0.4453,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.5233,
-      "recall": 0.3858,
-      "f1": 0.4442,
+      "precision": 0.5242,
+      "recall": 0.387,
+      "f1": 0.4453,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.4266,
-    "delta_arch_f1": 0.0176
+    "delta_arch_f1": 0.0187
   },
   "cam_c_px1_006": {
     "fit_rms_px": 30.24,
@@ -26,20 +27,21 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.5379,
-      "recall": 0.4542,
-      "f1": 0.4925,
+      "precision": 0.5384,
+      "recall": 0.454,
+      "f1": 0.4926,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.5379,
-      "recall": 0.3972,
-      "f1": 0.457,
+      "precision": 0.5384,
+      "recall": 0.3971,
+      "f1": 0.4571,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.4788,
-    "delta_arch_f1": 0.0137
+    "delta_arch_f1": 0.0138
   },
   "cam_c_3am_004": {
     "fit_rms_px": 24.69,
@@ -47,20 +49,21 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.588,
-      "recall": 0.4677,
-      "f1": 0.521,
+      "precision": 0.5876,
+      "recall": 0.4669,
+      "f1": 0.5203,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.588,
-      "recall": 0.456,
-      "f1": 0.5136,
+      "precision": 0.5876,
+      "recall": 0.4551,
+      "f1": 0.5129,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.5194,
-    "delta_arch_f1": 0.0016
+    "delta_arch_f1": 0.0009
   },
   "cam_c_3am_019": {
     "fit_rms_px": 33.48,
@@ -68,20 +71,21 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.6939,
-      "recall": 0.3642,
-      "f1": 0.4777,
+      "precision": 0.6941,
+      "recall": 0.3646,
+      "f1": 0.4781,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.6928,
-      "recall": 0.3516,
-      "f1": 0.4664,
+      "precision": 0.693,
+      "recall": 0.352,
+      "f1": 0.4669,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
-    "baseline_arch_f1": 0.4695,
-    "delta_arch_f1": 0.0082
+    "baseline_arch_f1": 0.4694,
+    "delta_arch_f1": 0.0087
   },
   "cam_c_l93_003": {
     "fit_rms_px": 33.96,
@@ -89,20 +93,21 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.3835,
-      "recall": 0.4081,
-      "f1": 0.3954,
+      "precision": 0.3837,
+      "recall": 0.4094,
+      "f1": 0.3961,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.3835,
-      "recall": 0.3677,
-      "f1": 0.3754,
+      "precision": 0.3837,
+      "recall": 0.3688,
+      "f1": 0.3761,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.3853,
-    "delta_arch_f1": 0.0101
+    "delta_arch_f1": 0.0108
   },
   "cam_c_bq_004": {
     "fit_rms_px": 35.5,
@@ -121,6 +126,7 @@
       "f1": 0.6037,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.595,
     "delta_arch_f1": 0.0088
@@ -131,20 +137,21 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.8139,
-      "recall": 0.4987,
-      "f1": 0.6185,
+      "precision": 0.8134,
+      "recall": 0.498,
+      "f1": 0.6178,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.8139,
-      "recall": 0.4987,
-      "f1": 0.6185,
+      "precision": 0.8134,
+      "recall": 0.498,
+      "f1": 0.6178,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.6081,
-    "delta_arch_f1": 0.0104
+    "delta_arch_f1": 0.0097
   },
   "cam_c_wm8_002": {
     "fit_rms_px": 40.14,
@@ -152,17 +159,18 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.7382,
+      "precision": 0.7383,
       "recall": 0.3776,
       "f1": 0.4996,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.7382,
+      "precision": 0.7383,
       "recall": 0.3764,
       "f1": 0.4986,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
     "baseline_arch_f1": 0.4969,
     "delta_arch_f1": 0.0027
@@ -173,19 +181,20 @@
     "eval_rms_px": null,
     "eval_rms_pct_w": null,
     "arch_masked_edges": {
-      "precision": 0.608,
-      "recall": 0.2313,
-      "f1": 0.3351,
+      "precision": 0.6052,
+      "recall": 0.2251,
+      "f1": 0.3282,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.5851,
-      "recall": 0.2351,
-      "f1": 0.3354,
+      "precision": 0.5811,
+      "recall": 0.2299,
+      "f1": 0.3295,
       "masked": false
     },
+    "mask_mode": "shared_union",
     "eval_details": [],
-    "baseline_arch_f1": 0.4108,
-    "delta_arch_f1": -0.0757
+    "baseline_arch_f1": 0.4101,
+    "delta_arch_f1": -0.0819
   }
 }

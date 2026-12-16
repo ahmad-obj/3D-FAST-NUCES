@@ -315,11 +315,11 @@ def build_cs_lawn_and_plaza(col_ext, col_land, mats, terrain_plane, cs_cfg=None,
             tu_tab = -47.60 + c_i * 5.80
             _add_picnic_table_uv(bm_p, tu_tab, tv_tab, z_brick_top, mat_green=3, mat_steel=4)
 
-    # 4. West-Half Outdoor Badminton Court (Right side looking at Block C front; u=[-63.6, -50.2], v=[-52.9, -47.3]; tour_wk/f_024, walk_omh/f_015)
-    c_u0, c_u1 = -63.6, -50.2
-    c_v0, c_v1 = -52.9, -47.3
+    # 4. West-Half Outdoor Badminton Court (Right side looking at Block C front; u=[-65.8, -52.4], v=[-51.8, -47.2] leaving colonnade promenade clear; tour_wk/f_024, walk_omh/f_015)
+    c_u0, c_u1 = -65.8, -52.4
+    c_v0, c_v1 = -51.8, -47.2
     c_uc, c_vc = 0.5 * (c_u0 + c_u1), 0.5 * (c_v0 + c_v1)
-    add_uv_box(bm_p, c_uc, c_vc, 13.4, 5.6, z_brick_top - 0.024, z_brick_top + 0.012, mat_idx=1)
+    add_uv_box(bm_p, c_uc, c_vc, 13.4, 4.6, z_brick_top - 0.024, z_brick_top + 0.012, mat_idx=1)
     lw = 0.06
     # All z planes >= 7mm apart: brick bottom=1.230, pad_bot=1.241, lv0=1.249, lu0=1.257, brick_top=1.265, pad_top=1.277, lu1=1.285, lv1=1.293
     z_lu0, z_lu1 = z_brick_top - 0.008, z_brick_top + 0.020
@@ -328,7 +328,7 @@ def build_cs_lawn_and_plaza(col_ext, col_land, mats, terrain_plane, cs_cfg=None,
         add_uv_box(bm_p, c_uc, lv, 13.0, lw, z_lu0, z_lu1, mat_idx=5)
     add_uv_box(bm_p, c_uc, c_vc, 13.0, lw, z_lu0, z_lu1, mat_idx=5)
     for lu in (c_u0 + 0.25, c_u0 + 1.00, c_uc - 1.98, c_uc + 1.98, c_u1 - 1.00, c_u1 - 0.25):
-        add_uv_box(bm_p, lu, c_vc, lw, 5.3, z_lv0, z_lv1, mat_idx=5)
+        add_uv_box(bm_p, lu, c_vc, lw, 4.3, z_lv0, z_lv1, mat_idx=5)
     for nv in (c_v0 + 0.08, c_v1 - 0.08):
         add_uv_box(bm_p, c_uc, nv, 0.068, 0.068, z_brick_top - 0.029, z_brick_top + 1.55, mat_idx=4)
     # Framed translucent-look badminton net (top white headband, bottom cord, vertical straps — strictly manifold & non-coplanar)

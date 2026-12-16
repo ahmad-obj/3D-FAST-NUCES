@@ -53,7 +53,7 @@ def _apply_blender_camera(cam_obj, info, w_orig, h_orig):
     cam_obj.matrix_world = mat_w
 
 
-def _render_arch_masks(scene, cam_map, out_dir, rw_rh_map, cal_data=None):
+def _render_arch_masks(scene, cam_map, out_dir, rw_rh_map, cal_data=None, hide_foliage=False):
     """Render fast flat white-on-black architectural masks using Workbench."""
     mask_dir = os.path.join(out_dir, "masks")
     os.makedirs(mask_dir, exist_ok=True)
@@ -114,7 +114,8 @@ def _render_arch_masks(scene, cam_map, out_dir, rw_rh_map, cal_data=None):
 
 def render_in_blender(tag: str, cams_filter=None, max_w: int = 1280, samples: int = 16,
                       clay_override: bool = False, cameras_file: str = None,
-                      skip_overviews: bool = False, render_masks: bool = True):
+                      skip_overviews: bool = False, render_masks: bool = True,
+                      hide_foliage: bool = False):
     global bpy
     import bpy
 
@@ -141,6 +142,13 @@ def render_in_blender(tag: str, cams_filter=None, max_w: int = 1280, samples: in
             if obj.type == 'MESH' and obj.data.materials:
                 if obj.name.startswith(("Block_", "FAST_", "Site_")):
                     obj.data.materials[0] = clay
+
+    foliage_hidden = []
+    if hide_foliage:
+        for obj in bpy.data.objects:
+            if obj.type == 'MESH' and (obj.name.endswith("_Foliage") or obj.name.startswith("Campus_Vegetation")):
+                foliage_hidden.append((obj, obj.hide_render))
+                obj.hide_render = True
 
     cam_col = bpy.data.collections.get("05_Cameras_And_Lights") or scene.collection
     rendered_cams = {}
@@ -174,7 +182,10 @@ def render_in_blender(tag: str, cams_filter=None, max_w: int = 1280, samples: in
         rw_rh_map[cname] = (rw, rh)
 
     if render_masks and rendered_cams:
-        _render_arch_masks(scene, rendered_cams, out_dir, rw_rh_map, cal_data=cal)
+        _render_arch_masks(scene, rendered_cams, out_dir, rw_rh_map, cal_data=cal, hide_foliage=hide_foliage)
+
+    for obj, prev_hr in foliage_hidden:
+        obj.hide_render = prev_hr
 
     if not skip_overviews and not cams_filter:
         ov_dir = os.path.join(out_dir, "overview")
@@ -344,7 +355,8 @@ def _compose_region_sheet(cname, ref_bgr, mod_bgr, out_path):
 
 
 def compose_comparisons(tag: str, baseline_tag: str = None, cams_filter=None,
-                        cameras_file: str = None, landmarks_file: str = None):
+                        cameras_file: str = None, landmarks_file: str = None,
+                        shared_mask: bool = False, metrics_out: str = None):
     import cv2
     import numpy as np
 
@@ -381,6 +393,11 @@ def compose_comparisons(tag: str, baseline_tag: str = None, cams_filter=None,
         mask_g = cv2.imread(mask_path, cv2.IMREAD_GRAYSCALE) if os.path.exists(mask_path) else None
         if mask_g is not None and mask_g.shape[:2] != (rh, rw):
             mask_g = cv2.resize(mask_g, (rw, rh), interpolation=cv2.INTER_NEAREST)
+        if shared_mask and baseline_tag:
+            b_mask_p = os.path.join(BASE_DIR, "renders", "cam_match", baseline_tag, "masks", f"{cname}.png")
+            if os.path.exists(b_mask_p):
+                b_mask = cv2.resize(cv2.imread(b_mask_p, cv2.IMREAD_GRAYSCALE), (rw, rh), interpolation=cv2.INTER_NEAREST)
+                mask_g = cv2.bitwise_or(mask_g, b_mask) if mask_g is not None else b_mask
 
         # Compute landmark projections from mesh vertices when available
         lm_eval = _project_landmarks_cv(info, mesh_lms)
@@ -457,12 +474,14 @@ def compose_comparisons(tag: str, baseline_tag: str = None, cams_filter=None,
             "eval_rms_pct_w": round(100.0 * eval_rms / float(info["width"]), 3) if eval_rms is not None else None,
             "arch_masked_edges": arch_m,
             "unmasked_edges": unmasked_m,
+            "mask_mode": "shared_union" if (shared_mask and baseline_tag) else "model_mask",
             "eval_details": lm_eval["eval"],
             **ba_info,
         }
         print(f"[compose:{tag}] {cname} -> ArchF1={arch_m['f1']:.3f} (Unmasked={unmasked_m['f1']:.3f}) FitRMS={fit_rms:.1f}px{eval_str}")
 
-    met_p = os.path.join(val_dir, f"comparison_metrics_{tag}.json")
+    met_p = os.path.abspath(metrics_out) if metrics_out else os.path.join(val_dir, f"comparison_metrics_{tag}.json")
+    os.makedirs(os.path.dirname(met_p), exist_ok=True)
     with open(met_p, "w") as f:
         json.dump(metrics, f, indent=2)
     print(f"Wrote {met_p}")
@@ -482,6 +501,9 @@ def main():
     ap.add_argument("--landmarks-file", default=None)
     ap.add_argument("--skip-overviews", action="store_true")
     ap.add_argument("--no-masks", action="store_true")
+    ap.add_argument("--hide-foliage", action="store_true", help="Hide *_Foliage & Campus_Vegetation during render + mask for isolated arch comparisons.")
+    ap.add_argument("--shared-mask", action="store_true", help="Combine tag & baseline_tag masks (union) for strictly shared visibility evaluation.")
+    ap.add_argument("--metrics-out", default=None, help="Explicit output JSON path for compose metrics.")
     args = ap.parse_args(argv)
 
     if args.mode == "render":
@@ -489,11 +511,13 @@ def main():
             args.tag, cams_filter=args.cams, max_w=args.max_w, samples=args.samples,
             clay_override=args.clay_override, cameras_file=args.cameras_file,
             skip_overviews=args.skip_overviews, render_masks=not args.no_masks,
+            hide_foliage=args.hide_foliage,
         )
     else:
         compose_comparisons(
             args.tag, baseline_tag=args.baseline_tag, cams_filter=args.cams,
             cameras_file=args.cameras_file, landmarks_file=args.landmarks_file,
+            shared_mask=args.shared_mask, metrics_out=args.metrics_out,
         )
 
 

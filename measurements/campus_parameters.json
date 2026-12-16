@@ -201,7 +201,7 @@
         "pergola_h_m": 4.95,
         "table_rows": 3,
         "tables_per_row": 6,
-        "badminton_court_u_range": [-63.6, -50.2],
+        "badminton_court_u_range": [-65.8, -52.4],
         "sources": ["VID-09 (walk_6p8/f_021, f_024)", "VID-10 (walk_omh/f_015)", "VID-03 (tour_wk/f_023, f_024)", "VID-07 (promo_3am/f_004)", "VID-01 (wm8_020)"]
       },
       "heights_above_plaza_m": {

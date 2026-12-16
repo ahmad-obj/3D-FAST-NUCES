@@ -5,17 +5,18 @@
     "eval_rms_px": 32.3,
     "eval_rms_pct_w": 2.524,
     "arch_masked_edges": {
-      "precision": 0.6194,
-      "recall": 0.4205,
-      "f1": 0.5009,
+      "precision": 0.6195,
+      "recall": 0.42,
+      "f1": 0.5006,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.6194,
-      "recall": 0.4186,
-      "f1": 0.4996,
+      "precision": 0.6195,
+      "recall": 0.4181,
+      "f1": 0.4993,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "B_Dome_apex",
@@ -71,7 +72,7 @@
       }
     ],
     "baseline_arch_f1": 0.4982,
-    "delta_arch_f1": 0.0027
+    "delta_arch_f1": 0.0024
   },
   "ho_b_0w_b17": {
     "fit_rms_px": 6.38,
@@ -79,17 +80,18 @@
     "eval_rms_px": 46.7,
     "eval_rms_pct_w": 7.297,
     "arch_masked_edges": {
-      "precision": 0.4041,
-      "recall": 0.3769,
-      "f1": 0.39,
+      "precision": 0.4034,
+      "recall": 0.3761,
+      "f1": 0.3893,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.4136,
-      "recall": 0.3879,
-      "f1": 0.4003,
+      "precision": 0.4129,
+      "recall": 0.3871,
+      "f1": 0.3996,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "B_Fount_Rim_NE",
@@ -132,7 +134,7 @@
       }
     ],
     "baseline_arch_f1": 0.3859,
-    "delta_arch_f1": 0.0041
+    "delta_arch_f1": 0.0034
   },
   "ho_b_omh_b12": {
     "fit_rms_px": 24.16,
@@ -140,17 +142,18 @@
     "eval_rms_px": 28.13,
     "eval_rms_pct_w": 4.395,
     "arch_masked_edges": {
-      "precision": 0.5727,
-      "recall": 0.477,
+      "precision": 0.5726,
+      "recall": 0.4771,
       "f1": 0.5205,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.5741,
-      "recall": 0.4328,
-      "f1": 0.4935,
+      "precision": 0.574,
+      "recall": 0.4329,
+      "f1": 0.4936,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "B_N_Wing_mid_L1",
@@ -188,17 +191,18 @@
     "eval_rms_px": 103.86,
     "eval_rms_pct_w": 8.114,
     "arch_masked_edges": {
-      "precision": 0.3661,
-      "recall": 0.2996,
-      "f1": 0.3295,
+      "precision": 0.3659,
+      "recall": 0.2999,
+      "f1": 0.3296,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.3661,
-      "recall": 0.2696,
-      "f1": 0.3105,
+      "precision": 0.3659,
+      "recall": 0.2699,
+      "f1": 0.3107,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "B_E_Wing_mid_L1",
@@ -228,7 +232,7 @@
       }
     ],
     "baseline_arch_f1": 0.4139,
-    "delta_arch_f1": -0.0844
+    "delta_arch_f1": -0.0843
   },
   "ho_b_0w_b18": {
     "fit_rms_px": 14.24,
@@ -237,16 +241,17 @@
     "eval_rms_pct_w": 2.571,
     "arch_masked_edges": {
       "precision": 0.639,
-      "recall": 0.4976,
-      "f1": 0.5595,
+      "recall": 0.4975,
+      "f1": 0.5594,
       "masked": true
     },
     "unmasked_edges": {
       "precision": 0.639,
       "recall": 0.2841,
-      "f1": 0.3934,
+      "f1": 0.3933,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "B_Domelet_North_apex",
@@ -289,6 +294,6 @@
       }
     ],
     "baseline_arch_f1": 0.5521,
-    "delta_arch_f1": 0.0074
+    "delta_arch_f1": 0.0073
   }
 }

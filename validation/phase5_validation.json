@@ -1,6 +1,6 @@
 {
   "phase": 5,
-  "blend_file": "FAST_Islamabad_Phase5_BlockC_Fidelity.blend",
+  "blend_file": "FAST_Islamabad_Phase5_1_BlockC_Corrections.blend",
   "categories": {
     "A_spatial_accuracy": {
       "gis_footprint_checks": [
@@ -411,41 +411,41 @@
         "cam_c_wk_023": 0.4101
       },
       "phase5_final_pass2_arch_f1": {
-        "cam_c_wm8_020": 0.4442,
-        "cam_c_px1_006": 0.4925,
-        "cam_c_3am_004": 0.521,
-        "cam_c_3am_019": 0.4777,
-        "cam_c_l93_003": 0.3954,
+        "cam_c_wm8_020": 0.4453,
+        "cam_c_px1_006": 0.4926,
+        "cam_c_3am_004": 0.5203,
+        "cam_c_3am_019": 0.4782,
+        "cam_c_l93_003": 0.3961,
         "cam_c_bq_004": 0.6038,
-        "cam_c_bq_001": 0.6185,
+        "cam_c_bq_001": 0.6178,
         "cam_c_wm8_002": 0.4996,
-        "cam_c_wk_023": 0.3351
+        "cam_c_wk_023": 0.3301
       },
       "phase5_vs_phase4_block_c_arch_f1": {
         "cam_c_wm8_020": {
           "p4_f1": 0.4432,
-          "p5_f1": 0.4442,
-          "delta": 0.001
+          "p5_f1": 0.4453,
+          "delta": 0.0021
         },
         "cam_c_px1_006": {
           "p4_f1": 0.499,
-          "p5_f1": 0.4925,
-          "delta": -0.0065
+          "p5_f1": 0.4926,
+          "delta": -0.0064
         },
         "cam_c_3am_004": {
           "p4_f1": 0.5213,
-          "p5_f1": 0.521,
-          "delta": -0.0003
+          "p5_f1": 0.5203,
+          "delta": -0.001
         },
         "cam_c_3am_019": {
           "p4_f1": 0.485,
-          "p5_f1": 0.4777,
-          "delta": -0.0073
+          "p5_f1": 0.4782,
+          "delta": -0.0068
         },
         "cam_c_l93_003": {
           "p4_f1": 0.4073,
-          "p5_f1": 0.3954,
-          "delta": -0.0119
+          "p5_f1": 0.3961,
+          "delta": -0.0112
         },
         "cam_c_bq_004": {
           "p4_f1": 0.4804,
@@ -454,8 +454,8 @@
         },
         "cam_c_bq_001": {
           "p4_f1": 0.5641,
-          "p5_f1": 0.6185,
-          "delta": 0.0544
+          "p5_f1": 0.6178,
+          "delta": 0.0537
         },
         "cam_c_wm8_002": {
           "p4_f1": 0.4875,
@@ -463,17 +463,127 @@
           "delta": 0.0121
         },
         "cam_c_wk_023": {
-          "p4_f1": 0.3627,
-          "p5_f1": 0.3351,
-          "delta": -0.0276
+          "p4_f1": 0.3668,
+          "p5_f1": 0.3301,
+          "delta": -0.0367
+        }
+      },
+      "phase5_1_arch_only_vs_phase4_block_c_arch_f1": {
+        "cam_c_wm8_020": {
+          "p4_arch_f1": 0.4454,
+          "p5_1_arch_f1": 0.4393,
+          "delta": -0.0061,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_px1_006": {
+          "p4_arch_f1": 0.4978,
+          "p5_1_arch_f1": 0.5001,
+          "delta": 0.0023,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_3am_004": {
+          "p4_arch_f1": 0.5244,
+          "p5_1_arch_f1": 0.5209,
+          "delta": -0.0035,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_3am_019": {
+          "p4_arch_f1": 0.4819,
+          "p5_1_arch_f1": 0.482,
+          "delta": 0.0001,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_l93_003": {
+          "p4_arch_f1": 0.4108,
+          "p5_1_arch_f1": 0.4046,
+          "delta": -0.0062,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_bq_004": {
+          "p4_arch_f1": 0.4741,
+          "p5_1_arch_f1": 0.6004,
+          "delta": 0.1263,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_bq_001": {
+          "p4_arch_f1": 0.5454,
+          "p5_1_arch_f1": 0.5729,
+          "delta": 0.0275,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_wm8_002": {
+          "p4_arch_f1": 0.4704,
+          "p5_1_arch_f1": 0.476,
+          "delta": 0.0056,
+          "mask_mode": "shared_union"
+        },
+        "cam_c_wk_023": {
+          "p4_arch_f1": 0.3551,
+          "p5_1_arch_f1": 0.3851,
+          "delta": 0.03,
+          "mask_mode": "shared_union"
         }
       },
       "phase5_heldout_arch_f1": {
-        "ho_c_25hd": 0.4789,
+        "ho_c_25hd": 0.4784,
         "ho_c_campus1": 0.4117,
-        "ho_c_wm8_022": 0.4918,
-        "ho_c_omh_015": 0.6676,
-        "ho_c_students1": 0.3979
+        "ho_c_wm8_022": 0.4924,
+        "ho_c_omh_015": 0.6464,
+        "ho_c_students1": 0.3997
+      },
+      "phase5_1_independent_heldout_full_f1": {
+        "ho_ind_wm8_001": {
+          "p4_f1": 0.4724,
+          "p5_1_f1": 0.4782,
+          "delta": 0.0058
+        },
+        "ho_ind_l93_014": {
+          "p4_f1": 0.318,
+          "p5_1_f1": 0.319,
+          "delta": 0.001
+        },
+        "ho_ind_3am_005": {
+          "p4_f1": 0.4068,
+          "p5_1_f1": 0.4222,
+          "delta": 0.0154
+        },
+        "ho_ind_px1_002": {
+          "p4_f1": 0.4298,
+          "p5_1_f1": 0.4337,
+          "delta": 0.0039
+        },
+        "ho_ind_6p8_002": {
+          "p4_f1": 0.4021,
+          "p5_1_f1": 0.4205,
+          "delta": 0.0184
+        }
+      },
+      "phase5_1_independent_heldout_arch_f1": {
+        "ho_ind_wm8_001": {
+          "p4_arch_f1": 0.462,
+          "p5_1_arch_f1": 0.4529,
+          "delta": -0.0091
+        },
+        "ho_ind_l93_014": {
+          "p4_arch_f1": 0.3163,
+          "p5_1_arch_f1": 0.3187,
+          "delta": 0.0024
+        },
+        "ho_ind_3am_005": {
+          "p4_arch_f1": 0.405,
+          "p5_1_arch_f1": 0.409,
+          "delta": 0.004
+        },
+        "ho_ind_px1_002": {
+          "p4_arch_f1": 0.4229,
+          "p5_1_arch_f1": 0.4261,
+          "delta": 0.0032
+        },
+        "ho_ind_6p8_002": {
+          "p4_arch_f1": 0.3998,
+          "p5_1_arch_f1": 0.4079,
+          "delta": 0.0081
+        }
       },
       "phase3_zero_regression": {
         "ho_campus5": {
@@ -483,8 +593,8 @@
         },
         "ho_drone_l93": {
           "p3_f1": 0.504,
-          "p5_f1": 0.5377,
-          "delta": 0.0337
+          "p5_f1": 0.538,
+          "delta": 0.034
         },
         "ho_walk_omh_008": {
           "p3_f1": 0.4771,
@@ -493,25 +603,25 @@
         },
         "ho_tour_wk_023": {
           "p3_f1": 0.3218,
-          "p5_f1": 0.3758,
-          "delta": 0.054
+          "p5_f1": 0.3861,
+          "delta": 0.0643
         },
         "ho_drone_wm8": {
           "p3_f1": 0.4902,
-          "p5_f1": 0.5158,
-          "delta": 0.0256
+          "p5_f1": 0.5159,
+          "delta": 0.0257
         }
       },
       "phase4_zero_regression": {
         "ho_b_wm8_004": {
           "p4_f1": 0.4982,
-          "p5_f1": 0.5009,
-          "delta": 0.0027
+          "p5_f1": 0.5006,
+          "delta": 0.0024
         },
         "ho_b_0w_b17": {
           "p4_f1": 0.3859,
-          "p5_f1": 0.39,
-          "delta": 0.0041
+          "p5_f1": 0.3893,
+          "delta": 0.0034
         },
         "ho_b_omh_b12": {
           "p4_f1": 0.5172,
@@ -520,13 +630,13 @@
         },
         "ho_b_l93_003": {
           "p4_f1": 0.4139,
-          "p5_f1": 0.3295,
-          "delta": -0.0844
+          "p5_f1": 0.3296,
+          "delta": -0.0843
         },
         "ho_b_0w_b18": {
           "p4_f1": 0.5521,
-          "p5_f1": 0.5595,
-          "delta": 0.0074
+          "p5_f1": 0.5594,
+          "delta": 0.0073
         }
       }
     },
@@ -850,6 +960,43 @@
           "fit_pct_w": 4.45,
           "unseen_eval_rms_px": 6.69,
           "unseen_pct_w": 0.84
+        }
+      },
+      "phase5_1_independent_heldout_cameras": {
+        "ho_ind_wm8_001": {
+          "focal_35mm": 15.89,
+          "fit_rms_px": 35.73,
+          "fit_pct_w": 2.79,
+          "unseen_eval_rms_px": 31.66,
+          "unseen_pct_w": 2.47
+        },
+        "ho_ind_l93_014": {
+          "focal_35mm": 43.9,
+          "fit_rms_px": 11.37,
+          "fit_pct_w": 0.89,
+          "unseen_eval_rms_px": 10.3,
+          "unseen_pct_w": 0.8
+        },
+        "ho_ind_3am_005": {
+          "focal_35mm": 14.7,
+          "fit_rms_px": 30.96,
+          "fit_pct_w": 2.42,
+          "unseen_eval_rms_px": 45.39,
+          "unseen_pct_w": 3.55
+        },
+        "ho_ind_px1_002": {
+          "focal_35mm": 41.99,
+          "fit_rms_px": 22.9,
+          "fit_pct_w": 1.79,
+          "unseen_eval_rms_px": 26.52,
+          "unseen_pct_w": 2.07
+        },
+        "ho_ind_6p8_002": {
+          "focal_35mm": 18.78,
+          "fit_rms_px": 22.57,
+          "fit_pct_w": 2.64,
+          "unseen_eval_rms_px": 9.97,
+          "unseen_pct_w": 1.17
         }
       }
     },

@@ -5,17 +5,18 @@
     "eval_rms_px": 33.11,
     "eval_rms_pct_w": 3.234,
     "arch_masked_edges": {
-      "precision": 0.6833,
+      "precision": 0.6834,
       "recall": 0.6076,
       "f1": 0.6432,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.6833,
+      "precision": 0.6834,
       "recall": 0.6048,
-      "f1": 0.6416,
+      "f1": 0.6417,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "A_NE_glass_wrap_bot",
@@ -79,17 +80,18 @@
     "eval_rms_px": 152.7,
     "eval_rms_pct_w": 11.929,
     "arch_masked_edges": {
-      "precision": 0.6385,
-      "recall": 0.4643,
-      "f1": 0.5377,
+      "precision": 0.6376,
+      "recall": 0.4654,
+      "f1": 0.538,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.6374,
-      "recall": 0.4525,
-      "f1": 0.5293,
+      "precision": 0.6365,
+      "recall": 0.4535,
+      "f1": 0.5297,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "A_Pav_L3_soffit_N",
@@ -145,7 +147,7 @@
       }
     ],
     "baseline_arch_f1": 0.504,
-    "delta_arch_f1": 0.0337
+    "delta_arch_f1": 0.034
   },
   "ho_walk_omh_008": {
     "fit_rms_px": 56.45,
@@ -153,7 +155,7 @@
     "eval_rms_px": 56.48,
     "eval_rms_pct_w": 8.825,
     "arch_masked_edges": {
-      "precision": 0.5622,
+      "precision": 0.5623,
       "recall": 0.4274,
       "f1": 0.4856,
       "masked": true
@@ -161,9 +163,10 @@
     "unmasked_edges": {
       "precision": 0.5603,
       "recall": 0.4268,
-      "f1": 0.4845,
+      "f1": 0.4846,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "A_Wing_L3_soffit_mid_N",
@@ -214,17 +217,18 @@
     "eval_rms_px": 45.6,
     "eval_rms_pct_w": 5.34,
     "arch_masked_edges": {
-      "precision": 0.5872,
-      "recall": 0.2764,
-      "f1": 0.3758,
+      "precision": 0.5854,
+      "recall": 0.288,
+      "f1": 0.3861,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.5863,
-      "recall": 0.2538,
-      "f1": 0.3543,
+      "precision": 0.585,
+      "recall": 0.2648,
+      "f1": 0.3646,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "C_Pergola_Mid_top",
@@ -241,7 +245,7 @@
       }
     ],
     "baseline_arch_f1": 0.3218,
-    "delta_arch_f1": 0.054
+    "delta_arch_f1": 0.0643
   },
   "ho_drone_wm8": {
     "fit_rms_px": 18.59,
@@ -249,17 +253,18 @@
     "eval_rms_px": 95.24,
     "eval_rms_pct_w": 7.441,
     "arch_masked_edges": {
-      "precision": 0.6925,
-      "recall": 0.4109,
-      "f1": 0.5158,
+      "precision": 0.6928,
+      "recall": 0.411,
+      "f1": 0.5159,
       "masked": true
     },
     "unmasked_edges": {
-      "precision": 0.6907,
-      "recall": 0.3718,
-      "f1": 0.4834,
+      "precision": 0.691,
+      "recall": 0.3719,
+      "f1": 0.4835,
       "masked": false
     },
+    "mask_mode": "model_mask",
     "eval_details": [
       {
         "name": "A_Pav_N_eave",
@@ -302,6 +307,6 @@
       }
     ],
     "baseline_arch_f1": 0.4902,
-    "delta_arch_f1": 0.0256
+    "delta_arch_f1": 0.0257
   }
 }

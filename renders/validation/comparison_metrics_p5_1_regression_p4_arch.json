@@ -1,0 +1,299 @@
+{
+  "ho_b_wm8_004": {
+    "fit_rms_px": 20.46,
+    "fit_rms_pct_w": 1.598,
+    "eval_rms_px": 32.3,
+    "eval_rms_pct_w": 2.524,
+    "arch_masked_edges": {
+      "precision": 0.6163,
+      "recall": 0.391,
+      "f1": 0.4785,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6163,
+      "recall": 0.3893,
+      "f1": 0.4772,
+      "masked": false
+    },
+    "mask_mode": "shared_union",
+    "eval_details": [
+      {
+        "name": "B_Dome_apex",
+        "obs": [
+          612.0,
+          102.0
+        ],
+        "proj": [
+          608.61,
+          102.13
+        ],
+        "err_px": 3.39,
+        "err_pct_w": 0.265
+      },
+      {
+        "name": "B_Fount_apex",
+        "obs": [
+          502.0,
+          508.0
+        ],
+        "proj": [
+          546.18,
+          483.24
+        ],
+        "err_px": 50.65,
+        "err_pct_w": 3.957
+      },
+      {
+        "name": "B_E_Wing_mid_L1",
+        "obs": [
+          322.0,
+          342.0
+        ],
+        "proj": [
+          339.62,
+          329.81
+        ],
+        "err_px": 21.42,
+        "err_pct_w": 1.674
+      },
+      {
+        "name": "B_N_Wing_mid_L1",
+        "obs": [
+          812.0,
+          336.0
+        ],
+        "proj": [
+          841.9,
+          320.39
+        ],
+        "err_px": 33.73,
+        "err_pct_w": 2.635
+      }
+    ],
+    "baseline_arch_f1": 0.475,
+    "delta_arch_f1": 0.0035
+  },
+  "ho_b_0w_b17": {
+    "fit_rms_px": 6.38,
+    "fit_rms_pct_w": 0.997,
+    "eval_rms_px": 46.7,
+    "eval_rms_pct_w": 7.297,
+    "arch_masked_edges": {
+      "precision": 0.4123,
+      "recall": 0.352,
+      "f1": 0.3798,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.4207,
+      "recall": 0.3626,
+      "f1": 0.3895,
+      "masked": false
+    },
+    "mask_mode": "shared_union",
+    "eval_details": [
+      {
+        "name": "B_Fount_Rim_NE",
+        "obs": [
+          388.0,
+          286.0
+        ],
+        "proj": [
+          390.39,
+          293.34
+        ],
+        "err_px": 7.72,
+        "err_pct_w": 1.207
+      },
+      {
+        "name": "B_N_Wing_mid_L1",
+        "obs": [
+          442.0,
+          65.0
+        ],
+        "proj": [
+          517.17,
+          45.19
+        ],
+        "err_px": 77.74,
+        "err_pct_w": 12.147
+      },
+      {
+        "name": "B_E_Wing_mid_L1",
+        "obs": [
+          102.0,
+          72.0
+        ],
+        "proj": [
+          81.43,
+          67.96
+        ],
+        "err_px": 20.97,
+        "err_pct_w": 3.276
+      }
+    ],
+    "baseline_arch_f1": 0.3833,
+    "delta_arch_f1": -0.0035
+  },
+  "ho_b_omh_b12": {
+    "fit_rms_px": 24.16,
+    "fit_rms_pct_w": 3.774,
+    "eval_rms_px": 28.13,
+    "eval_rms_pct_w": 4.395,
+    "arch_masked_edges": {
+      "precision": 0.5828,
+      "recall": 0.4845,
+      "f1": 0.5291,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.5834,
+      "recall": 0.4397,
+      "f1": 0.5015,
+      "masked": false
+    },
+    "mask_mode": "shared_union",
+    "eval_details": [
+      {
+        "name": "B_N_Wing_mid_L1",
+        "obs": [
+          220.0,
+          135.0
+        ],
+        "proj": [
+          235.01,
+          145.28
+        ],
+        "err_px": 18.19,
+        "err_pct_w": 2.842
+      },
+      {
+        "name": "A_SE_glass_wrap_bot",
+        "obs": [
+          602.0,
+          108.0
+        ],
+        "proj": [
+          610.9,
+          142.24
+        ],
+        "err_px": 35.38,
+        "err_pct_w": 5.528
+      }
+    ],
+    "baseline_arch_f1": 0.5266,
+    "delta_arch_f1": 0.0025
+  },
+  "ho_b_l93_003": {
+    "fit_rms_px": 58.71,
+    "fit_rms_pct_w": 4.586,
+    "eval_rms_px": 103.86,
+    "eval_rms_pct_w": 8.114,
+    "arch_masked_edges": {
+      "precision": 0.3935,
+      "recall": 0.4157,
+      "f1": 0.4043,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.3935,
+      "recall": 0.3741,
+      "f1": 0.3836,
+      "masked": false
+    },
+    "mask_mode": "shared_union",
+    "eval_details": [
+      {
+        "name": "B_E_Wing_mid_L1",
+        "obs": [
+          1225.0,
+          435.0
+        ],
+        "proj": [
+          1126.06,
+          416.4
+        ],
+        "err_px": 100.68,
+        "err_pct_w": 7.865
+      },
+      {
+        "name": "C_NW_col_top",
+        "obs": [
+          402.0,
+          505.0
+        ],
+        "proj": [
+          507.86,
+          489.83
+        ],
+        "err_px": 106.95,
+        "err_pct_w": 8.355
+      }
+    ],
+    "baseline_arch_f1": 0.4186,
+    "delta_arch_f1": -0.0143
+  },
+  "ho_b_0w_b18": {
+    "fit_rms_px": 14.24,
+    "fit_rms_pct_w": 2.225,
+    "eval_rms_px": 16.46,
+    "eval_rms_pct_w": 2.571,
+    "arch_masked_edges": {
+      "precision": 0.6911,
+      "recall": 0.4402,
+      "f1": 0.5378,
+      "masked": true
+    },
+    "unmasked_edges": {
+      "precision": 0.6911,
+      "recall": 0.2514,
+      "f1": 0.3686,
+      "masked": false
+    },
+    "mask_mode": "shared_union",
+    "eval_details": [
+      {
+        "name": "B_Domelet_North_apex",
+        "obs": [
+          92.0,
+          142.0
+        ],
+        "proj": [
+          89.1,
+          134.95
+        ],
+        "err_px": 7.63,
+        "err_pct_w": 1.192
+      },
+      {
+        "name": "A_East_Landing_NE",
+        "obs": [
+          362.0,
+          225.0
+        ],
+        "proj": [
+          383.72,
+          230.25
+        ],
+        "err_px": 22.34,
+        "err_pct_w": 3.491
+      },
+      {
+        "name": "A_East_Landing_SE",
+        "obs": [
+          288.0,
+          225.0
+        ],
+        "proj": [
+          303.12,
+          230.16
+        ],
+        "err_px": 15.97,
+        "err_pct_w": 2.496
+      }
+    ],
+    "baseline_arch_f1": 0.5437,
+    "delta_arch_f1": -0.0059
+  }
+}

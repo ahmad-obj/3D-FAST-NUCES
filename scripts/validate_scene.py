@@ -313,7 +313,10 @@ def run_validation(out_path=None, phase=3):
         p5_p1_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_pass1_corrected.json") or _load_json_if_exists("validation/comparison_metrics_p5_pass1_corrected.json") or {}
         p5_fin_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_final.json") or _load_json_if_exists("validation/comparison_metrics_p5_final.json") or {}
         p5_v_p4_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_final_vs_p4_base_c.json") or _load_json_if_exists("validation/comparison_metrics_p5_final_vs_p4_base_c.json") or {}
+        p5_arch_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_1_arch_vs_p4.json") or {}
         p5_ho_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_heldout.json") or _load_json_if_exists("validation/comparison_metrics_p5_heldout.json") or {}
+        p5_ind_ho_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_1_ind_heldout.json") or {}
+        p5_ind_ho_arch_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_1_ind_heldout_arch.json") or {}
         p5_reg3_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_regression_p3.json") or _load_json_if_exists("validation/comparison_metrics_p5_regression_p3.json") or {}
         p5_reg4_m = _load_json_if_exists("renders/validation/comparison_metrics_p5_regression_p4.json") or _load_json_if_exists("validation/comparison_metrics_p5_regression_p4.json") or {}
         report["categories"]["B_architectural_accuracy"]["block_c_modular_subobjects"] = {
@@ -345,8 +348,33 @@ def run_validation(out_path=None, phase=3):
             }
             for k, v in p5_v_p4_m.items()
         }
+        report["categories"]["B_architectural_accuracy"]["phase5_1_arch_only_vs_phase4_block_c_arch_f1"] = {
+            k: {
+                "p4_arch_f1": v.get("baseline_arch_f1"),
+                "p5_1_arch_f1": v.get("arch_masked_edges", {}).get("f1"),
+                "delta": v.get("delta_arch_f1"),
+                "mask_mode": v.get("mask_mode"),
+            }
+            for k, v in p5_arch_m.items()
+        }
         report["categories"]["B_architectural_accuracy"]["phase5_heldout_arch_f1"] = {
             k: v.get("arch_masked_edges", {}).get("f1") for k, v in p5_ho_m.items()
+        }
+        report["categories"]["B_architectural_accuracy"]["phase5_1_independent_heldout_full_f1"] = {
+            k: {
+                "p4_f1": v.get("baseline_arch_f1"),
+                "p5_1_f1": v.get("arch_masked_edges", {}).get("f1"),
+                "delta": v.get("delta_arch_f1"),
+            }
+            for k, v in p5_ind_ho_m.items()
+        }
+        report["categories"]["B_architectural_accuracy"]["phase5_1_independent_heldout_arch_f1"] = {
+            k: {
+                "p4_arch_f1": v.get("baseline_arch_f1"),
+                "p5_1_arch_f1": v.get("arch_masked_edges", {}).get("f1"),
+                "delta": v.get("delta_arch_f1"),
+            }
+            for k, v in p5_ind_ho_arch_m.items()
         }
         report["categories"]["B_architectural_accuracy"]["phase3_zero_regression"] = {
             k: {"p3_f1": v.get("baseline_arch_f1"), "p5_f1": v.get("arch_masked_edges", {}).get("f1"), "delta": v.get("delta_arch_f1")}
@@ -407,6 +435,7 @@ def run_validation(out_path=None, phase=3):
     if phase >= 5:
         p5_dev_cams = _load_json_if_exists("measurements/calibrated_cameras_phase5.json") or {}
         p5_ho_cams = _load_json_if_exists("measurements/heldout_cameras_phase5.json") or {}
+        p5_ind_cams = _load_json_if_exists("measurements/heldout_cameras_phase5_independent.json") or {}
         report["categories"]["C_camera_and_alignment"]["phase5_dev_cameras"] = {
             k: {
                 "focal_35mm": v.get("focal_35mm_equiv"),
@@ -425,6 +454,16 @@ def run_validation(out_path=None, phase=3):
                 "unseen_pct_w": round(100.0 * v["unseen_eval_rms_px"] / v["width"], 2) if v.get("unseen_eval_rms_px") else None,
             }
             for k, v in p5_ho_cams.items()
+        }
+        report["categories"]["C_camera_and_alignment"]["phase5_1_independent_heldout_cameras"] = {
+            k: {
+                "focal_35mm": v.get("focal_35mm_equiv"),
+                "fit_rms_px": v.get("reproj_rms_px"),
+                "fit_pct_w": round(100.0 * v["reproj_rms_px"] / v["width"], 2) if v.get("reproj_rms_px") else None,
+                "unseen_eval_rms_px": v.get("unseen_eval_rms_px"),
+                "unseen_pct_w": round(100.0 * v["unseen_eval_rms_px"] / v["width"], 2) if v.get("unseen_eval_rms_px") else None,
+            }
+            for k, v in p5_ind_cams.items()
         }
 
     # --- CATEGORY D: TECHNICAL MESH QUALITY ---
